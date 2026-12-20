@@ -1,0 +1,41 @@
+#!/bin/sh
+set -e
+# locale
+sed -i 's/^# sk_SK.UTF-8/sk_SK.UTF-8/; s/^# en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen
+locale-gen
+echo 'LANG=sk_SK.UTF-8' > /etc/default/locale
+ln -sf /usr/share/zoneinfo/Europe/Bratislava /etc/localtime
+echo Europe/Bratislava > /etc/timezone
+# services
+systemctl enable greetd NetworkManager bluetooth seatd || true
+systemctl set-default graphical.target || true
+# plymouth
+plymouth-set-default-theme -R tucniak || true
+# os-release branding (keep ID=debian for compatibility)
+sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="tucniaK. 1.0 (Debian 13)"/; s/^NAME=.*/NAME="tucniaK."/' /etc/os-release || true
+# skel permissions + executable scripts
+chmod +x /etc/skel/.config/waybar/*.sh 2>/dev/null || true
+# default browser
+mkdir -p /etc/skel/.config
+cat > /etc/skel/.config/mimeapps.list <<'MIME'
+[Default Applications]
+x-scheme-handler/http=brave-origin.desktop
+x-scheme-handler/https=brave-origin.desktop
+text/html=brave-origin.desktop
+MIME
+# calamares desktop icon for live user via skel autostart
+mkdir -p /etc/skel/.config/autostart /etc/skel/Desktop
+cat > /etc/skel/Desktop/install-tucniak.desktop <<'DESK'
+[Desktop Entry]
+Type=Application
+Name=Inštalovať tucniaK.
+Exec=pkexec calamares
+Icon=/usr/share/tucniak/logo.png
+Terminal=false
+Categories=System;
+DESK
+chmod +x /etc/skel/Desktop/install-tucniak.desktop
+# remove apt lists to slim image (live-build does too)
+apt-get clean || true
+# fix permissions so live user can read wallpapers/icons/configs
+chmod -R a+rX /usr/share/backgrounds/tucniak /usr/share/tucniak /etc/skel /usr/share/plymouth/themes/tucniak 2>/dev/null || true

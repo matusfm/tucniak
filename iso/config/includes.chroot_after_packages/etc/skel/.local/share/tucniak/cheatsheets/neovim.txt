@@ -1,0 +1,5 @@
+neovim cheat sheet
+i vkladanie, Esc normal, :w uložiť, :q skončiť, :wq uložiť a skončiť
+h j k l pohyb, w b slová, gg začiatok, G koniec, /hľadať, n ďalší
+yy kopíruj riadok, dd zmaž riadok, p vlož, u späť, Ctrl+r dopredu
+v výber, V riadkový výber, :%s/stare/nove/g nahradiť všade

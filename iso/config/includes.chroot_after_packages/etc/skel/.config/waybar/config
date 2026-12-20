@@ -1,0 +1,99 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 36,
+  "spacing": 6,
+  "modules-left": [
+    "image#tucniak",
+    "custom/menu",
+    "hyprland/workspaces",
+    "hyprland/window"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "tray",
+    "image#wifi",
+    "network",
+    "image#vol",
+    "pulseaudio",
+    "image#cpu",
+    "cpu",
+    "image#ram",
+    "memory",
+    "image#power"
+  ],
+  "hyprland/workspaces": {
+    "format": "{id}"
+  },
+  "clock": {
+    "format": "{:%a %d.%m. %H:%M}",
+    "tooltip-format": "{:%Y-%m-%d}"
+  },
+  "network": {
+    "format-ethernet": "",
+    "format-wifi": "{signalStrength}%",
+    "format-disconnected": "offline",
+    "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}",
+    "tooltip-format-wifi": "{essid} {signalStrength}% {ipaddr}",
+    "on-click": "kitty -e nmtui"
+  },
+  "pulseaudio": {
+    "format": "{volume}%",
+    "format-muted": "mute",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+  },
+  "cpu": {
+    "format": "{usage}%"
+  },
+  "memory": {
+    "format": "{percentage}%"
+  },
+  "tray": {
+    "spacing": 8
+  },
+  "image#tucniak": {
+    "path": "/usr/share/tucniak/tucniak.png",
+    "size": 32,
+    "on-click": "~/.config/waybar/menu.sh",
+    "tooltip": false
+  },
+  "custom/menu": {
+    "format": "tucniaK.",
+    "on-click": "~/.config/waybar/menu.sh",
+    "tooltip": false
+  },
+  "image#wifi": {
+    "path": "/usr/share/tucniak/icons/wifi.png",
+    "size": 20,
+    "tooltip": false,
+    "on-click": "kitty -e nmtui"
+  },
+  "image#vol": {
+    "path": "/usr/share/tucniak/icons/vol.png",
+    "size": 20,
+    "tooltip": false,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+  },
+  "image#cpu": {
+    "path": "/usr/share/tucniak/icons/cpu.png",
+    "size": 20,
+    "tooltip": false
+  },
+  "image#ram": {
+    "path": "/usr/share/tucniak/icons/ram.png",
+    "size": 20,
+    "tooltip": false
+  },
+  "image#power": {
+    "path": "/usr/share/tucniak/icons/power.png",
+    "size": 20,
+    "tooltip": false,
+    "on-click": "~/.config/waybar/power.sh"
+  }
+}

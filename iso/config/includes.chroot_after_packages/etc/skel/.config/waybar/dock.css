@@ -1,0 +1,4 @@
+* { font-family: Inter, sans-serif; border: none; }
+window#waybar { background: rgba(7,26,43,0.92); border: 1px solid rgba(127,224,176,0.45); border-radius: 18px; }
+#image { padding: 8px 10px; border-radius: 14px; }
+#image:hover { background: rgba(127,224,176,0.22); }

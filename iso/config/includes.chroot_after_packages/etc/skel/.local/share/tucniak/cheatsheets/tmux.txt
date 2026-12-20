@@ -1,0 +1,4 @@
+Tmux cheat sheet (prefix Ctrl+B)
+prefix c nové okno, n/p ďalšie/predchádzajúce, % zvislé delenie, " vodorovné
+prefix šípky prepínanie panelov, d odpojiť, tmux attach pripojiť
+prefix [ kopírovací režim, q skončiť režim

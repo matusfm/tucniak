@@ -1,0 +1,5 @@
+Bash cheat sheet
+Ctrl+C prerušiť, Ctrl+L vyčistiť, Ctrl+R hľadať v histórii, Tab dopĺňanie
+ls, cd, pwd, cp, mv, rm, mkdir, cat, less, grep -r, find . -name
+sudo apt update, sudo apt install balík, apt search, dpkg -l
+| rúra, > presmerovanie, >> pripísanie, && a potom, || alebo

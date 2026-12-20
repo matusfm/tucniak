@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=tucniaK.
+Description=tucniaK. boot splash, navy a mint tučniak
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/tucniak
+ScriptFile=/usr/share/plymouth/themes/tucniak/tucniak.script

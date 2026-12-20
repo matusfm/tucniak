@@ -1,0 +1,21 @@
+# ISO a build artefakty live-build
+*.iso
+*.iso.sha256
+*.img
+iso/binary/
+iso/cache/
+iso/chroot/
+iso/.build/
+iso/live-image-*
+iso/chroot.*
+iso/binary.modified_timestamps
+build.log
+
+# Lokálne .deb balíky, sťahujú sa pri stavbe (pozri README)
+iso/config/packages.chroot/*.deb
+
+# Zálohy a dočasné súbory
+*.bak
+*.bak-*
+*~
+.DS_Store

@@ -1,0 +1,14 @@
+{
+  "layer": "top",
+  "position": "bottom",
+  "height": 64,
+  "width": 420,
+  "margin-bottom": 10,
+  "spacing": 4,
+  "modules-center": ["image#launcher", "image#brave", "image#nautilus", "image#code", "image#kitty"],
+  "image#launcher": { "path": "/usr/share/tucniak/tucniak.png", "size": 44, "on-click": "wofi --show drun", "tooltip": false },
+  "image#brave": { "path": "/usr/share/icons/hicolor/128x128/apps/brave-origin.png", "size": 44, "on-click": "brave-origin", "tooltip": false },
+  "image#nautilus": { "path": "/usr/share/icons/hicolor/scalable/apps/org.gnome.Nautilus.svg", "size": 44, "on-click": "nautilus", "tooltip": false },
+  "image#code": { "path": "/usr/share/pixmaps/vscode.png", "size": 44, "on-click": "code", "tooltip": false },
+  "image#kitty": { "path": "/usr/share/icons/hicolor/scalable/apps/kitty.svg", "size": 44, "on-click": "kitty", "tooltip": false }
+}

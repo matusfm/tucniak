@@ -1,0 +1,2 @@
+# Vlastné položky menu tucniaK., formát: Názov | príkaz
+# Moja položka | foot
