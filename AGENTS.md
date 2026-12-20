@@ -20,29 +20,32 @@ built from this repository, or applied as configs on an existing Debian.
 
 ## Option A: Download the ISO and install (recommended)
 
-Current release: 1.0 (19 December 2026). Version 1.1 is in preparation;
-when it is published the same URLs will carry `tucniaK-1.1-amd64.iso`.
-Always check https://kacmar.online/tucniak for the current version,
-size and SHA256 before downloading.
+Current release: 1.1 (20 December 2026). Version 1.0 stays downloadable
+for a few more days at the same place. Always check
+https://kacmar.online/tucniak for the current version, size and SHA256
+before downloading.
 
 ```sh
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.0-amd64.iso
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.0-amd64.iso.sha256
-sha256sum -c tucniaK-1.0-amd64.iso.sha256
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.1-amd64.iso
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.1-amd64.iso.sha256
+sha256sum -c tucniaK-1.1-amd64.iso.sha256
 ```
 
-Expected SHA256 for 1.0:
-`8a5fe281be788f47872fc906939733a448b89aeb798911db67a233c398afca9d`
-ISO size: 3 201 318 912 bytes (about 3.0 GB).
+Expected SHA256 for 1.1:
+`5c35694566c7707292eac72dd74b40334e2fa7206961e20a6696840d74aaeb63`
+ISO size: 3 155 410 944 bytes (about 3.0 GB).
+Previous release 1.0 (19 December 2026), still downloadable for a few
+more days: https://files.kacmar.online/tucniak/tucniaK-1.0-amd64.iso
+SHA256 `8a5fe281be788f47872fc906939733a448b89aeb798911db67a233c398afca9d`.
 
-GPG signature (when the `.asc` file is published next to the ISO):
+GPG signature (the `.asc` file is published next to the ISO):
 
 ```sh
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.0-amd64.iso.asc
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.1-amd64.iso.asc
 curl -LO https://files.kacmar.online/tucniak/tucniak-public.asc
 gpg --import tucniak-public.asc
 gpg --fingerprint tucniak@kacmar.online
-gpg --verify tucniaK-1.0-amd64.iso.asc tucniaK-1.0-amd64.iso
+gpg --verify tucniaK-1.1-amd64.iso.asc tucniaK-1.1-amd64.iso
 ```
 
 The fingerprint must be
@@ -53,7 +56,9 @@ certified with a trusted signature is normal on first import; the
 fingerprint match is what matters. The signature must say Good signature.
 
 A torrent with a web seed is published next to the ISO as
-`tucniaK-1.0-amd64.iso.torrent` when available.
+`tucniaK-1.1-amd64.iso.torrent`:
+https://files.kacmar.online/tucniak/tucniaK-1.1-amd64.iso.torrent
+Magnet: `magnet:?xt=urn:btih:23168d410d15ffe3cd8af9d59614d2e9ba6a755a&dn=tucniaK-1.1-amd64.iso`
 
 ### Write to USB
 
@@ -62,7 +67,7 @@ Writing destroys everything on that device.
 
 ```sh
 lsblk
-sudo dd if=tucniaK-1.0-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
+sudo dd if=tucniaK-1.1-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
 sync
 ```
 
@@ -74,7 +79,7 @@ Ventoy (copy the ISO file onto the Ventoy drive).
 
 1. Boot the target computer from the USB (UEFI or BIOS both work).
 2. GRUB menu: choose the live entry to try tucniaK. without installing
-   and without writing to disk. Version 1.1 also offers a no-trace mode.
+   and without writing to disk. The boot menu also offers a no-trace mode.
 3. The live desktop logs in automatically as user `tucniak`
    (password `tucniak` if a lock screen asks).
 4. To install, click "Inštalovať tucniaK." / "Install tucniaK." on the
@@ -93,7 +98,7 @@ The ISO boots in VirtualBox and QEMU/KVM. Give it at least 2 vCPU,
 
 ```sh
 qemu-system-x86_64 -enable-kvm -m 4096 -smp 4 \
-  -cdrom tucniaK-1.0-amd64.iso -boot d
+  -cdrom tucniaK-1.1-amd64.iso -boot d
 ```
 
 ## Option B: Build the ISO from this repository

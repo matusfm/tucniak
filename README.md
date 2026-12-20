@@ -71,13 +71,23 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 
 ## Download
 
-The current release and checksum are at https://kacmar.online/tucniak
-ISO: https://files.kacmar.online/tucniak/tucniaK-1.0-amd64.iso
+The current release is 1.1 (20 December 2026). The release page and
+checksum are at https://kacmar.online/tucniak
+ISO: https://files.kacmar.online/tucniak/tucniaK-1.1-amd64.iso
+(3,155,410,944 bytes, about 3.0 GB)
+SHA256: `5c35694566c7707292eac72dd74b40334e2fa7206961e20a6696840d74aaeb63`
+Checksum file, GPG signature and torrent are next to the ISO:
+`tucniaK-1.1-amd64.iso.sha256`, `tucniaK-1.1-amd64.iso.asc` and
+`tucniaK-1.1-amd64.iso.torrent` in
+https://files.kacmar.online/tucniak/
+Magnet: `magnet:?xt=urn:btih:23168d410d15ffe3cd8af9d59614d2e9ba6a755a&dn=tucniaK-1.1-amd64.iso`
 Write it to USB with balenaEtcher, Ventoy or `dd`, boot it live without
 installing, and install from the desktop icon (Calamares). Verify the
 ISO signature with the public key `tucniak-public.asc` in this
 repository, fingerprint
 `918A 895A 0220 E14C CE3D 79B5 CE7F 41BD 2216 B315`.
+Version 1.0 stays downloadable for a few more days at
+https://files.kacmar.online/tucniak/tucniaK-1.0-amd64.iso
 An existing 1.0 installation is updated by `./tucniak-update.sh`
 (run `--dry-run` first). The exact procedure for humans and AI agents
 is in `AGENTS.md`.
@@ -121,11 +131,11 @@ checksum.
 
 ## Versions
 
-- 1.0 was released on 19 December 2026, the ISO is 3.0 GB and is
-  available for download on the web.
-- 1.1 is the working version: Brave Origin, Thunar, foot, VSCodium,
-  fuzzel, swaync, icon bar, full menu, English and security features.
-  Changes are tracked in `CHANGELOG.md`; the 1.1 ISO is not out yet.
+- 1.1 was released on 20 December 2026: Brave Origin, Thunar, foot,
+  VSCodium, fuzzel, swaync, icon bar, full menu, English and security
+  features. Changes are tracked in `CHANGELOG.md`.
+- 1.0 was released on 19 December 2026, the ISO is 3.0 GB and stays
+  available for download on the web for a few more days.
 
 ## Author
 

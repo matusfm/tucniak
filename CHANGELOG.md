@@ -1,6 +1,6 @@
 # tucniaK. changelog
 
-## 1.1 (working version, unreleased)
+## 1.1 (20 December 2026)
 
 ### Changed
 - The default browser is Brave Origin instead of classic Brave: a minimalist black version without Rewards, wallet and AI features, free on Linux. Super+B, the dock and web apps use Origin.
