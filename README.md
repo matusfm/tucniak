@@ -6,10 +6,17 @@
 
 Debian 13 stable s Hyprlandom, poskladaný ako stavebnica pre ľudí, ktorí
 Debian poznajú a chcú moderný tiling desktop bez toho, aby museli ísť na
-Arch alebo sid. Slovenské prostredie od prvého bootu: locale, klávesnica,
-časové pásmo Europe/Bratislava a slovenské priečinky.
+Arch alebo sid. Slovenské aj anglické prostredie od prvého bootu: jazyk
+si vyberieš v sprievodcovi, locale, klávesnica, časové pásmo
+Europe/Bratislava a slovenské priečinky.
+
+Je to live distribúcia: nanečisto si ju vyskúšaš z USB bez inštalácie
+a bez zápisu na disk, ak chceš, nainštaluješ cez Calamares, alebo
+vyskúšaš vo virtuálke.
 
 Web a stiahnutie ISO: https://kacmar.online/tucniak
+GitHub: https://github.com/matusfm/tucniak
+AI agenti a automatizácia: presné kroky inštalácie sú v `AGENTS.md`.
 
 ![tucniaK. desktop](assets/tucniaK-desktop-final.png)
 
@@ -18,13 +25,21 @@ Web a stiahnutie ISO: https://kacmar.online/tucniak
 - Debian 13 (trixie) vrátane contrib, non-free a non-free-firmware,
   wifi a microcode firmware, Hyprland z trixie-backports
 - Horná lišta (waybar) s tučniakom ako tlačidlom menu, pracovné plochy,
-  hodiny, sieť, zvuk, CPU, RAM a vypínanie
-- Spodný dock a kategóriové menu na spôsob Omarchy a Armbianu
-  (Aplikácie, Vzhľad, Nastavenia, Inštalovať, Aktualizovať, O tucniaK.,
-  Systém)
-- Brave ako predvolený prehliadač, VS Code, neovim, kitty terminál,
-  Nautilus ako správca súborov. Zámerne bez LibreOffice a mpv, nech je
-  systém ľahký.
+  hodiny a ikonkové moduly: wifi, hlasitosť, CPU, RAM, aktualizácie,
+  bluetooth, batéria, jas a vypínanie
+- Spodný dock a celé kategóriové menu na spôsob Omarchy a Armbianu
+  (Aplikácie, Learn, Trigger, Style, Setup, Install vrátane balíkov,
+  web appiek, AI agentov, gamingu a Dockeru, Remove, Update, Systém),
+  hľadateľné písaním, slovensky aj anglicky, Super+M
+- Brave Origin ako predvolený prehliadač, VSCodium, neovim, foot
+  terminál, Thunar ako správca súborov, fuzzel spúšťač, swaync
+  notifikácie, awww pozadia, pwvucontrol zvuk. Zámerne bez LibreOffice
+  a mpv, nech je systém ľahký, obe sú na jeden klik v menu.
+- Slovenčina a angličtina: voľba jazyka pri prvom boote aj v Setup,
+  menu, privítanie a cheat sheet v oboch jazykoch
+- 8 tém, firewall ufw zapnutý od prvého bootu, šifrovaný disk
+  predvolene v inštalátore, režim bez stôp v boot menu, Tor Browser
+  ako voliteľná appka, mazanie schránky pri zamknutí
 - greetd s tuigreet, hyprlock (Super+L, zámok po 5 minútach nečinnosti),
   hypridle, screenshoty (Print, Super+Shift+S), história schránky
   (Super+Shift+V), polkit agent, gnome-keyring
@@ -37,11 +52,13 @@ Web a stiahnutie ISO: https://kacmar.online/tucniak
 
 | Skratka | Akcia |
 | --- | --- |
-| Super+Return | terminál (kitty) |
-| Super+Space | spúšťač aplikácií |
-| Super+B | prehliadač |
-| Super+E | správca súborov |
-| Super+C | VS Code |
+| Super+Return | terminál (foot) |
+| Super+Space | spúšťač aplikácií (fuzzel) |
+| Super+M | menu tucniaK. |
+| Super+K | cheat sheet skratiek |
+| Super+B | prehliadač (Brave Origin) |
+| Super+E | správca súborov (Thunar) |
+| Super+C | VSCodium |
 | Super+Q | zavrieť okno |
 | Super+F | celá obrazovka |
 | Super+V | plávajúce okno |
@@ -55,7 +72,15 @@ Web a stiahnutie ISO: https://kacmar.online/tucniak
 ## Stiahnutie
 
 Aktuálne vydanie a checksum sú na https://kacmar.online/tucniak
-ISO sa zapisuje na USB napríklad cez balenaEtcher, Ventoy alebo `dd`.
+ISO: https://files.kacmar.online/tucniak/tucniaK-1.0-amd64.iso
+zapíše sa na USB napríklad cez balenaEtcher, Ventoy alebo `dd`,
+nabootuje live bez inštalácie a nainštaluje cez ikonu na ploche
+(Calamares). Podpis ISO sa overí verejným kľúčom `tucniak-public.asc`
+v tomto repozitári, fingerprint
+`918A 895A 0220 E14C CE3D 79B5 CE7F 41BD 2216 B315`.
+Existujúcu inštaláciu 1.0 aktualizuje `./tucniak-update.sh`
+(najprv `--dry-run`). Presný postup pre ľudí aj AI agentov je
+v `AGENTS.md`.
 
 ## Štruktúra repozitára
 
@@ -95,7 +120,9 @@ premenuje na `tucniaK-<verzia>-amd64.iso` aj so SHA256 checksumom.
 ## Verzie
 
 - 1.0 vyšla 19. decembra 2026, ISO má 3,0 GB a je na stiahnutie na webe.
-- 1.1 je pracovná verzia, zmeny priebežne v `CHANGELOG.md`.
+- 1.1 je pracovná verzia: Brave Origin, Thunar, foot, VSCodium,
+  fuzzel, swaync, ikonková lišta, celé menu, angličtina a bezpečnostné
+  veci. Zmeny priebežne v `CHANGELOG.md`, ISO 1.1 ešte nie je vonku.
 
 ## Licencia
 

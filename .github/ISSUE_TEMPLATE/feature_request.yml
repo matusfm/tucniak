@@ -1,0 +1,25 @@
+name: Feature request / Návrh
+description: Nápad na zlepšenie / Idea for improvement
+title: "[návrh] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Aký problém to rieši / Problem it solves
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Navrhované riešenie / Proposed solution
+    validations:
+      required: true
+  - type: dropdown
+    id: weight
+    attributes:
+      label: Ako to má pribudnúť / How should it ship
+      options:
+        - Predvolene v systéme / Default in the system
+        - Voliteľne cez menu Install / Optional via Install menu
+        - Len config, bez novej appky / Config only, no new app

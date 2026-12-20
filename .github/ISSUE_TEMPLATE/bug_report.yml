@@ -1,0 +1,33 @@
+name: Bug report / Hlásenie chyby
+description: Niečo nefunguje / Something does not work
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Verzia tucniaK. / Version
+      placeholder: "1.0, 1.1, live USB / nainštalované / virtuálka"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardvér / Hardware
+      placeholder: "notebook, grafika, wifi karta"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Čo si urobil / Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Čo si čakal a čo sa stalo / Expected and actual
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshot alebo výpis / Screenshot or log output
