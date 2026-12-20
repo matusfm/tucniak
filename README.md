@@ -4,8 +4,6 @@
 
 # tucniaK.
 
-**English** | [Slovenčina](README.sk.md)
-
 Debian 13 stable with Hyprland, put together as a building kit for people
 who know Debian and want a modern tiling desktop without moving to Arch
 or sid. Slovak and English environment from the first boot: you pick the
@@ -93,8 +91,8 @@ is in `AGENTS.md`.
   source, so what runs in the prototype goes into the ISO.
 - `build.sh` builds the ISO on Debian with live-build installed.
 - `assets/` logo, screenshots and the logo script.
-- `CHANGELOG.md` changes between versions; the same text is in the
-  installed system at `/usr/share/tucniak/CHANGELOG.md`.
+- `CHANGELOG.md` changes between versions; the changelog is also in
+  the installed system at `/usr/share/tucniak/CHANGELOG.md`.
 
 ## Building the ISO
 
