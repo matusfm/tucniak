@@ -124,6 +124,10 @@ premenuje na `tucniaK-<verzia>-amd64.iso` aj so SHA256 checksumom.
   fuzzel, swaync, ikonková lišta, celé menu, angličtina a bezpečnostné
   veci. Zmeny priebežne v `CHANGELOG.md`, ISO 1.1 ešte nie je vonku.
 
+## Autor
+
+Autor: Matúš Kačmár, https://kacmar.online
+
 ## Licencia
 
 tucniaK. je poskladaný z Debianu a slobodného softvéru, každý balík má
