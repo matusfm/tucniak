@@ -1,5 +1,14 @@
 # tucniaK. changes
 
+## 1.1.2 (21 December 2026)
+
+Fix release after an install test on physical hardware: reboot landed in GRUB without a config.
+
+- Fixed boot after installation: EFI bootloader-id without a trailing dot, GRUB is reinstalled at the end of installation and its config is generated and verified.
+- The Calamares slideshow is fully dark navy, not white around the logo.
+- Graphical wifi picker from the top bar and menu instead of text nmtui.
+- Tailscale and the SSH server are preinstalled and enabled, joining a tailnet is up to the user.
+
 ## 1.1.1 (21 December 2026)
 
 Fix release after testing on physical hardware. Installing from 1.1 crashed, 1.1.1 fixes it.

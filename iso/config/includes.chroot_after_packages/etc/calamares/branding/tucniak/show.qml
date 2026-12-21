@@ -22,6 +22,7 @@ import calamares.slideshow 1.0;
 Presentation
 {
     id: presentation
+    Rectangle { anchors.fill: parent; color: "#071A2B"; z: -1 }
 
     Timer {
         interval: 20000
@@ -30,6 +31,7 @@ Presentation
     }
 
     Slide {
+        Rectangle { anchors.fill: parent; color: "#071A2B" }
         Image {
             id: background1
             source: "logo.png"
@@ -40,7 +42,7 @@ Presentation
         Text {
             anchors.horizontalCenter: background1.horizontalCenter
             anchors.top: background1.bottom
-            text: qsTr("Vitaj v tucniaK. 1.1.1.<br/>Zvyšok inštalácie je automatický a potrvá pár minút.")
+            text: qsTr("Vitaj v tucniaK. 1.1.2.<br/>Zvyšok inštalácie je automatický a potrvá pár minút.")
             wrapMode: Text.WordWrap
             width: 600
             horizontalAlignment: Text.Center

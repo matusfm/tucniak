@@ -7,17 +7,18 @@ echo 'LANG=sk_SK.UTF-8' > /etc/default/locale
 ln -sf /usr/share/zoneinfo/Europe/Bratislava /etc/localtime
 echo Europe/Bratislava > /etc/timezone
 # services
-systemctl enable greetd NetworkManager bluetooth seatd cups power-profiles-daemon || true
+systemctl enable greetd NetworkManager bluetooth seatd cups power-profiles-daemon ssh tailscaled || true
 # firewall predvolene zapnuty od prveho bootu
 ufw default deny incoming || true
 ufw default allow outgoing || true
+ufw allow in on tailscale0 || true
 ufw --force enable || true
 systemctl enable ufw || true
 systemctl set-default graphical.target || true
 # plymouth
 plymouth-set-default-theme -R tucniak || true
 # os-release branding (keep ID=debian for compatibility)
-sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="tucniaK. 1.1.1 (Debian 13)"/; s/^NAME=.*/NAME="tucniaK."/' /etc/os-release || true
+sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="tucniaK. 1.1.2 (Debian 13)"/; s/^NAME=.*/NAME="tucniaK."/' /etc/os-release || true
 # skel permissions + executable scripts
 chmod +x /etc/skel/.config/waybar/*.sh /etc/skel/.local/bin/*.sh /usr/local/bin/calamares /usr/local/bin/tucniak-installer /usr/lib/live/config/9991-tucniak-live 2>/dev/null || true
 # default browser

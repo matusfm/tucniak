@@ -275,7 +275,7 @@ case "$choice" in
   "Style: screensaver"|"System: screensaver")
     if command -v cmatrix >/dev/null 2>&1; then term 'cmatrix -b'; else hyprlock; fi ;;
   # Setup
-  "Setup: sieť") term 'nmtui' ;;
+  "Setup: sieť") exec $HOME/.local/bin/tucniak-wifi.sh ;;
   "Setup: zvuk") if command -v pwvucontrol >/dev/null 2>&1; then pwvucontrol; else pwvucontrol; fi ;;
   "Setup: bluetooth") blueman-manager ;;
   "Setup: displej"*)

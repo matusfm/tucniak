@@ -72,16 +72,16 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 
 ## Download
 
-The current release is 1.1.1 (21 December 2026), a fix release for the Calamares install crash in 1.1. The release page and
+The current release is 1.1.2 (21 December 2026), a fix release for GRUB not booting after installation in 1.1.1. The release page and
 checksum are at https://kacmar.online/tucniak
-ISO: https://files.kacmar.online/tucniak/tucniaK-1.1.1-amd64.iso
-(3,155,410,944 bytes, about 3.0 GB)
-SHA256: `a6612ec220f192c41975f2cc07f3851dd639edfbc5e6a7049f4a453d81a0ee39`
+ISO: https://files.kacmar.online/tucniak/tucniaK-1.1.2-amd64.iso
+(3,188,801,536 bytes, about 3.0 GB)
+SHA256: `4cee2f0ebb9e05c6fe7b82374dc961ecafc36e56355aeb67687efebf6ec177e3`
 Checksum file, GPG signature and torrent are next to the ISO:
-`tucniaK-1.1.1-amd64.iso.sha256`, `tucniaK-1.1.1-amd64.iso.asc` and
-`tucniaK-1.1.1-amd64.iso.torrent` in
+`tucniaK-1.1.2-amd64.iso.sha256`, `tucniaK-1.1.2-amd64.iso.asc` and
+`tucniaK-1.1.2-amd64.iso.torrent` in
 https://files.kacmar.online/tucniak/
-Magnet: `magnet:?xt=urn:btih:66df247b318bd3d82e3b82e1fe4392c7b571e7f5&dn=tucniaK-1.1.1-amd64.iso`
+Magnet: `magnet:?xt=urn:btih:64ed2055f2b0951dd9e897b72b8cca5574274e49&dn=tucniaK-1.1.2-amd64.iso`
 Write it to USB with balenaEtcher, Ventoy or `dd`, boot it live without
 installing, and install from the installer icon in the dock (Calamares also starts by itself in the live system; click Exit / Zrušiť to just try it, live lock password is tucniak). Verify the
 ISO signature with the public key `tucniak-public.asc` in this
@@ -114,7 +114,9 @@ are not in Debian and live-build takes them as local .deb files from
   apt repository (address in `iso/config/archives/brave.list.chroot`)
 - `codium_amd64.deb` from the VSCodium apt repository
   (address in `iso/config/archives/vscodium.list.chroot`)
-- `awww_amd64.deb` and `pwvucontrol_amd64.deb`, built from source
+- `awww_amd64.deb` and `pwvucontrol_amd64.deb`, built from source;
+  `tailscale_amd64.deb` from the Tailscale apt repository (address in
+  `iso/config/archives/tailscale.list.chroot`)
   (not in Debian)
 
 Mind the suffix: live-build silently skips local packages without the
@@ -123,7 +125,7 @@ Mind the suffix: live-build silently skips local packages without the
 Then:
 
 ```sh
-sudo ./build.sh 1.1.1
+sudo ./build.sh 1.1.2
 ```
 
 The script checks the .deb packages, runs `lb build` in `iso/` and
@@ -132,6 +134,9 @@ checksum.
 
 ## Versions
 
+- 1.1.2 was released on 21 December 2026: fixes GRUB not booting
+  after installation, fully navy installer slideshow, graphical wifi
+  picker, Tailscale and SSH server preinstalled.
 - 1.1.1 was released on 21 December 2026: fixes the Calamares install
   crash found on physical hardware, installer autostart and dock icon,
   dark Calamares, tucniaK. boot menu, Mint dots wallpaper in the live

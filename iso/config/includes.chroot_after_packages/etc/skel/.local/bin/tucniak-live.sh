@@ -6,5 +6,5 @@ grep -q "boot=live" /proc/cmdline 2>/dev/null || exit 0
 pkill -x hypridle 2>/dev/null || true
 sleep 2
 pgrep -x calamares >/dev/null 2>&1 && exit 0
-notify-send "tucniaK. 1.1.1" "Otváram inštalátor. Len vyskúšať? Klikni Exit, live systém beží ďalej. Heslo zámku: tucniak" 2>/dev/null || true
+notify-send "tucniaK. 1.1.2" "Otváram inštalátor. Len vyskúšať? Klikni Exit, live systém beží ďalej. Heslo zámku: tucniak" 2>/dev/null || true
 exec /usr/local/bin/tucniak-installer

@@ -1,5 +1,14 @@
 # tucniaK. zmeny
 
+## 1.1.2 (21. december 2026)
+
+Opravné vydanie po teste inštalácie na fyzickom hardvéri: po reboote nabehol GRUB bez configu.
+
+- Opravený boot po inštalácii: EFI bootloader-id bez bodky na konci, GRUB sa na konci inštalácie znova nainštaluje a config sa vygeneruje a overí.
+- Calamares slideshow je celé tmavé navy, nie biele okolo loga.
+- Grafický výber wifi z hornej lišty a menu namiesto textového nmtui.
+- Tailscale a SSH server sú predinštalované a zapnuté, prihlásenie do tailnetu je na používateľovi.
+
 ## 1.1.1 (21. december 2026)
 
 Opravné vydanie po teste na fyzickom hardvéri. Inštalácia z 1.1 padala, 1.1.1 ju opravuje.

@@ -33,7 +33,7 @@ while true; do
     Nastavenia)
       sub=$(printf "Sieť\nZvuk\nDisplej\nSpäť" | menu "Nastavenia")
       case "$sub" in
-        Sieť) foot nmtui; break ;;
+        Sieť) $HOME/.local/bin/tucniak-wifi.sh; break ;;
         Zvuk)
           pwvucontrol; if false; then pavucontrol; else foot sh -c 'wpctl status; echo; read -p "Enter zatvorí..." x'; fi
           break ;;
