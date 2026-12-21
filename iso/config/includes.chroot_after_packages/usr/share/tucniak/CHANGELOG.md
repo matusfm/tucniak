@@ -2,7 +2,7 @@
 
 ## 1.1.1 (21. december 2026)
 
-Opravné vydanie po teste na ThinkPad T470s. Inštalácia z 1.1 padala, 1.1.1 ju opravuje.
+Opravné vydanie po teste na fyzickom hardvéri. Inštalácia z 1.1 padala, 1.1.1 ju opravuje.
 
 - Opravený pád Calamares inštalácie (shellprocess: premenná v sed príkaze mýlila Calamares).
 - Inštalátor má ikonu v docku a na ploche live systému a spúšťa sa sám po štarte live systému. Na prvej obrazovke je vysvetlené tlačidlo Exit: kto chce len vyskúšať, klikne Exit a live systém beží ďalej.

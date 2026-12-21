@@ -132,7 +132,7 @@ checksum.
 ## Versions
 
 - 1.1.1 was released on 21 December 2026: fixes the Calamares install
-  crash found on a ThinkPad T470s, installer autostart and dock icon,
+  crash found on physical hardware, installer autostart and dock icon,
   dark Calamares, tucniaK. boot menu, Mint dots wallpaper in the live
   system, no screen lock during installation, live lock password tucniak.
 - 1.1 was released on 20 December 2026: Brave Origin, Thunar, foot,

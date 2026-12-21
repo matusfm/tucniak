@@ -2,7 +2,7 @@
 
 ## 1.1.1 (21 December 2026)
 
-Fix release after testing on a ThinkPad T470s. Installing from 1.1 crashed, 1.1.1 fixes it.
+Fix release after testing on physical hardware. Installing from 1.1 crashed, 1.1.1 fixes it.
 
 - Fixed the Calamares install crash (shellprocess: a variable in a sed command confused Calamares).
 - The installer has an icon in the live dock and on the live desktop and starts by itself after the live system boots. The first screen explains the Exit button: to just try tucniaK., click Exit and the live system keeps running.
