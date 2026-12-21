@@ -15,7 +15,7 @@ it, or try it in a virtual machine.
 
 Web and ISO download: https://kacmar.online/tucniak
 GitHub: https://github.com/matusfm/tucniak
-IRC: #tucniak on irc.kacmar.online, if you want a little time machine.
+IRC: #tucniak on Libera.Chat (irc.libera.chat) in English, and #tucniak on irc.kacmar.online in Slovak, if you want a little time machine.
 AI agents and automation: exact installation steps are in `AGENTS.md`.
 
 ![tucniaK. desktop](assets/tucniaK-desktop-final.png)
