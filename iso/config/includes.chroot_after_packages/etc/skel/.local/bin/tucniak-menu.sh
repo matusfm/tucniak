@@ -62,6 +62,7 @@ Learn: komunita (Bluesky)
 Learn: režim bez stôp
 Trigger: screenshot celej obrazovky
 Trigger: screenshot výberu
+Trigger: screenshot a anotácia (swappy)
 Trigger: nahrávanie obrazovky štart/stop
 Trigger: OCR text zo screenshotu
 Trigger: história schránky
@@ -198,6 +199,7 @@ case "$choice" in
   # Trigger capture a nástroje
   "Trigger: screenshot celej"*) "$HOME/.local/bin/tucniak-screenshot.sh" full ;;
   "Trigger: screenshot výberu") "$HOME/.local/bin/tucniak-screenshot.sh" area ;;
+  "Trigger: screenshot a anotácia"*) "$HOME/.local/bin/tucniak-screenshot.sh" annotate ;;
   "Trigger: nahrávanie"*)
     if pgrep -x wf-recorder >/dev/null; then pkill -INT -x wf-recorder; notify "Nahrávanie uložené do ~/Videos"
     else mkdir -p "$HOME/Videos"; wf-recorder -f "$HOME/Videos/tucniak-$(date +%Y%m%d-%H%M%S).mp4" >/dev/null 2>&1 & notify "Nahrávam obrazovku, stop cez menu Trigger"; fi ;;
