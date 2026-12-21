@@ -2,15 +2,99 @@
 # IRC klient Halloy s prednastavenymi sietami tucniaK.:
 #   irc.kacmar.online #tucniak (slovensky)
 #   irc.libera.chat   #tucniak (anglicky)
-# Prvy start sa spyta na nick cez zenity, zvysok je automaticky.
+# Prvy start sa spyta na nick cez zenity a ukaze navod na jeho
+# registraciu v oboch sietach, zvysok je automaticky.
 # Halloy nie je v Debiane, instaluje sa cez Flatpak (Flathub).
 # Nic sa neinstaluje bez kliknutia pouzivatela v menu.
 L=$(cat "$HOME/.config/tucniak/lang" 2>/dev/null || echo sk)
 APP="org.squidowl.halloy"
 CFGDIR="$HOME/.var/app/$APP/config/halloy"
 CFG="$CFGDIR/config.toml"
+GUIDE="$HOME/.config/tucniak/irc-nick-registration.txt"
 
 notify() { command -v notify-send >/dev/null 2>&1 && notify-send "tucniaK. IRC" "$1"; }
+
+# Navod na registraciu nicku v oboch sietach. Ulozi sa aj do suboru,
+# aby sa k nemu dalo vratit, a ukaze sa v zenity okne na kopirovanie.
+show_registration_guide() {
+  mkdir -p "$(dirname "$GUIDE")"
+  if [ "$L" = en ]; then
+    GTITLE="Register your IRC nickname"
+    GOK="Launch Halloy"
+    cat > "$GUIDE" <<EOF
+Registering the nickname $NICK (optional, but recommended)
+
+IMPORTANT: type these commands in the server window, never in the
+#tucniak channel, and always start with a slash /. Never send your
+password to a channel or to anyone else. Pick a strong, unique
+password, different from your email password. You can select the
+commands below and copy them with Ctrl+C, replacing <password>,
+<email> and <code> with your own details.
+
+1. irc.kacmar.online (Ergo, Slovak #tucniak)
+   /msg NickServ REGISTER <password> <email>
+   A verification code arrives by email, then:
+   /msg NickServ VERIFY $NICK <code>
+   On later connections:
+   /msg NickServ IDENTIFY <password>
+
+2. Libera.Chat (English #tucniak)
+   /msg NickServ REGISTER <password> <email>
+   A verification code arrives by email, then:
+   /msg NickServ VERIFY REGISTER $NICK <code>
+   On later connections:
+   /msg NickServ IDENTIFY <password>
+   Optional nickname protection:
+   /msg NickServ SET ENFORCE ON
+
+Without registering you can chat right away, but nobody guarantees
+the nickname stays yours, someone else could use it.
+
+This guide is also saved in $GUIDE, come back to it any time.
+Halloy starts when you close this window.
+EOF
+  else
+    GTITLE="Registrácia IRC nicku"
+    GOK="Spustiť Halloy"
+    cat > "$GUIDE" <<EOF
+Registrácia nicku $NICK (dobrovoľná, ale odporúčaná)
+
+DÔLEŽITÉ: príkazy píš v okne servera, nikdy nie do kanála
+#tucniak, a vždy začínaj lomkou /. Heslo nikdy neposielaj do
+kanála ani nikomu inému. Zvoľ silné jedinečné heslo, iné než
+do emailu. Príkazy nižšie si môžeš označiť a skopírovať
+Ctrl+C, <heslo>, <email> a <kod> nahraď svojimi údajmi.
+
+1. irc.kacmar.online (Ergo, slovenský #tucniak)
+   /msg NickServ REGISTER <heslo> <email>
+   Na email príde overovací kód, potom:
+   /msg NickServ VERIFY $NICK <kod>
+   Pri ďalšom pripojení:
+   /msg NickServ IDENTIFY <heslo>
+
+2. Libera.Chat (anglický #tucniak)
+   /msg NickServ REGISTER <heslo> <email>
+   Na email príde overovací kód, potom:
+   /msg NickServ VERIFY REGISTER $NICK <kod>
+   Pri ďalšom pripojení:
+   /msg NickServ IDENTIFY <heslo>
+   Voliteľne ochrana nicku:
+   /msg NickServ SET ENFORCE ON
+
+Bez registrácie môžeš písať hneď, nick ti však nikto
+negarantuje a môže ho použiť niekto iný.
+
+Návod je uložený aj v $GUIDE, kedykoľvek sa k nemu vrátiš.
+Po zatvorení tohto okna sa Halloy spustí.
+EOF
+  fi
+  if command -v zenity >/dev/null 2>&1; then
+    zenity --text-info --title "$GTITLE" --filename "$GUIDE" \
+      --width 760 --height 600 --ok-label "$GOK" 2>/dev/null || true
+  else
+    notify "$GUIDE"
+  fi
+}
 
 # --- instalacia, ak Halloy chyba ---
 if ! command -v halloy >/dev/null 2>&1 && ! flatpak info "$APP" >/dev/null 2>&1; then
@@ -63,6 +147,7 @@ port = 6697
 use_tls = true
 channels = ["#tucniak"]
 EOF
+  show_registration_guide
 fi
 
 # --- spustenie ---
