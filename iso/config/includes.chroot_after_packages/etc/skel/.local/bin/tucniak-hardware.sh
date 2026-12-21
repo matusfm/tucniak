@@ -1,5 +1,6 @@
 #!/bin/sh
-# tucniaK. hardver: detekcia NVIDIA, kodekov a fingerprintu s ponukou instalacie.
+# tucniaK. hardver: detekcia NVIDIA, kodekov, fingerprintu a ThinkPad ventilatora
+# (thinkfan) s ponukou instalacie.
 # Nic sa neinstaluje automaticky, kazdy krok potvrdzuje pouzivatel.
 L=$(cat "$HOME/.config/tucniak/lang" 2>/dev/null || echo sk)
 say() { if [ "$L" = en ]; then echo "$2"; else echo "$1"; fi; }
@@ -88,6 +89,74 @@ else
     fprintd-enroll || say "Zapísanie zlyhalo, čítačka asi nie je podporovaná." \
                           "Enroll failed, the reader is probably unsupported."
   fi
+fi
+echo
+
+# --- Lenovo ThinkPad: thinkfan ---
+say "Ventilátor (Lenovo ThinkPad):" "Fan (Lenovo ThinkPad):"
+vendor=$(cat /sys/devices/virtual/dmi/id/sys_vendor 2>/dev/null || echo "")
+family=$(cat /sys/devices/virtual/dmi/id/product_family 2>/dev/null || echo "")
+product=$(cat /sys/devices/virtual/dmi/id/product_name 2>/dev/null || echo "")
+is_thinkpad=0
+case "$vendor $family $product" in
+  *[Tt]hink[Pp]ad*) is_thinkpad=1 ;;
+esac
+# /proc/acpi/ibm/fan existuje len s thinkpad_acpi, to je najistejsi znak
+[ -e /proc/acpi/ibm/fan ] && is_thinkpad=1
+if [ "$is_thinkpad" -eq 1 ]; then
+  say "  Našiel sa ThinkPad ($vendor $family $product)." \
+      "  ThinkPad found ($vendor $family $product)."
+  if [ -e /proc/acpi/ibm/fan ]; then
+    grep -E '^(status|speed|level):' /proc/acpi/ibm/fan | sed 's/^/  /' || true
+  fi
+  if command -v thinkfan >/dev/null 2>&1 && systemctl is-active --quiet thinkfan 2>/dev/null; then
+    say "  thinkfan beží, ventilátor riadi podľa teploty." \
+        "  thinkfan is running, the fan follows the temperature."
+  else
+    say "  thinkfan stíši ventilátor, pri nízkej teplote ho vypne." \
+        "  thinkfan quiets the fan and stops it at low temperature."
+    say "  Inštalácia: balík thinkfan, fan_control=1 pre thinkpad_acpi" \
+        "  Install: thinkfan package, fan_control=1 for thinkpad_acpi"
+    say "  a config /etc/thinkfan.yaml (0 do 50 C, plný výkon od 65 C)." \
+        "  and /etc/thinkfan.yaml (off up to 50 C, full speed from 65 C)."
+    if ask "Nainštalovať a zapnúť thinkfan?" "Install and enable thinkfan?"; then
+      sudo apt update && sudo apt install -y thinkfan
+      # zalohy povodnych configov, ak existuju
+      for f in /etc/modprobe.d/thinkfan.conf /etc/thinkfan.yaml; do
+        if [ -f "$f" ]; then sudo cp -a "$f" "$f.bak-tucniak"; fi
+      done
+      echo "options thinkpad_acpi fan_control=1" | sudo tee /etc/modprobe.d/thinkfan.conf >/dev/null
+      sudo tee /etc/thinkfan.yaml >/dev/null <<'YAML'
+sensors:
+  - tpacpi: /proc/acpi/ibm/thermal
+fans:
+  - tpacpi: /proc/acpi/ibm/fan
+levels:
+  - [0, 0, 50]
+  - [1, 48, 60]
+  - [2, 55, 65]
+  - [3, 60, 70]
+  - [7, 65, 32767]
+YAML
+      # fan_control plati az po opatovnom nacitani modulu
+      sudo modprobe -r thinkpad_acpi 2>/dev/null || true
+      sudo modprobe thinkpad_acpi
+      sudo systemctl enable --now thinkfan || sudo systemctl restart thinkfan
+      if systemctl is-active --quiet thinkfan; then
+        say "  thinkfan beží. Ventilátor by mal do minúty stíchnuť." \
+            "  thinkfan is running. The fan should quiet down within a minute."
+        if [ -e /proc/acpi/ibm/fan ]; then
+          grep -E '^(status|speed|level):' /proc/acpi/ibm/fan | sed 's/^/  /' || true
+        fi
+      else
+        say "  thinkfan sa nepodarilo spustiť, pozri: systemctl status thinkfan" \
+            "  thinkfan failed to start, check: systemctl status thinkfan"
+      fi
+    fi
+  fi
+else
+  say "  ThinkPad sa nenašiel, thinkfan netreba." \
+      "  No ThinkPad found, thinkfan is not needed."
 fi
 echo
 say "Hotovo." "Done."
