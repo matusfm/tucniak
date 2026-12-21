@@ -128,3 +128,11 @@ Setup: nastavenia (všetko)	Setup: settings (all)
 Setup: prístupnosť	Setup: accessibility
 Setup: informácie o systéme	Setup: system information
 Setup: disky a USB	Setup: disks and USB
+Install balíček: kancelária LibreOffice	Install bundle: LibreOffice office
+Install balíček: kancelária OnlyOffice	Install bundle: OnlyOffice office
+Install balíček: tvorba	Install bundle: creation
+Install balíček: hry rozšírené	Install bundle: extended games
+Install balíček: vývoj	Install bundle: development
+Install balíček: komunikácia	Install bundle: communication
+Install balíček: virtualizácia	Install bundle: virtualization
+Install balíček: vybrať balíčky (welcome)	Install bundle: pick bundles (welcome)

@@ -136,6 +136,14 @@ Install: prehliadač
 Install: editor a terminál
 Install: pridať web appku
 Install: Tor Browser (voliteľné)
+Install balíček: kancelária LibreOffice
+Install balíček: kancelária OnlyOffice
+Install balíček: tvorba
+Install balíček: hry rozšírené
+Install balíček: vývoj
+Install balíček: komunikácia
+Install balíček: virtualizácia
+Install balíček: vybrať balíčky (welcome)
 Install AI: Claude Code
 Install AI: Codex
 Install AI: Gemini CLI
@@ -320,6 +328,14 @@ case "$choice" in
   "Install: editor a terminál") pick_pkg "codium neovim foot kitty ghostty helix micro" ;;
   "Install: pridať web appku") "$HOME/.local/bin/tucniak-webapp.sh" add ;;
   "Install: Tor Browser (voliteľné)") term_hold 'sudo apt update && sudo apt install -y torbrowser-launcher && echo "Tor Browser nainštalovaný, nájdeš ho v aplikáciách" ' ;;
+  "Install balíček: kancelária LibreOffice") "$HOME/.local/bin/tucniak-bundles.sh" kancelaria-libreoffice ;;
+  "Install balíček: kancelária OnlyOffice") "$HOME/.local/bin/tucniak-bundles.sh" kancelaria-onlyoffice ;;
+  "Install balíček: tvorba") "$HOME/.local/bin/tucniak-bundles.sh" tvorba ;;
+  "Install balíček: hry"*) "$HOME/.local/bin/tucniak-bundles.sh" hry ;;
+  "Install balíček: vývoj") "$HOME/.local/bin/tucniak-bundles.sh" vyvoj ;;
+  "Install balíček: komunikácia") "$HOME/.local/bin/tucniak-bundles.sh" komunikacia ;;
+  "Install balíček: virtualizácia") "$HOME/.local/bin/tucniak-bundles.sh" virtualizacia ;;
+  "Install balíček: vybrať"*) "$HOME/.local/bin/tucniak-bundles.sh" ;;
   "Install AI: Claude Code") term_hold 'curl -fsSL https://claude.ai/install.sh | bash' ;;
   "Install AI: Codex") term_hold 'curl -fsSL https://chatgpt.com/codex/install.sh | sh' ;;
   "Install AI: Gemini CLI") term_hold 'command -v npm >/dev/null 2>&1 || sudo apt install -y nodejs npm; npm install -g --prefix="$HOME/.local" @google/gemini-cli' ;;
