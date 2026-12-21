@@ -9,6 +9,7 @@
 - Low battery warnings at 20 and 10 percent, unified Settings in the Setup menu including accessibility.
 - Optional app bundles in the welcome screen and menu: office (LibreOffice or OnlyOffice), creation, games, development, communication and virtualisation, installed only on click with sizes shown first.
 - Optional Halloy IRC client with the #tucniak channels preset on irc.kacmar.online (Slovak) and Libera.Chat (English). The first start asks for a nick and shows a nick registration guide for both networks.
+- Modern CLI essentials are preinstalled: ripgrep, fd, bat, eza, fzf, zoxide, btop, ncdu, jq and httpie. Slovak localization was completed across the menu, welcome screen and notifications.
 
 ## 1.1.2 (21 December 2026)
 

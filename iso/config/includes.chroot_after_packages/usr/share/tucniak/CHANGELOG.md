@@ -9,6 +9,7 @@
 - Upozornenie na slabú batériu pri 20 a 10 percentách, jednotné nastavenia v menu Setup vrátane prístupnosti.
 - Voliteľné balíčky aplikácií vo welcome a menu: kancelária (LibreOffice alebo OnlyOffice), tvorba, hry, vývoj, komunikácia a virtualizácia, inštalujú sa len po kliknutí a veľkosti sa ukážu vopred.
 - Voliteľný IRC klient Halloy s prednastavenými kanálmi #tucniak na irc.kacmar.online (slovensky) a Libera.Chat (anglicky). Prvý štart sa spýta na nick a ukáže návod na registráciu nicku v oboch sieťach.
+- Moderné CLI nástroje sú predinštalované: ripgrep, fd, bat, eza, fzf, zoxide, btop, ncdu, jq a httpie. Slovenčina je doplnená v menu, privítaní aj notifikáciách.
 
 ## 1.1.2 (21. december 2026)
 
