@@ -74,16 +74,16 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 
 ## Download
 
-The current release is 1.1.2 (21 December 2026), a fix release for GRUB not booting after installation in 1.1.1. The release page and
+The current release is 1.2 (21 December 2026): redesigned Super menu with categories and icons, optional app bundles, Halloy IRC client with preset #tucniak channels, hardware detection and thinkfan. The release page and
 checksum are at https://kacmar.online/tucniak
-ISO: https://files.kacmar.online/tucniak/tucniaK-1.1.2-amd64.iso
-(3,188,801,536 bytes, about 3.0 GB)
-SHA256: `4cee2f0ebb9e05c6fe7b82374dc961ecafc36e56355aeb67687efebf6ec177e3`
+ISO: https://files.kacmar.online/tucniak/tucniaK-1.2-amd64.iso
+(3,204,448,256 bytes, about 3.0 GB)
+SHA256: `89fcd346c2f0ad7e9f31c79d59d56e7d6d4333d37f8ca218778d7c6d4cd830df`
 Checksum file, GPG signature and torrent are next to the ISO:
-`tucniaK-1.1.2-amd64.iso.sha256`, `tucniaK-1.1.2-amd64.iso.asc` and
-`tucniaK-1.1.2-amd64.iso.torrent` in
+`tucniaK-1.2-amd64.iso.sha256`, `tucniaK-1.2-amd64.iso.asc` and
+`tucniaK-1.2-amd64.iso.torrent` in
 https://files.kacmar.online/tucniak/
-Magnet: `magnet:?xt=urn:btih:64ed2055f2b0951dd9e897b72b8cca5574274e49&dn=tucniaK-1.1.2-amd64.iso`
+Magnet: `magnet:?xt=urn:btih:1c2305eb280269fad816e43b13936c8d072cb28a&dn=tucniaK-1.2-amd64.iso`
 Write it to USB with balenaEtcher, Ventoy or `dd`, boot it live without
 installing, and install from the installer icon in the dock (Calamares also starts by itself in the live system; click Exit / Zrušiť to just try it, live lock password is tucniak). Verify the
 ISO signature with the public key `tucniak-public.asc` in this
@@ -127,7 +127,7 @@ Mind the suffix: live-build silently skips local packages without the
 Then:
 
 ```sh
-sudo ./build.sh 1.1.2
+sudo ./build.sh 1.2
 ```
 
 The script checks the .deb packages, runs `lb build` in `iso/` and
@@ -136,6 +136,10 @@ checksum.
 
 ## Versions
 
+- 1.2 was released on 21 December 2026: Super menu with
+  categories and icons, Super alone opens the menu, fastfetch logo,
+  hardware detection, thinkfan, mpv and imv, low battery warnings,
+  optional bundles and Halloy IRC with preset channels.
 - 1.1.2 was released on 21 December 2026: fixes GRUB not booting
   after installation, fully navy installer slideshow, graphical wifi
   picker, Tailscale and SSH server preinstalled.
