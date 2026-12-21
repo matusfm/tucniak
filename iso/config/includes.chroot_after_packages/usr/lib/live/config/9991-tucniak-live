@@ -1,0 +1,7 @@
+#!/bin/sh
+# tucniaK. live: heslo live používateľa je "tucniak", aby fungoval zámok obrazovky.
+if id tucniak >/dev/null 2>&1; then
+  echo "tucniak:tucniak" | chpasswd 2>/dev/null || true
+  chmod +x /home/tucniak/Desktop/install-tucniak.desktop 2>/dev/null || true
+  chown tucniak:tucniak /home/tucniak/Desktop/install-tucniak.desktop 2>/dev/null || true
+fi

@@ -71,23 +71,21 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 
 ## Download
 
-The current release is 1.1 (20 December 2026). The release page and
+The current release is 1.1.1 (21 December 2026), a fix release for the Calamares install crash in 1.1. The release page and
 checksum are at https://kacmar.online/tucniak
-ISO: https://files.kacmar.online/tucniak/tucniaK-1.1-amd64.iso
+ISO: https://files.kacmar.online/tucniak/tucniaK-1.1.1-amd64.iso
 (3,155,410,944 bytes, about 3.0 GB)
-SHA256: `5c35694566c7707292eac72dd74b40334e2fa7206961e20a6696840d74aaeb63`
+SHA256: `a6612ec220f192c41975f2cc07f3851dd639edfbc5e6a7049f4a453d81a0ee39`
 Checksum file, GPG signature and torrent are next to the ISO:
-`tucniaK-1.1-amd64.iso.sha256`, `tucniaK-1.1-amd64.iso.asc` and
-`tucniaK-1.1-amd64.iso.torrent` in
+`tucniaK-1.1.1-amd64.iso.sha256`, `tucniaK-1.1.1-amd64.iso.asc` and
+`tucniaK-1.1.1-amd64.iso.torrent` in
 https://files.kacmar.online/tucniak/
-Magnet: `magnet:?xt=urn:btih:23168d410d15ffe3cd8af9d59614d2e9ba6a755a&dn=tucniaK-1.1-amd64.iso`
+Magnet: `magnet:?xt=urn:btih:66df247b318bd3d82e3b82e1fe4392c7b571e7f5&dn=tucniaK-1.1.1-amd64.iso`
 Write it to USB with balenaEtcher, Ventoy or `dd`, boot it live without
-installing, and install from the desktop icon (Calamares). Verify the
+installing, and install from the installer icon in the dock (Calamares also starts by itself in the live system; click Exit / Zrušiť to just try it, live lock password is tucniak). Verify the
 ISO signature with the public key `tucniak-public.asc` in this
 repository, fingerprint
 `918A 895A 0220 E14C CE3D 79B5 CE7F 41BD 2216 B315`.
-Version 1.0 stays downloadable for a few more days at
-https://files.kacmar.online/tucniak/tucniaK-1.0-amd64.iso
 An existing 1.0 installation is updated by `./tucniak-update.sh`
 (run `--dry-run` first). The exact procedure for humans and AI agents
 is in `AGENTS.md`.
@@ -115,6 +113,8 @@ are not in Debian and live-build takes them as local .deb files from
   apt repository (address in `iso/config/archives/brave.list.chroot`)
 - `codium_amd64.deb` from the VSCodium apt repository
   (address in `iso/config/archives/vscodium.list.chroot`)
+- `awww_amd64.deb` and `pwvucontrol_amd64.deb`, built from source
+  (not in Debian)
 
 Mind the suffix: live-build silently skips local packages without the
 `_amd64.deb` or `_all.deb` suffix, and they are then missing in the ISO.
@@ -122,7 +122,7 @@ Mind the suffix: live-build silently skips local packages without the
 Then:
 
 ```sh
-sudo ./build.sh 1.1
+sudo ./build.sh 1.1.1
 ```
 
 The script checks the .deb packages, runs `lb build` in `iso/` and
@@ -131,11 +131,14 @@ checksum.
 
 ## Versions
 
+- 1.1.1 was released on 21 December 2026: fixes the Calamares install
+  crash found on a ThinkPad T470s, installer autostart and dock icon,
+  dark Calamares, tucniaK. boot menu, Mint dots wallpaper in the live
+  system, no screen lock during installation, live lock password tucniak.
 - 1.1 was released on 20 December 2026: Brave Origin, Thunar, foot,
   VSCodium, fuzzel, swaync, icon bar, full menu, English and security
   features. Changes are tracked in `CHANGELOG.md`.
-- 1.0 was released on 19 December 2026, the ISO is 3.0 GB and stays
-  available for download on the web for a few more days.
+- 1.0 was released on 19 December 2026.
 
 ## Author
 

@@ -4,22 +4,38 @@
 WALLDIR="$HOME/Pictures/wallpapers"
 STATE="$HOME/.local/state/tucniak"
 mkdir -p "$STATE"
+# jazyk: sk (predvolené) alebo en, prepína Setup: jazyk / tucniak-lang.sh
+TUCNIAK_LANG=$(cat "$HOME/.config/tucniak/lang" 2>/dev/null || echo sk)
+MENU_DICT="$HOME/.local/share/tucniak/menu-en.tsv"
+[ -f "$MENU_DICT" ] || MENU_DICT="/usr/share/tucniak/menu-en.tsv"
+tr_items() { # SK -> EN podľa slovníka, len v angličtine
+  if [ "$TUCNIAK_LANG" = en ] && [ -f "$MENU_DICT" ]; then
+    awk -F'\t' 'NR==FNR { if ($1 !~ /^#/) m[$1]=$2; next } { print ($0 in m) ? m[$0] : $0 }' "$MENU_DICT" -
+  else cat; fi
+}
+untr_items() { # EN -> SK, aby case nižšie sedel v oboch jazykoch
+  if [ "$TUCNIAK_LANG" = en ] && [ -f "$MENU_DICT" ]; then
+    awk -F'\t' 'NR==FNR { if ($1 !~ /^#/) m[$2]=$1; next } { print ($0 in m) ? m[$0] : $0 }' "$MENU_DICT" -
+  else cat; fi
+}
 FILTER=${1:-}
 
 menu() {
   if command -v fuzzel >/dev/null 2>&1; then fuzzel --dmenu --prompt "tucniaK.: " --width 60 --lines 16
-  else wofi --dmenu --prompt "tucniaK." --width 560 --lines 16 --insensitive; fi
+  else fuzzel --dmenu --prompt "tucniaK.: " --width 60 --lines 16; fi
 }
 term() {
   if command -v foot >/dev/null 2>&1; then foot sh -c "$1"; else kitty -e sh -c "$1"; fi
 }
-term_hold() { term "$1; echo; read -p \"Hotovo, Enter zatvorí...\" x"; }
-notify() { notify-send "tucniaK." "$1" 2>/dev/null || true; }
+term_hold() {
+  if [ "$TUCNIAK_LANG" = en ]; then term "$1; echo; read -p \"Done, Enter closes...\" x"
+  else term "$1; echo; read -p \"Hotovo, Enter zatvorí...\" x"; fi
+}
+notify() { notify-send "tucniaK." "$(printf '%s\n' "$1" | tr_items)" 2>/dev/null || true; }
 set_wall() {
-  printf 'splash = false\nwallpaper {\n    monitor =\n    path = %s\n    fit_mode = cover\n}\n' "$1" > "$HOME/.config/hypr/hyprpaper.conf"
-  if command -v awww >/dev/null 2>&1; then awww img "$1" --transition-type fade 2>/dev/null || true
-  else hyprctl hyprpaper preload "$1" >/dev/null 2>&1 || true
-       hyprctl hyprpaper wallpaper ",$1" >/dev/null 2>&1 || { pkill hyprpaper; hyprpaper >/dev/null 2>&1 & }; fi
+  mkdir -p "$HOME/.config/tucniak"
+  echo "$1" > "$HOME/.config/tucniak/current-wallpaper"
+  awww img "$1" --transition-type fade --transition-duration 1 >/dev/null 2>&1 || { awww-daemon >/dev/null 2>&1 & sleep 1; awww img "$1" >/dev/null 2>&1; }
 }
 pick_pkg() { # $1 = zoznam balíkov, nainštaluje vybraný
   p=$(printf '%s\n' $1 | menu)
@@ -43,6 +59,7 @@ Learn: neovim cheat sheet
 Learn: Bash cheat sheet
 Learn: Tmux cheat sheet
 Learn: komunita (Bluesky)
+Learn: režim bez stôp
 Trigger: screenshot celej obrazovky
 Trigger: screenshot výberu
 Trigger: nahrávanie obrazovky štart/stop
@@ -90,6 +107,7 @@ Setup: bluetooth
 Setup: displej a monitory
 Setup: klávesnica, myš a touchpad
 Setup: predvolené aplikácie
+Setup: jazyk (slovenčina / English)
 Setup: firewall
 Setup: editovať configy
 Setup: editovať klávesové skratky
@@ -101,9 +119,17 @@ Install: TUI aplikácie
 Install: Docker a služby
 Install: vývojárske nástroje
 Install: gaming
+Learn: zdroje balíkov (Debian)
+Learn: Windows aplikácie a .exe
+Setup: napájanie a batéria
+Setup: tlačiareň a skener
+Install: Windows aplikácie (Bottles)
+Install: multimédiá (video, Spotify, Netflix)
+Install: kancelária (Office dokumenty)
 Install: prehliadač
 Install: editor a terminál
 Install: pridať web appku
+Install: Tor Browser (voliteľné)
 Install AI: Claude Code
 Install AI: Codex
 Install AI: Gemini CLI
@@ -142,19 +168,25 @@ EOF
 }
 
 if [ -n "$FILTER" ]; then
-  choice=$(items | grep "^$FILTER" | menu)
+  choice=$(items | grep "^$FILTER" | tr_items | menu)
 else
-  choice=$(items | menu)
+  choice=$(items | tr_items | menu)
 fi
+choice=$(printf '%s\n' "$choice" | untr_items)
 [ -n "$choice" ] || exit 0
 
 case "$choice" in
-  "Aplikácie:"*) if command -v fuzzel >/dev/null 2>&1; then fuzzel; else wofi --show drun; fi ;;
+  "Aplikácie:"*) if command -v fuzzel >/dev/null 2>&1; then fuzzel; else fuzzel; fi ;;
   # Learn
   "Learn: klávesové"*) "$HOME/.local/bin/tucniak-cheatsheet.sh" ;;
-  "Learn: o tucniaK.") term_hold 'clear; echo tucniaK.; echo "Debian + Hyprland pre ľudí zvyknutých na Debian."; echo; fastfetch; echo; [ -f /usr/share/tucniak/CHANGELOG.md ] && head -30 /usr/share/tucniak/CHANGELOG.md' ;;
-  "Learn: čo je nové") term 'less /usr/share/tucniak/CHANGELOG.md 2>/dev/null || less "$HOME/CHANGELOG.md"' ;;
+  "Learn: o tucniaK.") term_hold 'clear; echo tucniaK.; echo "Debian + Hyprland pre ľudí zvyknutých na Debian. / for people used to Debian."; echo; fastfetch; echo; [ -f /usr/share/tucniak/CHANGELOG.md ] && head -30 /usr/share/tucniak/CHANGELOG.md' ;;
+  "Learn: čo je nové")
+    if [ "$TUCNIAK_LANG" = en ] && [ -f /usr/share/tucniak/CHANGELOG.en.md ]; then term 'less /usr/share/tucniak/CHANGELOG.en.md'
+    else term 'less /usr/share/tucniak/CHANGELOG.md 2>/dev/null || less "$HOME/CHANGELOG.md"'; fi ;;
   "Learn: privítanie") "$HOME/.local/bin/tucniak-welcome.sh" --force ;;
+  "Learn: režim bez stôp")
+    if [ "$TUCNIAK_LANG" = en ]; then term_hold 'clear; echo "No-trace mode"; echo; echo "When booting from USB, pick in the GRUB menu:"; echo "  tucniaK. rezim bez stop (live v RAM)"; echo; echo "The whole system runs only in RAM, nothing is written to disk,"; echo "no swap and no persistence. No traces remain after shutdown."; echo; echo "Note: you need enough RAM, at least 8 GB recommended."'
+    else term_hold 'clear; echo "Režim bez stôp"; echo; echo "Pri boote z USB si v GRUB menu vyber:"; echo "  tucniaK. rezim bez stop (live v RAM)"; echo; echo "Celý systém beží len v RAM, nič sa nezapisuje na disk,"; echo "nepoužíva sa swap ani persistence. Po vypnutí nezostanú stopy."; echo; echo "Pozor: potrebuješ dosť RAM, aspoň 8 GB odporúčame."'; fi ;;
   "Learn: manuál"*) xdg-open https://kacmar.online/tucniak ;;
   "Learn: Hyprland wiki") xdg-open https://wiki.hypr.land ;;
   "Learn: Debian wiki") xdg-open https://wiki.debian.org ;;
@@ -183,10 +215,17 @@ case "$choice" in
   "Trigger: transkódovať video") term_hold 'read -p "Cesta k videu: " f; ffmpeg -i "$f" -c:v libx264 -crf 23 -c:a aac "${f%.*}-tucniak.mp4"' ;;
   "Trigger: transkódovať obrázok") term_hold 'read -p "Cesta k obrázku: " f; convert "$f" "${f%.*}.webp" 2>/dev/null || ffmpeg -i "$f" "${f%.*}.webp"' ;;
   "Trigger: speed test") term_hold 'command -v speedtest-cli >/dev/null && speedtest-cli || curl -s https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py | python3 -' ;;
+  "Install: kancelária"*) pick_pkg "libreoffice libreoffice-writer libreoffice-calc libreoffice-impress" ;;
+  "Install: multimédiá"*) pick_pkg "mpv vlc celluloid" ;;
+  "Install: Windows aplikácie"*) term_hold 'flatpak install -y flathub com.usebottles.bottles && flatpak run com.usebottles.bottles' ;;
+  "Setup: tlačiareň"*) system-config-printer >/dev/null 2>&1 & ;;
+  "Setup: napájanie"*) term_hold 'powerprofilesctl list; echo; read -p "Profil (balanced/performance/power-saver): " pr; [ -n "$pr" ] && powerprofilesctl set "$pr"; powerprofilesctl get' ;;
+  "Learn: Windows aplikácie"*) term_hold 'echo "Programy .exe z Windowsu v tucniaK. priamo nebežia."; echo "Väčšina vecí má linuxovú alebo webovú verziu:"; echo "  Office -> Install: kancelária, alebo office.com v prehliadači"; echo "  Teams/Zoom -> webová verzia v Brave Origin"; echo "  Hry -> Install: gaming (Steam a Proton)"; echo "  Ostatné .exe -> Install: Windows aplikácie (Bottles)"' ;;
+  "Learn: zdroje balíkov"*) term_hold 'echo "Zdroje balíkov tucniaK.:"; grep -rh ^deb /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null; grep -rh ^URIs /etc/apt/sources.list.d/*.sources 2>/dev/null; echo; echo "Debian 13 stable + backports pre Hyprland, Brave a VSCodium repozitáre."; echo "Non-free firmware je zapnutý kvôli wifi a grafike na reálnom hardvéri."' ;;
   # Toggle prepínače
   "Toggle: nerušiť"*)
     if command -v swaync-client >/dev/null 2>&1; then swaync-client -d >/dev/null; notify "Nerušiť prepnuté"
-    else makoctl mode -t do-not-disturb 2>/dev/null; notify "Nerušiť prepnuté"; fi ;;
+    else swaync-client -d 2>/dev/null; notify "Nerušiť prepnuté"; fi ;;
   "Toggle: idle zámok"*)
     if pgrep -x hypridle >/dev/null; then pkill -x hypridle; notify "Idle zámok vypnutý"
     else hypridle >/dev/null 2>&1 & notify "Idle zámok zapnutý"; fi ;;
@@ -237,7 +276,7 @@ case "$choice" in
     if command -v cmatrix >/dev/null 2>&1; then term 'cmatrix -b'; else hyprlock; fi ;;
   # Setup
   "Setup: sieť") term 'nmtui' ;;
-  "Setup: zvuk") if command -v pwvucontrol >/dev/null 2>&1; then pwvucontrol; else pavucontrol; fi ;;
+  "Setup: zvuk") if command -v pwvucontrol >/dev/null 2>&1; then pwvucontrol; else pwvucontrol; fi ;;
   "Setup: bluetooth") blueman-manager ;;
   "Setup: displej"*)
     if command -v nwg-displays >/dev/null 2>&1; then nwg-displays
@@ -245,6 +284,7 @@ case "$choice" in
     else term_hold 'hyprctl monitors'; fi ;;
   "Setup: klávesnica"*) term_hold 'hyprctl devices; echo; echo "Nastavenia vstupu sú v ~/.config/hypr/hyprland.conf v sekcii input."; read -p "Otvoriť config? Enter áno, Ctrl+C nie " x; ${EDITOR:-nvim} "$HOME/.config/hypr/hyprland.conf"' ;;
   "Setup: predvolené"*) term_hold 'echo "Prehliadač: $(xdg-settings get default-web-browser)"; echo "Súbory: $(xdg-mime query default inode/directory)"; echo "Text: $(xdg-mime query default text/plain)"; echo; read -p "Nastaviť Brave Origin ako prehliadač? Enter áno " x; xdg-settings set default-web-browser brave-origin.desktop' ;;
+  "Setup: jazyk"*) "$HOME/.local/bin/tucniak-lang.sh" select ;;
   "Setup: firewall") term_hold 'sudo ufw status verbose; echo; read -p "Zapnúť firewall (ufw enable)? Enter áno, Ctrl+C nie " x; sudo ufw enable' ;;
   "Setup: editovať configy")
     f=$(printf '%s\n' hyprland.conf waybar/config waybar/style.css fuzzel/fuzzel.ini foot/foot.ini swaync/style.css | menu)
@@ -261,10 +301,11 @@ case "$choice" in
   "Install: TUI aplikácie") pick_pkg "btop lazygit ranger ncdu mc nnn lf vifm calcurse newsboat" ;;
   "Install: Docker a služby") term_hold 'sudo apt update && sudo apt install -y docker.io docker-compose && sudo usermod -aG docker "$USER" && echo "Odhlás sa a prihlás znova pre skupinu docker"' ;;
   "Install: vývojárske nástroje") pick_pkg "nodejs npm golang cargo rustc default-jdk php python3-pip sqlite3 postgresql-client mariadb-client redis-tools" ;;
-  "Install: gaming") pick_pkg "steam-installer lutris mangohud gamemode retroarch" ;;
+  "Install: gaming") term_hold 'sudo dpkg --add-architecture i386 && sudo apt update && sudo apt install -y steam-installer mangohud gamemode' ;;
   "Install: prehliadač") pick_pkg "brave-origin firefox-esr chromium" ;;
   "Install: editor a terminál") pick_pkg "codium neovim foot kitty ghostty helix micro" ;;
   "Install: pridať web appku") "$HOME/.local/bin/tucniak-webapp.sh" add ;;
+  "Install: Tor Browser (voliteľné)") term_hold 'sudo apt update && sudo apt install -y torbrowser-launcher && echo "Tor Browser nainštalovaný, nájdeš ho v aplikáciách" ' ;;
   "Install AI: Claude Code") term_hold 'curl -fsSL https://claude.ai/install.sh | bash' ;;
   "Install AI: Codex") term_hold 'curl -fsSL https://chatgpt.com/codex/install.sh | sh' ;;
   "Install AI: Gemini CLI") term_hold 'command -v npm >/dev/null 2>&1 || sudo apt install -y nodejs npm; npm install -g --prefix="$HOME/.local" @google/gemini-cli' ;;

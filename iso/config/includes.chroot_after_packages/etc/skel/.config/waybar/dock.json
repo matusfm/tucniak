@@ -2,13 +2,14 @@
   "layer": "top",
   "position": "bottom",
   "height": 64,
-  "width": 420,
+  "width": 500,
   "margin-bottom": 10,
   "spacing": 4,
-  "modules-center": ["image#launcher", "image#brave", "image#nautilus", "image#code", "image#kitty"],
-  "image#launcher": { "path": "/usr/share/tucniak/tucniak.png", "size": 44, "on-click": "wofi --show drun", "tooltip": false },
+  "modules-center": ["image#launcher", "image#brave", "image#thunar", "image#codium", "image#foot", "image#installer"],
+  "image#launcher": { "path": "/usr/share/tucniak/tucniak.png", "size": 44, "on-click": "fuzzel", "tooltip": false },
   "image#brave": { "path": "/usr/share/icons/hicolor/128x128/apps/brave-origin.png", "size": 44, "on-click": "brave-origin", "tooltip": false },
-  "image#nautilus": { "path": "/usr/share/icons/hicolor/scalable/apps/org.gnome.Nautilus.svg", "size": 44, "on-click": "nautilus", "tooltip": false },
-  "image#code": { "path": "/usr/share/pixmaps/vscode.png", "size": 44, "on-click": "code", "tooltip": false },
-  "image#kitty": { "path": "/usr/share/icons/hicolor/scalable/apps/kitty.svg", "size": 44, "on-click": "kitty", "tooltip": false }
+  "image#thunar": { "path": "/usr/share/icons/hicolor/scalable/apps/org.xfce.thunar.svg", "size": 44, "on-click": "thunar", "tooltip": false },
+  "image#codium": { "path": "/usr/share/pixmaps/vscodium.png", "size": 44, "on-click": "codium", "tooltip": false },
+  "image#installer": { "path": "/usr/share/tucniak/logo.png", "size": 44, "on-click": "/usr/local/bin/tucniak-installer", "tooltip": true, "tooltip-format": "Inštalovať tucniaK." },
+  "image#foot": { "path": "/usr/share/icons/hicolor/scalable/apps/foot.svg", "size": 44, "on-click": "foot", "tooltip": false }
 }

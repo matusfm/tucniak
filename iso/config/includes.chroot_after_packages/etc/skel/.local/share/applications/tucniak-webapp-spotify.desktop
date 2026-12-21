@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Spotify
+Comment=Web appka tucniaK.
+Exec=brave-origin --app=https://open.spotify.com --class=tucniak-webapp-spotify
+Icon=brave-origin
+Terminal=false
+Categories=Network;
+StartupWMClass=tucniak-webapp-spotify

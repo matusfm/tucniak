@@ -1,11 +1,28 @@
 # tucniaK. zmeny
 
-## 1.1 (pracovná verzia, nevydané)
+## 1.1.1 (21. december 2026)
+
+Opravné vydanie po teste na ThinkPad T470s. Inštalácia z 1.1 padala, 1.1.1 ju opravuje.
+
+- Opravený pád Calamares inštalácie (shellprocess: premenná v sed príkaze mýlila Calamares).
+- Inštalátor má ikonu v docku a na ploche live systému a spúšťa sa sám po štarte live systému. Na prvej obrazovke je vysvetlené tlačidlo Exit: kto chce len vyskúšať, klikne Exit a live systém beží ďalej.
+- sudo calamares aj ikona inštalátora fungujú na Waylande (wrapper s QT_QPA_PLATFORM=wayland).
+- Calamares má tmavé navy pozadie namiesto bieleho.
+- Boot menu má tucniaK. branding a názvy namiesto Debian helmy (GRUB aj syslinux).
+- Pozadie Mint bodky sa v live systéme naozaj nastaví, nie len tmavé navy.
+- Obrazovka sa v live systéme a počas inštalácie nezamyká. Ručný zámok Super+L v live systéme odomkne heslo tucniak.
+- Sprievodca prvého bootu beží v menšom plávajúcom okne, nie maximalizovaný, a v live systéme sa nespúšťa.
+- Super+M menu a Super+K cheat sheet naozaj fungujú.
+
+
+## 1.1 (20. december 2026)
 
 ### Zmenené
+- Predvolené aplikácie vymenené za ľahšie: Thunar namiesto Nautilusa, foot namiesto kitty, VSCodium namiesto VS Code, fuzzel namiesto wofi, swaync namiesto mako, awww namiesto swaybg a pwvucontrol namiesto pavucontrol. Skratky Super+E, Super+Enter a Super+C, dock aj menu používajú nové appky.
 - Predvolený prehliadač je Brave Origin namiesto klasického Brave: minimalistická čierna verzia bez Rewards, peňaženky a AI funkcií, na Linuxe zadarmo. Super+B, dock aj web appky používajú Origin.
 
 ### Nové
+- Angličtina: voľba Slovenčina alebo English v prvom boot sprievodcovi, prepnutie kedykoľvek v Setup: jazyk. Voľba nastaví locale, klávesnicu (sk/us), texty menu, privítanie, cheat sheet skratiek a nadpisy changelogu (CHANGELOG.en.md). Slovenčina zostáva predvolená.
 - Nové logo: rectangle tučniak so zaoblenými rohmi a bielymi nohami, nasadené v hornej lište, docku, zámku obrazovky, boot splash a pozadiach s logom.
 - Jedno menu na spôsob Omarchy: písanie hľadá v kategóriách Learn, Trigger, Style, Setup, Install, Update, System aj vo všetkých aplikáciách naraz (Super+M alebo klik na tučniaka).
 - Horná lišta má batériu, bluetooth, jas a indikátor čakajúcich aktualizácií.
@@ -24,7 +41,10 @@
 - Menu doplnené celé podľa Omarchy a Armbianu: kategória Remove, prepínače nerušiť, idle zámok, lišta, priehľadnosť a medzery, nahrávanie obrazovky a OCR, Setup monitory, vstup, predvolené aplikácie, firewall a editácia configov, Install podkategórie TUI, Docker, vývoj, gaming, prehliadač a editor, Update firmware, čas, heslo a migrácia configov, pripomienky, pomodoro, LocalSend, transkódovanie a speed test, Style font, lišta, zaoblenie, blur a screensaver, Learn manuál, wiki a cheat sheety, suspend a hibernate, priame skratky do podmenu a vlastné položky používateľa v ~/.config/tucniak/menu-user.txt.
 - Štyri nové témy: Gruvbox, Catppuccin, Nord a Dracula, spolu osem.
 - Grafický prvý boot sprievodca: wifi, klávesnica a časové pásmo po prvom prihlásení.
-- Plánované: snapshoty systému a šifrovaný root v inštalátore, zapnú sa až po otestovaní inštalácie na disk.
+- Plánované: snapshoty systému, zapnú sa až po otestovaní inštalácie na disk.
+- Bezpečnosť inšpirovaná Tails: režim bez stôp v GRUB menu live ISO (systém len v RAM, bez zápisu na disk, bez swapu a persistence), Tor Browser ako voliteľná appka v menu Install, história schránky sa maže pri zamknutí a každých 5 minút, firewall ufw je predvolene zapnutý od prvého bootu a šifrovaný disk LUKS je v inštalátore predvolene zapnutý.
+
+- Opravy zo simulácie používateľov: tlačiareň a skener (CUPS, sane-airscan, Simple Scan), Bluetooth audio plugin pre slúchadlá, NTFS a exFAT USB kľúče z Windowsu, automatické pripájanie USB cez udiskie, profily monitorov cez kanshi, napájanie notebooku cez power-profiles-daemon, kalkulačka a grafický textový editor, Flatpak s Flathubom pre voliteľné appky, web appky Spotify a Netflix, menu položky kancelária, multimédiá, Windows aplikácie cez Bottles, tlačiareň a napájanie v Setup a vysvetlenia v Learn. Install gaming teraz zapne aj 32-bit architektúru pre Steam.
 
 ## 1.0 (19. december 2026)
 

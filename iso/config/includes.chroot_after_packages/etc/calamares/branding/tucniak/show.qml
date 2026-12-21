@@ -40,11 +40,11 @@ Presentation
         Text {
             anchors.horizontalCenter: background1.horizontalCenter
             anchors.top: background1.bottom
-            text: qsTr("Welcome to Debian GNU/Linux.<br/>"+
-                  "The rest of the installation is automated and should complete in a few minutes.")
+            text: qsTr("Vitaj v tucniaK. 1.1.1.<br/>Zvyšok inštalácie je automatický a potrvá pár minút.")
             wrapMode: Text.WordWrap
             width: 600
             horizontalAlignment: Text.Center
+            color: "#EEF5F7"
         }
     }
 

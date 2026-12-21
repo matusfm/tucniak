@@ -1,16 +1,16 @@
 #!/bin/sh
 # tucniaK. Štart menu v štýle Omarchy/Armbian
 WALLDIR="$HOME/Pictures/wallpapers"
-menu() { wofi --dmenu --prompt "$1" --width 420 --lines 10; }
+menu() { fuzzel --dmenu --prompt "$1: " --width 50 --lines 10; }
 set_wall() {
-  pkill swaybg
-  swaybg -i "$1" -m fill >/dev/null 2>&1 &
-  sed -i "s|^exec-once = swaybg.*|exec-once = swaybg -i $1 -m fill|" "$HOME/.config/hypr/hyprland.conf"
+  mkdir -p "$HOME/.config/tucniak"
+  echo "$1" > "$HOME/.config/tucniak/current-wallpaper"
+  awww img "$1" --transition-type fade --transition-duration 1 >/dev/null 2>&1 || { awww-daemon >/dev/null 2>&1 & sleep 1; awww img "$1" >/dev/null 2>&1; }
 }
 while true; do
   choice=$(printf "Aplikácie\nVzhľad\nNastavenia\nInštalovať\nAktualizovať\nO tucniaK.\nSystém" | menu "tucniaK.")
   case "$choice" in
-    Aplikácie) wofi --show drun; break ;;
+    Aplikácie) fuzzel; break ;;
     Vzhľad)
       sub=$(printf "Pozadia\nTéma\nSpäť" | menu "Vzhľad")
       case "$sub" in
@@ -33,16 +33,16 @@ while true; do
     Nastavenia)
       sub=$(printf "Sieť\nZvuk\nDisplej\nSpäť" | menu "Nastavenia")
       case "$sub" in
-        Sieť) kitty -e nmtui; break ;;
+        Sieť) foot nmtui; break ;;
         Zvuk)
-          if command -v pavucontrol >/dev/null; then pavucontrol; else kitty -e sh -c 'wpctl status; echo; read -p "Enter zatvorí..." x'; fi
+          pwvucontrol; if false; then pavucontrol; else foot sh -c 'wpctl status; echo; read -p "Enter zatvorí..." x'; fi
           break ;;
-        Displej) kitty -e sh -c 'hyprctl monitors; echo; read -p "Enter zatvorí..." x'; break ;;
+        Displej) foot sh -c 'hyprctl monitors; echo; read -p "Enter zatvorí..." x'; break ;;
       esac ;;
-    Inštalovať) kitty -e sh -c 'echo "Napíš: sudo apt install nazov-balika"; exec bash'; break ;;
-    Aktualizovať) kitty -e sh -c 'sudo apt update && sudo apt upgrade; echo; read -p "Hotovo, Enter zatvorí..." x'; break ;;
+    Inštalovať) foot sh -c 'echo "Napíš: sudo apt install nazov-balika"; exec bash'; break ;;
+    Aktualizovať) foot sh -c 'sudo apt update && sudo apt upgrade; echo; read -p "Hotovo, Enter zatvorí..." x'; break ;;
     "O tucniaK.")
-      kitty -e sh -c 'clear; echo "tucniaK."; echo "Debian + Hyprland pre ľudí zvyknutých na Debian."; echo; fastfetch; echo; read -p "Enter zatvorí..." x'
+      foot sh -c 'clear; echo "tucniaK."; echo "Debian + Hyprland pre ľudí zvyknutých na Debian."; echo; fastfetch; echo; read -p "Enter zatvorí..." x'
       break ;;
     Systém)
       sub=$(printf "Zamknúť\nOdhlásiť\nReštartovať\nVypnúť\nSpäť" | menu "Systém")

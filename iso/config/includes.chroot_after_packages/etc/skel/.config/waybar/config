@@ -37,7 +37,7 @@
     "format-disconnected": "offline",
     "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}",
     "tooltip-format-wifi": "{essid} {signalStrength}% {ipaddr}",
-    "on-click": "kitty -e nmtui"
+    "on-click": "foot nmtui"
   },
   "pulseaudio": {
     "format": "{volume}%",
@@ -70,7 +70,7 @@
     "path": "/usr/share/tucniak/icons/wifi.png",
     "size": 20,
     "tooltip": false,
-    "on-click": "kitty -e nmtui"
+    "on-click": "foot nmtui"
   },
   "image#vol": {
     "path": "/usr/share/tucniak/icons/vol.png",

@@ -63,7 +63,6 @@ htop
 hypridle
 hyprland
 hyprlock
-hyprpaper
 hyprpolkitagent
 init
 init-system-helpers
@@ -152,7 +151,6 @@ os-prober
 p7zip-full
 papirus-icon-theme
 passwd
-pavucontrol
 pciutils
 perl-base
 pipewire
@@ -211,3 +209,17 @@ zenity
 cmatrix
 nwg-displays
 imagemagick
+cryptsetup
+cups
+system-config-printer
+sane-airscan
+simple-scan
+flatpak
+gnome-calculator
+mousepad
+udiskie
+kanshi
+power-profiles-daemon
+ntfs-3g
+exfatprogs
+libspa-0.2-bluetooth

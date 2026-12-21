@@ -7,14 +7,19 @@ echo 'LANG=sk_SK.UTF-8' > /etc/default/locale
 ln -sf /usr/share/zoneinfo/Europe/Bratislava /etc/localtime
 echo Europe/Bratislava > /etc/timezone
 # services
-systemctl enable greetd NetworkManager bluetooth seatd || true
+systemctl enable greetd NetworkManager bluetooth seatd cups power-profiles-daemon || true
+# firewall predvolene zapnuty od prveho bootu
+ufw default deny incoming || true
+ufw default allow outgoing || true
+ufw --force enable || true
+systemctl enable ufw || true
 systemctl set-default graphical.target || true
 # plymouth
 plymouth-set-default-theme -R tucniak || true
 # os-release branding (keep ID=debian for compatibility)
-sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="tucniaK. 1.0 (Debian 13)"/; s/^NAME=.*/NAME="tucniaK."/' /etc/os-release || true
+sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="tucniaK. 1.1.1 (Debian 13)"/; s/^NAME=.*/NAME="tucniaK."/' /etc/os-release || true
 # skel permissions + executable scripts
-chmod +x /etc/skel/.config/waybar/*.sh 2>/dev/null || true
+chmod +x /etc/skel/.config/waybar/*.sh /etc/skel/.local/bin/*.sh /usr/local/bin/calamares /usr/local/bin/tucniak-installer /usr/lib/live/config/9991-tucniak-live 2>/dev/null || true
 # default browser
 mkdir -p /etc/skel/.config
 cat > /etc/skel/.config/mimeapps.list <<'MIME'
@@ -29,13 +34,20 @@ cat > /etc/skel/Desktop/install-tucniak.desktop <<'DESK'
 [Desktop Entry]
 Type=Application
 Name=Inštalovať tucniaK.
-Exec=pkexec calamares
+Exec=/usr/local/bin/tucniak-installer
 Icon=/usr/share/tucniak/logo.png
 Terminal=false
 Categories=System;
 DESK
 chmod +x /etc/skel/Desktop/install-tucniak.desktop
+cp /etc/skel/Desktop/install-tucniak.desktop /etc/skel/.config/autostart/install-tucniak.desktop
+cat >> /etc/skel/.config/autostart/install-tucniak.desktop <<'AUTO'
+X-GNOME-Autostart-enabled=true
+OnlyShowIn=Hyprland;
+AUTO
 # remove apt lists to slim image (live-build does too)
 apt-get clean || true
 # fix permissions so live user can read wallpapers/icons/configs
 chmod -R a+rX /usr/share/backgrounds/tucniak /usr/share/tucniak /etc/skel /usr/share/plymouth/themes/tucniak 2>/dev/null || true
+# Flathub pre volitelne appky (Spotify, LocalSend, Bottles)
+flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true

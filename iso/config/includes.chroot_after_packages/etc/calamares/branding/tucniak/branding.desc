@@ -1,6 +1,6 @@
 ---
 componentName: tucniak
-welcomeStyleCalamares: true
+welcomeStyleCalamares: false
 welcomeExpandingLogo: true
 windowExpanding: normal
 windowSize: 900px,620px
@@ -8,10 +8,10 @@ windowPlacement: center
 strings:
     productName: tucniaK.
     shortProductName: tucniaK.
-    version: "1.0"
-    shortVersion: "1.0"
-    versionedName: tucniaK. 1.0
-    shortVersionedName: tucniaK. 1.0
+    version: "1.1.1"
+    shortVersion: "1.1.1"
+    versionedName: tucniaK. 1.1.1
+    shortVersionedName: tucniaK. 1.1.1
     bootloaderEntryName: tucniaK.
     productUrl: https://kacmar.online/tucniak
     supportUrl: https://kacmar.online/tucniak
@@ -23,6 +23,7 @@ images:
     productLogo: "logo.png"
     productIcon: "logo.png"
     productWelcome: "welcome.png"
+    productWallpaper: "wallpaper.png"
 slideshow: "show.qml"
 style:
    SidebarBackground: "#071A2B"

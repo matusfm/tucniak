@@ -1,0 +1,14 @@
+/* tucniaK. Calamares dark navy theme */
+QWidget { background-color: #071A2B; color: #EEF5F7; font-family: Inter, sans-serif; }
+#mainApp, #sidebarApp { background-color: #071A2B; color: #EEF5F7; }
+QLabel { background-color: transparent; color: #EEF5F7; }
+QPushButton { background-color: #102E47; color: #EEF5F7; border: 1px solid #7FE0B0; border-radius: 8px; padding: 6px 14px; }
+QPushButton:hover { background-color: #1A3A4F; }
+QPushButton:disabled { background-color: #0B2438; color: #7A93A5; border-color: #33566E; }
+QLineEdit, QComboBox, QSpinBox, QPlainTextEdit, QTextEdit { background-color: #0B2438; color: #EEF5F7; border: 1px solid #33566E; border-radius: 6px; padding: 4px; selection-background-color: #7FE0B0; selection-color: #071A2B; }
+QComboBox QAbstractItemView { background-color: #0B2438; color: #EEF5F7; selection-background-color: #7FE0B0; selection-color: #071A2B; }
+QCheckBox, QRadioButton { background-color: transparent; color: #EEF5F7; }
+QProgressBar { background-color: #0B2438; color: #EEF5F7; border: 1px solid #33566E; border-radius: 6px; text-align: center; }
+QProgressBar::chunk { background-color: #7FE0B0; border-radius: 5px; }
+QScrollArea, QFrame, QGroupBox { background-color: #071A2B; color: #EEF5F7; }
+QListWidget, QTreeWidget, QTableWidget { background-color: #0B2438; color: #EEF5F7; alternate-background-color: #102E47; }

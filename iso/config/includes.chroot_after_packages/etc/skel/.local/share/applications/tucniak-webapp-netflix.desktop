@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Netflix
+Comment=Web appka tucniaK.
+Exec=brave-origin --app=https://netflix.com --class=tucniak-webapp-netflix
+Icon=brave-origin
+Terminal=false
+Categories=Network;
+StartupWMClass=tucniak-webapp-netflix

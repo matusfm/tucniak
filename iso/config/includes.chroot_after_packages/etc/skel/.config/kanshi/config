@@ -1,0 +1,4 @@
+# tucniaK. profily monitorov, uprav cez Setup: displej a monitory (nwg-displays)
+profile {
+	output * enable
+}
