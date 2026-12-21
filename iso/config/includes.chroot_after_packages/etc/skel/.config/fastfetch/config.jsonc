@@ -11,27 +11,90 @@
   "modules": [
     "title",
     "separator",
-    "os",
-    "host",
-    "kernel",
-    "uptime",
-    "packages",
-    "shell",
-    "display",
-    "wm",
-    "theme",
-    "icons",
-    "font",
-    "cursor",
-    "terminal",
-    "cpu",
-    "gpu",
-    "memory",
-    "swap",
-    "disk",
-    "localip",
-    "battery",
-    "locale",
+    {
+      "type": "os",
+      "key": "Systém"
+    },
+    {
+      "type": "host",
+      "key": "Počítač"
+    },
+    {
+      "type": "kernel",
+      "key": "Jadro"
+    },
+    {
+      "type": "uptime",
+      "key": "Beží"
+    },
+    {
+      "type": "packages",
+      "key": "Balíčky"
+    },
+    {
+      "type": "shell",
+      "key": "Shell"
+    },
+    {
+      "type": "display",
+      "key": "Obrazovka"
+    },
+    {
+      "type": "wm",
+      "key": "Správca okien"
+    },
+    {
+      "type": "theme",
+      "key": "Téma"
+    },
+    {
+      "type": "icons",
+      "key": "Ikony"
+    },
+    {
+      "type": "font",
+      "key": "Písmo"
+    },
+    {
+      "type": "cursor",
+      "key": "Kurzor"
+    },
+    {
+      "type": "terminal",
+      "key": "Terminál"
+    },
+    {
+      "type": "cpu",
+      "key": "Procesor"
+    },
+    {
+      "type": "gpu",
+      "key": "Grafika"
+    },
+    {
+      "type": "memory",
+      "key": "Pamäť"
+    },
+    {
+      "type": "swap",
+      "key": "Odkladací priestor"
+    },
+    {
+      "type": "disk",
+      "key": "Disk"
+    },
+    {
+      "type": "localip",
+      "key": "Lokálna IP"
+    },
+    {
+      "type": "battery",
+      "key": "Batéria"
+    },
+    {
+      "type": "locale",
+      "key": "Jazyk"
+    },
     "colors"
   ]
 }

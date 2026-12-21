@@ -23,10 +23,10 @@ case "$choice" in
   *"anim"*)
     if toggle a11y-anim; then
       hyprctl keyword animations:enabled true >/dev/null 2>&1 || true
-      notify-send "tucniaK." "Animácie zapnuté / animations on" 2>/dev/null || true
+      notify-send "tucniaK." "$([ "$L" = en ] && echo "Animations on" || echo "Animácie zapnuté")" 2>/dev/null || true
     else
       hyprctl keyword animations:enabled false >/dev/null 2>&1 || true
-      notify-send "tucniaK." "Animácie vypnuté / animations off" 2>/dev/null || true
+      notify-send "tucniaK." "$([ "$L" = en ] && echo "Animations off" || echo "Animácie vypnuté")" 2>/dev/null || true
     fi ;;
   *"kurzor"*|*"cursor"*)
     if toggle a11y-cursor; then

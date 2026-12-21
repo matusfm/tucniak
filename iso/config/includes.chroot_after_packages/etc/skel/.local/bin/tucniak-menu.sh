@@ -287,7 +287,7 @@ case "$choice" in
   "Akcie: transkódovať video") term_hold 'read -p "Cesta k videu: " f; ffmpeg -i "$f" -c:v libx264 -crf 23 -c:a aac "${f%.*}-tucniak.mp4"' ;;
   "Akcie: transkódovať obrázok") term_hold 'read -p "Cesta k obrázku: " f; convert "$f" "${f%.*}.webp" 2>/dev/null || ffmpeg -i "$f" "${f%.*}.webp"' ;;
   "Akcie: test rýchlosti") term_hold 'command -v speedtest-cli >/dev/null && speedtest-cli || curl -s https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py | python3 -' ;;
-  "Inštaluj: kancelária"*) pick_pkg "libreoffice libreoffice-writer libreoffice-calc libreoffice-impress" ;;
+  "Inštaluj: kancelária"*) pick_pkg "libreoffice libreoffice-l10n-sk hunspell-sk" ;;
   "Inštaluj: multimédiá"*) pick_pkg "mpv vlc celluloid" ;;
   "Inštaluj: Windows aplikácie"*) term_hold 'flatpak install -y flathub com.usebottles.bottles && flatpak run com.usebottles.bottles' ;;
   "Nastavenia: tlačiareň"*) system-config-printer >/dev/null 2>&1 & ;;

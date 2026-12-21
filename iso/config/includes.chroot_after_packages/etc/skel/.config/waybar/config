@@ -29,19 +29,19 @@
   },
   "clock": {
     "format": "{:%a %d.%m. %H:%M}",
-    "tooltip-format": "{:%Y-%m-%d}"
+    "tooltip-format": "{:%A %d. %B %Y}"
   },
   "network": {
     "format-ethernet": "",
     "format-wifi": "{signalStrength}%",
-    "format-disconnected": "offline",
+    "format-disconnected": "bez siete",
     "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}",
     "tooltip-format-wifi": "{essid} {signalStrength}% {ipaddr}",
     "on-click": "$HOME/.local/bin/tucniak-wifi.sh"
   },
   "pulseaudio": {
     "format": "{volume}%",
-    "format-muted": "mute",
+    "format-muted": "ticho",
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
     "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"

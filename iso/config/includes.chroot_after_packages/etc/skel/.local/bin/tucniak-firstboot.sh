@@ -16,13 +16,13 @@ if command -v zenity >/dev/null 2>&1; then
   esac
   "$HOME/.local/bin/tucniak-lang.sh" set "$LANGSEL" >/dev/null 2>&1 || echo "$LANGSEL" > "$HOME/.config/tucniak/lang"
   if [ "$LANGSEL" = en ]; then
-    zenity --width=560 --height=300 --info --title="tucniaK." --text="Welcome to tucniaK.!\n\nWe will go through wifi, keyboard and time zone.\nSuper+M opens the menu, Super+K shortcuts." 2>/dev/null
+    zenity --width=560 --height=300 --info --title="tucniaK." --text="Welcome to tucniaK.!\n\nWe will go through wifi, keyboard and time zone.\nSuper opens the menu, Super+K shortcuts." 2>/dev/null
     T_NET="Network"; T_KB="Keyboard"; T_LAYOUT="Layout"; T_TZ="Time zone"; T_ZONE="Zone"
-    T_DONE="Done. The menu is Super+M, shortcuts Super+K.\nHave a nice day with the penguin."
+    T_DONE="Done. The menu is Super, shortcuts Super+K.\nHave a nice day with the penguin."
   else
-    zenity --width=560 --height=300 --info --title="tucniaK." --text="Vitaj v tucniaK.!\n\nPrejdeme wifi, klávesnicu a časové pásmo.\nSuper+M otvorí menu, Super+K skratky." 2>/dev/null
+    zenity --width=560 --height=300 --info --title="tucniaK." --text="Vitaj v tucniaK.!\n\nPrejdeme wifi, klávesnicu a časové pásmo.\nSuper otvorí menu, Super+K skratky." 2>/dev/null
     T_NET="Sieť"; T_KB="Klávesnica"; T_LAYOUT="Rozloženie"; T_TZ="Časové pásmo"; T_ZONE="Pásmo"
-    T_DONE="Hotovo. Menu je Super+M, skratky Super+K.\nPekný deň s tučniakom."
+    T_DONE="Hotovo. Menu je Super, skratky Super+K.\nPekný deň s tučniakom."
   fi
   # wifi
   if command -v nmcli >/dev/null 2>&1; then
@@ -40,6 +40,6 @@ if command -v zenity >/dev/null 2>&1; then
   [ -n "$tz" ] && timedatectl set-timezone "$tz" 2>/dev/null || true
   zenity --width=560 --height=300 --info --title="tucniaK." --text="$T_DONE" 2>/dev/null
 else
-  notify-send "tucniaK." "Vitaj! Menu Super+M, skratky Super+K / Welcome! Menu Super+M, shortcuts Super+K" 2>/dev/null || true
+  notify-send "tucniaK." "Vitaj! Menu Super, skratky Super+K" 2>/dev/null || true
 fi
 : > "$FLAG"

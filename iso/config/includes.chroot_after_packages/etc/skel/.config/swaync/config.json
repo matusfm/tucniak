@@ -1,0 +1,19 @@
+{
+  "positionX": "right",
+  "positionY": "top",
+  "widgets": [
+    "title",
+    "dnd",
+    "notifications"
+  ],
+  "widget-config": {
+    "title": {
+      "text": "Notifikácie",
+      "clear-all-button": true,
+      "button-text": "Vymazať všetko"
+    },
+    "dnd": {
+      "text": "Nerušiť"
+    }
+  }
+}

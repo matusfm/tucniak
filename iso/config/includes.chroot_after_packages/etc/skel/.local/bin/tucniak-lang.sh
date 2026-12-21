@@ -31,6 +31,14 @@ set_lang() {
     sed -i "s|kb_layout = .*|kb_layout = $kb|" "$conf"
   fi
   hyprctl keyword input:kb_layout "$kb" >/dev/null 2>&1 || true
+  # swaync popisky a fastfetch kľúče podľa jazyka
+  mkdir -p "$HOME/.config/swaync"
+  if [ "$1" = en ]; then
+    printf '%s\n' '{"positionX":"right","positionY":"top","widgets":["title","dnd","notifications"],"widget-config":{"title":{"text":"Notifications","clear-all-button":true,"button-text":"Clear All"},"dnd":{"text":"Do Not Disturb"}}}' > "$HOME/.config/swaync/config.json"
+  else
+    printf '%s\n' '{"positionX":"right","positionY":"top","widgets":["title","dnd","notifications"],"widget-config":{"title":{"text":"Notifikácie","clear-all-button":true,"button-text":"Vymazať všetko"},"dnd":{"text":"Nerušiť"}}}' > "$HOME/.config/swaync/config.json"
+  fi
+  swaync-client --reload-config >/dev/null 2>&1 || true
   # systémové locale, ak ide bez hesla (v prototype), inak stačí user nastavenie
   if command -v localectl >/dev/null 2>&1; then
     sudo -n localectl set-locale "LANG=$loc" >/dev/null 2>&1 || true

@@ -20,6 +20,10 @@ if [ -z "$WAYLAND_DISPLAY" ]; then
   export WAYLAND_DISPLAY
 fi
 export QT_QPA_PLATFORM=wayland
+# jazyk inštalátora podľa voľby používateľa, predvolene slovenčina
+TUCNIAK_LANG=$(cat /home/tucniak/.config/tucniak/lang 2>/dev/null || echo sk)
+if [ "$TUCNIAK_LANG" = en ]; then export LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
+else export LANG=sk_SK.UTF-8 LANGUAGE=sk_SK:sk LC_ALL=sk_SK.UTF-8; fi
 export QT_AUTO_SCREEN_SCALE_FACTOR=1
 # stale fstab z live-build mätie delenie disku (ako calamares-install-debian)
 FSTAB_MOVED=0

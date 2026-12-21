@@ -6,6 +6,9 @@ locale-gen
 echo 'LANG=sk_SK.UTF-8' > /etc/default/locale
 ln -sf /usr/share/zoneinfo/Europe/Bratislava /etc/localtime
 echo Europe/Bratislava > /etc/timezone
+# greetd locale
+mkdir -p /etc/systemd/system/greetd.service.d
+printf '[Service]\nEnvironment=LANG=sk_SK.UTF-8 LANGUAGE=sk_SK:sk\n' > /etc/systemd/system/greetd.service.d/locale.conf
 # services
 systemctl enable greetd NetworkManager bluetooth seatd cups power-profiles-daemon ssh tailscaled || true
 # firewall predvolene zapnuty od prveho bootu

@@ -1,7 +1,7 @@
 [terminal]
 vt = 7
 [default_session]
-command = "tuigreet --time --remember --asterisks --cmd Hyprland"
+command = "tuigreet --time --time-format '%A %d. %B %Y %H:%M' --greeting 'Vitaj v tucniaK.' --remember --asterisks --cmd Hyprland"
 user = "_greetd"
 [initial_session]
 command = "Hyprland"
