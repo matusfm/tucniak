@@ -19,6 +19,7 @@ bundle() {
     hry) apt_install "lutris retroarch gamescope moonlight-qt" ;;
     vyvoj) apt_install "git build-essential neovim tmux distrobox podman" ;;
     komunikacia) apt_install "thunderbird" ;;
+    komunikacia-irc) "$HOME/.local/bin/tucniak-irc.sh" >/dev/null 2>&1 & ;;
     komunikacia-signal) flatpak_install "org.signal.Signal" ;;
     komunikacia-obsidian) flatpak_install "md.obsidian.Obsidian" ;;
     virtualizacia) apt_install "virt-manager qemu-system-x86 libvirt-daemon-system" ;;
@@ -39,6 +40,7 @@ if command -v zenity >/dev/null 2>&1; then
     FALSE "hry" "Lutris, RetroArch, Gamescope, Moonlight" \
     FALSE "vyvoj" "git, build-essential, Neovim, Tmux, Distrobox, Podman" \
     FALSE "komunikacia" "Thunderbird" \
+    FALSE "komunikacia-irc" "Halloy IRC #tucniak, Flatpak" \
     FALSE "komunikacia-signal" "Signal, Flatpak" \
     FALSE "komunikacia-obsidian" "Obsidian, Flatpak" \
     FALSE "virtualizacia" "virt-manager, QEMU" 2>/dev/null) || exit 0
@@ -48,7 +50,7 @@ if command -v zenity >/dev/null 2>&1; then
   IFS=$oldIFS
 else
   b=$(printf '%s\n' kancelaria-libreoffice kancelaria-onlyoffice tvorba hry vyvoj \
-      komunikacia komunikacia-signal komunikacia-obsidian virtualizacia \
+      komunikacia komunikacia-irc komunikacia-signal komunikacia-obsidian virtualizacia \
       | fuzzel --dmenu --prompt "tucniaK.: " --width 60 --lines 10)
   [ -n "$b" ] && bundle "$b"
 fi

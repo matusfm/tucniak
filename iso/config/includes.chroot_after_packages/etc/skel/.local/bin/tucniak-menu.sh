@@ -136,6 +136,7 @@ Install: prehliadač
 Install: editor a terminál
 Install: pridať web appku
 Install: Tor Browser (voliteľné)
+Install: IRC klient Halloy (#tucniak)
 Install balíček: kancelária LibreOffice
 Install balíček: kancelária OnlyOffice
 Install balíček: tvorba
@@ -328,6 +329,7 @@ case "$choice" in
   "Install: editor a terminál") pick_pkg "codium neovim foot kitty ghostty helix micro" ;;
   "Install: pridať web appku") "$HOME/.local/bin/tucniak-webapp.sh" add ;;
   "Install: Tor Browser (voliteľné)") term_hold 'sudo apt update && sudo apt install -y torbrowser-launcher && echo "Tor Browser nainštalovaný, nájdeš ho v aplikáciách" ' ;;
+  "Install: IRC klient Halloy"*) "$HOME/.local/bin/tucniak-irc.sh" >/dev/null 2>&1 & ;;
   "Install balíček: kancelária LibreOffice") "$HOME/.local/bin/tucniak-bundles.sh" kancelaria-libreoffice ;;
   "Install balíček: kancelária OnlyOffice") "$HOME/.local/bin/tucniak-bundles.sh" kancelaria-onlyoffice ;;
   "Install balíček: tvorba") "$HOME/.local/bin/tucniak-bundles.sh" tvorba ;;
