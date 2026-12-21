@@ -29,16 +29,16 @@ menu() { # $1 = pocet riadkov (predvolene 12)
 add_icons() {
   awk '
     function icon(cat) {
-      if (cat ~ /^Aplik/) return "applications-all"
-      if (cat == "Nauč sa") return "applications-education"
-      if (cat == "Akcie") return "applications-utilities"
-      if (cat == "Prepínače") return "preferences-desktop"
-      if (cat == "Vzhľad") return "preferences-desktop-theme"
-      if (cat == "Nastavenia") return "preferences-system"
-      if (cat == "Inštaluj" || cat == "Balíčky" || cat == "AI") return "system-software-install"
-      if (cat == "Odinštaluj") return "user-trash"
-      if (cat == "Aktualizuj") return "system-software-update"
-      if (cat == "Systém") return "system-shutdown"
+      if (cat ~ /^Aplik/ || cat == "Apps" || cat == "App") return "applications-all"
+      if (cat == "Nauč sa" || cat == "Learn") return "applications-education"
+      if (cat == "Akcie" || cat == "Trigger") return "applications-utilities"
+      if (cat == "Prepínače" || cat == "Toggle") return "preferences-desktop"
+      if (cat == "Vzhľad" || cat == "Style") return "preferences-desktop-theme"
+      if (cat == "Nastavenia" || cat == "Setup") return "preferences-system"
+      if (cat == "Inštaluj" || cat == "Balíčky" || cat == "AI" || cat == "Install" || cat == "Bundles") return "system-software-install"
+      if (cat == "Odinštaluj" || cat == "Remove") return "user-trash"
+      if (cat == "Aktualizuj" || cat == "Update") return "system-software-update"
+      if (cat == "Systém" || cat == "System") return "system-shutdown"
       if (cat == "Aplikácia") return "applications-all"
       return "applications-utilities"
     }
@@ -47,7 +47,7 @@ add_icons() {
       cat = line
       sub(/:.*/, "", cat)
       sub(/ ›$/, "", cat)
-      printf "%s\0icon\x1f%s\n", line, icon(cat)
+      printf "%s%cicon%c%s\n", line, 0, 31, icon(cat)
     }'
 }
 categories() {
