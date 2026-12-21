@@ -20,9 +20,49 @@ untr_items() { # EN -> SK, aby case nižšie sedel v oboch jazykoch
 }
 FILTER=${1:-}
 
-menu() {
-  if command -v fuzzel >/dev/null 2>&1; then fuzzel --dmenu --prompt "tucniaK.: " --width 60 --lines 16
-  else fuzzel --dmenu --prompt "tucniaK.: " --width 60 --lines 16; fi
+menu() { # $1 = pocet riadkov (predvolene 12)
+  if [ "$TUCNIAK_LANG" = en ]; then ph="Search or pick a category"
+  else ph="Hľadaj alebo vyber kategóriu"; fi
+  fuzzel --dmenu --prompt "tucniaK. › " --placeholder "$ph" --width 46 --lines "${1:-12}"
+}
+# ikona podla kategorie (Papirus-Dark), rofi dmenu protokol
+add_icons() {
+  awk '
+    function icon(cat) {
+      if (cat ~ /^Aplik/) return "applications-all"
+      if (cat == "Learn") return "applications-education"
+      if (cat == "Trigger") return "applications-utilities"
+      if (cat == "Toggle") return "preferences-desktop"
+      if (cat == "Style") return "preferences-desktop-theme"
+      if (cat == "Setup") return "preferences-system"
+      if (cat ~ /^Install/) return "system-software-install"
+      if (cat == "Remove") return "user-trash"
+      if (cat == "Update") return "system-software-update"
+      if (cat == "System") return "system-shutdown"
+      if (cat == "App") return "applications-all"
+      return "applications-utilities"
+    }
+    {
+      line = $0
+      cat = line
+      sub(/:.*/, "", cat)
+      sub(/ ›$/, "", cat)
+      printf "%s\0icon\x1f%s\n", line, icon(cat)
+    }'
+}
+categories() {
+  cat <<'EOF'
+Aplikácie ›
+Learn ›
+Trigger ›
+Toggle ›
+Style ›
+Setup ›
+Install ›
+Remove ›
+Update ›
+System ›
+EOF
 }
 term() {
   if command -v foot >/dev/null 2>&1; then foot sh -c "$1"; else kitty -e sh -c "$1"; fi
@@ -183,12 +223,17 @@ EOF
 }
 
 if [ -n "$FILTER" ]; then
-  choice=$(items | grep "^$FILTER" | grep -v '^Setup: nastavenia' | tr_items | menu)
+  choice=$(items | grep "^$FILTER" | grep -v '^Setup: nastavenia' | tr_items | add_icons | menu 14)
 else
-  choice=$(items | tr_items | menu)
+  # prva obrazovka: kategorie, pod nimi vsetky polozky, pisanie hlada vo vsetkom
+  choice=$({ categories | tr_items; items | tr_items; } | add_icons | menu 10)
 fi
 choice=$(printf '%s\n' "$choice" | untr_items)
 [ -n "$choice" ] || exit 0
+case "$choice" in
+  "Aplikácie ›") fuzzel; exit 0 ;;
+  *" ›") exec "$HOME/.local/bin/tucniak-menu.sh" "${choice% ›}" ;;
+esac
 
 case "$choice" in
   "Aplikácie:"*) if command -v fuzzel >/dev/null 2>&1; then fuzzel; else fuzzel; fi ;;
