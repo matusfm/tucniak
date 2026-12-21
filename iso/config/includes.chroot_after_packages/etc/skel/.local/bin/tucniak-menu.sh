@@ -123,6 +123,7 @@ Learn: zdroje balíkov (Debian)
 Learn: Windows aplikácie a .exe
 Setup: napájanie a batéria
 Setup: tlačiareň a skener
+Setup: hardvér (NVIDIA, kodeky, fingerprint)
 Install: Windows aplikácie (Bottles)
 Install: multimédiá (video, Spotify, Netflix)
 Install: kancelária (Office dokumenty)
@@ -219,6 +220,7 @@ case "$choice" in
   "Install: multimédiá"*) pick_pkg "mpv vlc celluloid" ;;
   "Install: Windows aplikácie"*) term_hold 'flatpak install -y flathub com.usebottles.bottles && flatpak run com.usebottles.bottles' ;;
   "Setup: tlačiareň"*) system-config-printer >/dev/null 2>&1 & ;;
+  "Setup: hardvér"*) term_hold '"$HOME/.local/bin/tucniak-hardware.sh"' ;;
   "Setup: napájanie"*) term_hold 'powerprofilesctl list; echo; read -p "Profil (balanced/performance/power-saver): " pr; [ -n "$pr" ] && powerprofilesctl set "$pr"; powerprofilesctl get' ;;
   "Learn: Windows aplikácie"*) term_hold 'echo "Programy .exe z Windowsu v tucniaK. priamo nebežia."; echo "Väčšina vecí má linuxovú alebo webovú verziu:"; echo "  Office -> Install: kancelária, alebo office.com v prehliadači"; echo "  Teams/Zoom -> webová verzia v Brave Origin"; echo "  Hry -> Install: gaming (Steam a Proton)"; echo "  Ostatné .exe -> Install: Windows aplikácie (Bottles)"' ;;
   "Learn: zdroje balíkov"*) term_hold 'echo "Zdroje balíkov tucniaK.:"; grep -rh ^deb /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null; grep -rh ^URIs /etc/apt/sources.list.d/*.sources 2>/dev/null; echo; echo "Debian 13 stable + backports pre Hyprland, Brave a VSCodium repozitáre."; echo "Non-free firmware je zapnutý kvôli wifi a grafike na reálnom hardvéri."' ;;
