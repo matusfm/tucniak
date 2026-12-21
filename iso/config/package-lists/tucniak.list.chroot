@@ -229,3 +229,13 @@ mpv
 imv
 hunspell-sk
 hunspell-en-us
+ripgrep
+fd-find
+bat
+eza
+fzf
+zoxide
+btop
+ncdu
+jq
+httpie
