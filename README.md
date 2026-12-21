@@ -77,13 +77,13 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 The current release is 1.2 (21 December 2026): redesigned Super menu with categories and icons, optional app bundles, Halloy IRC client with preset #tucniak channels, hardware detection and thinkfan. The release page and
 checksum are at https://kacmar.online/tucniak
 ISO: https://files.kacmar.online/tucniak/tucniaK-1.2-amd64.iso
-(3,204,448,256 bytes, about 3.0 GB)
-SHA256: `89fcd346c2f0ad7e9f31c79d59d56e7d6d4333d37f8ca218778d7c6d4cd830df`
+(3,225,354,240 bytes, about 3.0 GB)
+SHA256: `79e0ab2e67b1676357bae70c8261865c59f4449af58fa8305fb88ebe7c24270b`
 Checksum file, GPG signature and torrent are next to the ISO:
 `tucniaK-1.2-amd64.iso.sha256`, `tucniaK-1.2-amd64.iso.asc` and
 `tucniaK-1.2-amd64.iso.torrent` in
 https://files.kacmar.online/tucniak/
-Magnet: `magnet:?xt=urn:btih:1c2305eb280269fad816e43b13936c8d072cb28a&dn=tucniaK-1.2-amd64.iso`
+Magnet: `magnet:?xt=urn:btih:18d3fdf4073d409c2e43e28f3f79d3b917172602&dn=tucniaK-1.2-amd64.iso`
 Write it to USB with balenaEtcher, Ventoy or `dd`, boot it live without
 installing, and install from the installer icon in the dock (Calamares also starts by itself in the live system; click Exit / Zrušiť to just try it, live lock password is tucniak). Verify the
 ISO signature with the public key `tucniak-public.asc` in this
