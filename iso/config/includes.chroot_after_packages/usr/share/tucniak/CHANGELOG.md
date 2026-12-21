@@ -1,5 +1,15 @@
 # tucniaK. zmeny
 
+## 1.2 (21. december 2026)
+
+- Menu po stlačení Super je prepracované podľa Omarchy a Armbianu: prvá obrazovka ukazuje desať kategórií s ikonami, písanie stále hľadá vo všetkých položkách. Väčšie písmo, užší panel a jemnejší výber. Menu otvára aj samotný Super, Super+M funguje ďalej.
+- fastfetch ukazuje logo tučniaka tucniaK.
+- Setup deteguje hardvér: ovládač NVIDIA, kodeky a čítačka odtlačkov sa ponúknu, keď sú prítomné, a majitelia Lenovo ThinkPad dostanú thinkfan na tichý ventilátor.
+- mpv a imv sú predvolené aplikácie na video a obrázky, screenshoty sa dajú anotovať cez swappy.
+- Upozornenie na slabú batériu pri 20 a 10 percentách, jednotné nastavenia v menu Setup vrátane prístupnosti.
+- Voliteľné balíčky aplikácií vo welcome a menu: kancelária (LibreOffice alebo OnlyOffice), tvorba, hry, vývoj, komunikácia a virtualizácia, inštalujú sa len po kliknutí a veľkosti sa ukážu vopred.
+- Voliteľný IRC klient Halloy s prednastavenými kanálmi #tucniak na irc.kacmar.online (slovensky) a Libera.Chat (anglicky). Prvý štart sa spýta na nick a ukáže návod na registráciu nicku v oboch sieťach.
+
 ## 1.1.2 (21. december 2026)
 
 Opravné vydanie po teste inštalácie na fyzickom hardvéri: po reboote nabehol GRUB bez configu.

@@ -1,18 +1,18 @@
 label live-@FLAVOUR@
-	menu label ^tucniaK. 1.1.2 (live, vyskusat alebo instalovat)
+	menu label ^tucniaK. 1.2 (live, vyskusat alebo instalovat)
 	menu default
 	linux @LINUX@
 	initrd @INITRD@
 	append @APPEND_LIVE@
 
 label live-@FLAVOUR@-bez-stop
-	menu label tucniaK. 1.1.2 rezim bez stop (live v RAM)
+	menu label tucniaK. 1.2 rezim bez stop (live v RAM)
 	linux @LINUX@
 	initrd @INITRD@
 	append @APPEND_LIVE@ toram nopersistence
 
 label live-@FLAVOUR@-failsafe
-	menu label tucniaK. 1.1.2 (live, fail-safe)
+	menu label tucniaK. 1.2 (live, fail-safe)
 	linux @LINUX@
 	initrd @INITRD@
 	append @APPEND_LIVE_FAILSAFE@

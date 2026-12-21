@@ -1,5 +1,15 @@
 # tucniaK. changes
 
+## 1.2 (21 December 2026)
+
+- The Super menu was redesigned after Omarchy and Armbian: the first screen shows ten categories with icons, typing still searches every item. Larger type, a narrower panel and a softer selection. Pressing Super alone opens the menu, Super+M still works.
+- fastfetch shows the tucniaK. penguin logo.
+- Setup detects hardware: NVIDIA driver, codecs and fingerprint reader are offered when present, and Lenovo ThinkPad owners get thinkfan for a quiet fan.
+- mpv and imv are the default video and image apps, screenshots can be annotated with swappy.
+- Low battery warnings at 20 and 10 percent, unified Settings in the Setup menu including accessibility.
+- Optional app bundles in the welcome screen and menu: office (LibreOffice or OnlyOffice), creation, games, development, communication and virtualisation, installed only on click with sizes shown first.
+- Optional Halloy IRC client with the #tucniak channels preset on irc.kacmar.online (Slovak) and Libera.Chat (English). The first start asks for a nick and shows a nick registration guide for both networks.
+
 ## 1.1.2 (21 December 2026)
 
 Fix release after testing on physical hardware. 1.1.1 installed, but after reboot GRUB dropped to a prompt without a config.

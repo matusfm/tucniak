@@ -1,9 +1,9 @@
 #!/bin/sh
 # Stavba tucniaK. ISO cez live-build.
-# Použitie: sudo ./build.sh [verzia]   (predvolene 1.1.1)
+# Použitie: sudo ./build.sh [verzia]   (predvolene 1.2)
 set -eu
 
-VERSION="${1:-1.1.1}"
+VERSION="${1:-1.2}"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 ISO_DIR="$ROOT/iso"
 PKG_DIR="$ISO_DIR/config/packages.chroot"

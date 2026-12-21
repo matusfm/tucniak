@@ -20,6 +20,8 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 
 ![tucniaK. desktop](assets/tucniaK-desktop-final.png)
 
+![tucniaK. menu](assets/tucniaK-1.2-menu.png)
+
 ## What is inside
 
 - Debian 13 (trixie) including contrib, non-free and non-free-firmware,
@@ -55,7 +57,7 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 | --- | --- |
 | Super+Return | terminal (foot) |
 | Super+Space | app launcher (fuzzel) |
-| Super+M | tucniaK. menu |
+| Super | tucniaK. menu (Super+M also works) |
 | Super+K | shortcut cheat sheet |
 | Super+B | browser (Brave Origin) |
 | Super+E | file manager (Thunar) |
