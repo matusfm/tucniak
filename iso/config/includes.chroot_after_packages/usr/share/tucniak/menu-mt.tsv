@@ -1,0 +1,150 @@
+# tucniaK. menu preklad SK -> MT, formát: slovenský text<TAB>preklad
+Aplikácie: všetky aplikácie	Applikazzjonijiet: l-applikazzjonijiet kollha
+Nauč sa: klávesové skratky (Super+K)	Tgħallem: shortcuts tat-tastiera (Super+K)
+Nauč sa: o tucniaK.	Tgħallem: dwar tucniaK.
+Nauč sa: čo je nové	Tgħallem: x'hemm ġdid
+Nauč sa: privítanie	Tgħallem: merħba
+Nauč sa: manuál tucniaK. (web)	Tgħallem: manwal ta' tucniaK. (web)
+Nauč sa: Hyprland wiki	Tgħallem: wiki ta' Hyprland
+Nauč sa: Debian wiki	Tgħallem: wiki ta' Debian
+Nauč sa: neovim ťahák	Tgħallem: folja ta' għajnuna neovim
+Nauč sa: Bash ťahák	Tgħallem: folja ta' għajnuna Bash
+Nauč sa: Tmux ťahák	Tgħallem: folja ta' għajnuna Tmux
+Nauč sa: komunita (Bluesky)	Tgħallem: komunità (Bluesky)
+Nauč sa: režim bez stôp	Tgħallem: modalità mingħajr traċċa
+Akcie: screenshot celej obrazovky	Azzjonijiet: screenshot tal-iskrin kollu
+Akcie: screenshot výberu	Azzjonijiet: screenshot ta' żona
+Akcie: nahrávanie obrazovky štart/stop	Azzjonijiet: reġistrazzjoni tal-iskrin ibda/waqqaf
+Akcie: OCR text zo screenshotu	Azzjonijiet: test OCR minn screenshot
+Akcie: história schránky	Azzjonijiet: storja tal-clipboard
+Akcie: výber emoji	Azzjonijiet: għażla tal-emoji
+Akcie: pripomienka	Azzjonijiet: tfakkira
+Akcie: pomodoro 25 minút	Azzjonijiet: pomodoro 25 minuta
+Akcie: zdieľanie súborov (LocalSend)	Azzjonijiet: qsim ta' fajls (LocalSend)
+Akcie: transkódovať video	Azzjonijiet: ikkonverti vidjo
+Akcie: transkódovať obrázok	Azzjonijiet: ikkonverti immaġni
+Akcie: test rýchlosti	Azzjonijiet: test tal-veloċità
+Prepínače: nerušiť (notifikácie)	Swiċċijiet: tiddisturbax (notifiki)
+Prepínače: zámok pri nečinnosti	Swiċċijiet: qfil tal-iskrin inattiv
+Prepínače: skryť/zobraziť lištu	Swiċċijiet: aħbi/uri l-barra
+Prepínače: priehľadnosť okien	Swiċċijiet: trasparenza tat-twieqi
+Prepínače: medzery medzi oknami	Swiċċijiet: spazji bejn it-twieqi
+Prepínače: nočné svetlo	Swiċċijiet: dawl ta' billejl
+Vzhľad: téma Navy a mint	Dehra: tema Navy u mint
+Vzhľad: téma Svetlá	Dehra: tema Ċara
+Vzhľad: téma Tokyo Night	Dehra: tema Tokyo Night
+Vzhľad: téma Teplá	Dehra: tema Sħuna
+Vzhľad: téma Gruvbox	Dehra: tema Gruvbox
+Vzhľad: téma Catppuccin	Dehra: tema Catppuccin
+Vzhľad: téma Nord	Dehra: tema Nord
+Vzhľad: téma Dracula	Dehra: tema Dracula
+Vzhľad: pozadie Mint bodky	Dehra: sfond Tikek Mint
+Vzhľad: pozadie Vlny	Dehra: sfond Mewġ
+Vzhľad: pozadie Horizont	Dehra: sfond Orizzont
+Vzhľad: pozadie Kruhy	Dehra: sfond Ċrieki
+Vzhľad: pozadie Šachovnica	Dehra: sfond Tabella taċ-ċess
+Vzhľad: pozadie Hory	Dehra: sfond Muntanji
+Vzhľad: pozadie Konfety	Dehra: sfond Konfetti
+Vzhľad: pozadie Dážď	Dehra: sfond Xita
+Vzhľad: pozadie Nápis	Dehra: sfond Ittri
+Vzhľad: pozadie Schody	Dehra: sfond Taraġ
+Vzhľad: font terminálu	Dehra: font tat-terminal
+Vzhľad: lišta hore/dole	Dehra: barra fuq/taħt
+Vzhľad: zaoblenie okien	Dehra: tondjar tat-twieqi
+Vzhľad: rozmazanie	Dehra: ċpar
+Vzhľad: šetrič obrazovky	Dehra: screensaver
+Nastavenia: sieť	Settings: netwerk
+Nastavenia: zvuk	Settings: ħoss
+Nastavenia: Bluetooth	Settings: Bluetooth
+Nastavenia: displej a monitory	Settings: displej u monitors
+Nastavenia: klávesnica, myš a touchpad	Settings: tastiera, maws u touchpad
+Nastavenia: predvolené aplikácie	Settings: applikazzjonijiet prestabbiliti
+Nastavenia: jazyk (slovenčina / English)	Settings: lingwa (slovenčina / English)
+Nastavenia: firewall	Settings: firewall
+Nastavenia: upraviť konfigy	Settings: editja l-konfigi
+Nastavenia: editovať klávesové skratky	Settings: editja shortcuts tat-tastiera
+Nastavenia: časové pásmo	Settings: żona tal-ħin
+Nastavenia: používateľ a heslo	Settings: utent u password
+Nastavenia: reset konfigov tucniaK.	Settings: reset tal-konfigi ta' tucniaK.
+Inštaluj: nainštalovať balík	Installa: installa pakkett
+Inštaluj: TUI aplikácie	Installa: applikazzjonijiet TUI
+Inštaluj: Docker a služby	Installa: Docker u servizzi
+Inštaluj: vývojárske nástroje	Installa: għodod għall-iżvilupp
+Inštaluj: hry (Steam)	Installa: logħob (Steam)
+Nauč sa: zdroje balíkov (Debian)	Tgħallem: sorsi tal-pakketti (Debian)
+Nauč sa: Windows aplikácie a .exe	Tgħallem: applikazzjonijiet Windows u .exe
+Nastavenia: napájanie a batéria	Settings: enerġija u batterija
+Nastavenia: tlačiareň a skener	Settings: printer u skaner
+Inštaluj: Windows aplikácie (Bottles)	Installa: applikazzjonijiet Windows (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Installa: multimedja (vidjo, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Installa: uffiċċju (dokumenti)
+Inštaluj: prehliadač	Installa: browser
+Inštaluj: editor a terminál	Installa: editur u terminal
+Inštaluj: pridať webovú appku	Installa: żid web app
+Inštaluj: Tor Browser (voliteľné)	Installa: Tor Browser (mhux obbligatorju)
+AI: Claude Code	Installa AI: Claude Code
+AI: Codex	Installa AI: Codex
+AI: Gemini CLI	Installa AI: Gemini CLI
+AI: webová appka ChatGPT	Installa AI: web app ChatGPT
+AI: webová appka Claude	Installa AI: web app Claude
+Odinštaluj: odinštalovať balík	Neħħi: iddiżinstalla pakkett
+Odinštaluj: odstrániť webovú appku	Neħħi: neħħi web app
+Odinštaluj: odinštalovať prehliadač	Neħħi: iddiżinstalla browser
+Odinštaluj: vyčistiť systém	Neħħi: naddaf is-sistema (autoremove u cache)
+Aktualizuj: aktualizovať systém	Aġġorna: aġġorna s-sistema
+Aktualizuj: firmware (fwupd)	Aġġorna: firmware (fwupd)
+Aktualizuj: synchronizovať čas	Aġġorna: issinkronizza l-ħin
+Aktualizuj: zmeniť heslo	Aġġorna: biddel il-password
+Aktualizuj: reštartovať služby a lištu	Aġġorna: erġa' ibda s-servizzi u l-barra
+Aktualizuj: migrácia a záloha konfigov	Aġġorna: migrazzjoni u backup tal-konfigi
+Systém: zamknúť	Sistema: aqfel
+Systém: šetrič obrazovky	Sistema: screensaver
+Systém: uspanie	Sistema: suspendi
+Systém: hibernácia	Sistema: ibernazzjoni
+Systém: odhlásiť	Sistema: oħroġ
+Systém: reštartovať	Sistema: erġa' ibda
+Systém: vypnúť	Sistema: itfi
+Nahrávanie uložené do ~/Videos	Reġistrazzjoni ssejvjata f'~/Videos
+Nahrávam obrazovku, stop cez menu Akcie	Qed nirreġistra l-iskrin, waqqaf mill-menu Azzjonijiet
+OCR text skopírovaný do schránky	Test OCR ikkupjat fil-clipboard
+LocalSend nie je nainštalovaný	LocalSend mhuwiex installat
+Nerušiť prepnuté	Tiddisturbax mibdul
+Idle zámok vypnutý	Qfil inattiv mitfi
+Idle zámok zapnutý	Qfil inattiv mixgħul
+Lišta skrytá	Barra moħbija
+Lišta zobrazená	Barra murija
+Priehľadnosť vypnutá	Trasparenza mitfija
+Priehľadnosť zapnutá	Trasparenza mixgħula
+Medzery zapnuté	Spazji mixgħula
+Medzery vypnuté	Spazji mitfija
+Zaoblenie zapnuté	Tondjar mixgħul
+Zaoblenie vypnuté	Tondjar mitfi
+Blur zapnutý	Ċpar mixgħul
+Blur vypnutý	Ċpar mitfi
+Lišta a dock reštartované	Barra u dock erġgħu nbdew
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Settings: ħardwer (NVIDIA, codecs, marka tas-swaba')
+Akcie: screenshot a anotácia (swappy)	Azzjonijiet: screenshot u annotazzjoni (swappy)
+Nastavenia: všetko	Settings: is-settings kollha
+Nastavenia: prístupnosť	Settings: aċċessibbiltà
+Nastavenia: informácie o systéme	Settings: informazzjoni tas-sistema
+Nastavenia: disky a USB	Settings: diski u USB
+Inštaluj: IRC klient Halloy (#tucniak)	Installa: klijent IRC Halloy (#tucniak)
+Balíčky: kancelária LibreOffice	Installa pakkett: uffiċċju LibreOffice
+Balíčky: kancelária OnlyOffice	Installa pakkett: uffiċċju OnlyOffice
+Balíčky: tvorba	Installa pakkett: kreazzjoni
+Balíčky: hry rozšírené	Installa pakkett: logħob estiż
+Balíčky: vývoj	Installa pakkett: żvilupp
+Balíčky: komunikácia	Installa pakkett: komunikazzjoni
+Balíčky: virtualizácia	Installa pakkett: virtwalizzazzjoni
+Balíčky: vybrať balíčky	Installa pakkett: agħżel pakketti (merħba)
+Balíčky: európske služby	Installa pakkett: servizzi Ewropej
+Aplikácie ›	Applikazzjonijiet ›
+Nauč sa ›	Tgħallem ›
+Akcie ›	Azzjonijiet ›
+Prepínače ›	Swiċċijiet ›
+Vzhľad ›	Dehra ›
+Nastavenia ›	Settings ›
+Inštaluj ›	Installa ›
+Odinštaluj ›	Neħħi ›
+Aktualizuj ›	Aġġorna ›
+Systém ›	Sistema ›

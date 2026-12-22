@@ -245,6 +245,14 @@ hunspell-sl
 hunspell-bg
 hunspell-sr
 hunspell-el
+hunspell-sv
+hunspell-da
+voikko-fi
+hunspell-no
+hunspell-lt
+hunspell-lv
+myspell-et
+myspell-ga
 ripgrep
 fd-find
 bat

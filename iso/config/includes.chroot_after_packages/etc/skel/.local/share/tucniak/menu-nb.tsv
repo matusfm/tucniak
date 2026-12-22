@@ -1,0 +1,150 @@
+# tucniaK. menu preklad SK -> NB, formát: slovenský text<TAB>norsk bokmål text
+Aplikácie: všetky aplikácie	Apper: alle apper
+Nauč sa: klávesové skratky (Super+K)	Lær: hurtigtaster (Super+K)
+Nauč sa: o tucniaK.	Lær: om tucniaK.
+Nauč sa: čo je nové	Lær: hva er nytt
+Nauč sa: privítanie	Lær: velkomst
+Nauč sa: manuál tucniaK. (web)	Lær: tucniaK.-håndbok (nett)
+Nauč sa: Hyprland wiki	Lær: Hyprland-wiki
+Nauč sa: Debian wiki	Lær: Debian-wiki
+Nauč sa: neovim ťahák	Lær: neovim-jukselapp
+Nauč sa: Bash ťahák	Lær: Bash-jukselapp
+Nauč sa: Tmux ťahák	Lær: Tmux-jukselapp
+Nauč sa: komunita (Bluesky)	Lær: fellesskap (Bluesky)
+Nauč sa: režim bez stôp	Lær: modus uten spor
+Akcie: screenshot celej obrazovky	Handlinger: skjermbilde av hele skjermen
+Akcie: screenshot výberu	Handlinger: skjermbilde av område
+Akcie: nahrávanie obrazovky štart/stop	Handlinger: skjermopptak start/stopp
+Akcie: OCR text zo screenshotu	Handlinger: OCR-tekst fra skjermbilde
+Akcie: história schránky	Handlinger: utklippstavlehistorikk
+Akcie: výber emoji	Handlinger: emojivelger
+Akcie: pripomienka	Handlinger: påminnelse
+Akcie: pomodoro 25 minút	Handlinger: pomodoro 25 minutter
+Akcie: zdieľanie súborov (LocalSend)	Handlinger: fildeling (LocalSend)
+Akcie: transkódovať video	Handlinger: transkode video
+Akcie: transkódovať obrázok	Handlinger: transkode bilde
+Akcie: test rýchlosti	Handlinger: hastighetstest
+Prepínače: nerušiť (notifikácie)	Brytere: ikke forstyrr (varsler)
+Prepínače: zámok pri nečinnosti	Brytere: lås ved inaktivitet
+Prepínače: skryť/zobraziť lištu	Brytere: skjul/vis linje
+Prepínače: priehľadnosť okien	Brytere: vindusgjennomsiktighet
+Prepínače: medzery medzi oknami	Brytere: mellomrom mellom vinduer
+Prepínače: nočné svetlo	Brytere: nattlys
+Vzhľad: téma Navy a mint	Utseende: tema Navy og mint
+Vzhľad: téma Svetlá	Utseende: tema Lys
+Vzhľad: téma Tokyo Night	Utseende: tema Tokyo Night
+Vzhľad: téma Teplá	Utseende: tema Varm
+Vzhľad: téma Gruvbox	Utseende: tema Gruvbox
+Vzhľad: téma Catppuccin	Utseende: tema Catppuccin
+Vzhľad: téma Nord	Utseende: tema Nord
+Vzhľad: téma Dracula	Utseende: tema Dracula
+Vzhľad: pozadie Mint bodky	Utseende: bakgrunn Mint-prikker
+Vzhľad: pozadie Vlny	Utseende: bakgrunn Bølger
+Vzhľad: pozadie Horizont	Utseende: bakgrunn Horisont
+Vzhľad: pozadie Kruhy	Utseende: bakgrunn Sirkler
+Vzhľad: pozadie Šachovnica	Utseende: bakgrunn Sjakkbrett
+Vzhľad: pozadie Hory	Utseende: bakgrunn Fjell
+Vzhľad: pozadie Konfety	Utseende: bakgrunn Konfetti
+Vzhľad: pozadie Dážď	Utseende: bakgrunn Regn
+Vzhľad: pozadie Nápis	Utseende: bakgrunn Bokstaver
+Vzhľad: pozadie Schody	Utseende: bakgrunn Trapper
+Vzhľad: font terminálu	Utseende: terminalskrift
+Vzhľad: lišta hore/dole	Utseende: linje oppe/nede
+Vzhľad: zaoblenie okien	Utseende: vindusavrunding
+Vzhľad: rozmazanie	Utseende: uskarphet
+Vzhľad: šetrič obrazovky	Utseende: skjermbeskytter
+Nastavenia: sieť	Innstillinger: nettverk
+Nastavenia: zvuk	Innstillinger: lyd
+Nastavenia: Bluetooth	Innstillinger: Bluetooth
+Nastavenia: displej a monitory	Innstillinger: skjerm og monitorer
+Nastavenia: klávesnica, myš a touchpad	Innstillinger: tastatur, mus og styreflate
+Nastavenia: predvolené aplikácie	Innstillinger: standardapper
+Nastavenia: jazyk (slovenčina / English)	Innstillinger: språk (slovenčina / English)
+Nastavenia: firewall	Innstillinger: brannmur
+Nastavenia: upraviť konfigy	Innstillinger: rediger konfigurasjoner
+Nastavenia: editovať klávesové skratky	Innstillinger: rediger hurtigtaster
+Nastavenia: časové pásmo	Innstillinger: tidssone
+Nastavenia: používateľ a heslo	Innstillinger: bruker og passord
+Nastavenia: reset konfigov tucniaK.	Innstillinger: nullstill tucniaK.-konfigurasjoner
+Inštaluj: nainštalovať balík	Installer: installer en pakke
+Inštaluj: TUI aplikácie	Installer: TUI-apper
+Inštaluj: Docker a služby	Installer: Docker og tjenester
+Inštaluj: vývojárske nástroje	Installer: utviklerverktøy
+Inštaluj: hry (Steam)	Installer: spill (Steam)
+Nauč sa: zdroje balíkov (Debian)	Lær: pakkekilder (Debian)
+Nauč sa: Windows aplikácie a .exe	Lær: Windows-apper og .exe
+Nastavenia: napájanie a batéria	Innstillinger: strøm og batteri
+Nastavenia: tlačiareň a skener	Innstillinger: skriver og skanner
+Inštaluj: Windows aplikácie (Bottles)	Installer: Windows-apper (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Installer: multimedia (video, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Installer: kontor (dokumenter)
+Inštaluj: prehliadač	Installer: nettleser
+Inštaluj: editor a terminál	Installer: redigeringsprogram og terminal
+Inštaluj: pridať webovú appku	Installer: legg til nettapp
+Inštaluj: Tor Browser (voliteľné)	Installer: Tor Browser (valgfritt)
+AI: Claude Code	Installer AI: Claude Code
+AI: Codex	Installer AI: Codex
+AI: Gemini CLI	Installer AI: Gemini CLI
+AI: webová appka ChatGPT	Installer AI: ChatGPT-nettapp
+AI: webová appka Claude	Installer AI: Claude-nettapp
+Odinštaluj: odinštalovať balík	Avinstaller: avinstaller en pakke
+Odinštaluj: odstrániť webovú appku	Avinstaller: fjern nettapp
+Odinštaluj: odinštalovať prehliadač	Avinstaller: avinstaller nettleser
+Odinštaluj: vyčistiť systém	Avinstaller: rydd opp systemet (autoremove og hurtigbuffer)
+Aktualizuj: aktualizovať systém	Oppdater: oppdater systemet
+Aktualizuj: firmware (fwupd)	Oppdater: fastvare (fwupd)
+Aktualizuj: synchronizovať čas	Oppdater: synkroniser tid
+Aktualizuj: zmeniť heslo	Oppdater: endre passord
+Aktualizuj: reštartovať služby a lištu	Oppdater: start tjenester og linje på nytt
+Aktualizuj: migrácia a záloha konfigov	Oppdater: migrering og sikkerhetskopi av konfigurasjoner
+Systém: zamknúť	System: lås
+Systém: šetrič obrazovky	System: skjermbeskytter
+Systém: uspanie	System: hvilemodus
+Systém: hibernácia	System: dvalemodus
+Systém: odhlásiť	System: logg ut
+Systém: reštartovať	System: start på nytt
+Systém: vypnúť	System: slå av
+Nahrávanie uložené do ~/Videos	Opptak lagret i ~/Videos
+Nahrávam obrazovku, stop cez menu Akcie	Tar opp skjermen, stopp via Handlinger-menyen
+OCR text skopírovaný do schránky	OCR-tekst kopiert til utklippstavlen
+LocalSend nie je nainštalovaný	LocalSend er ikke installert
+Nerušiť prepnuté	Ikke forstyrr slått om
+Idle zámok vypnutý	Inaktivitetslås av
+Idle zámok zapnutý	Inaktivitetslås på
+Lišta skrytá	Linje skjult
+Lišta zobrazená	Linje vist
+Priehľadnosť vypnutá	Gjennomsiktighet av
+Priehľadnosť zapnutá	Gjennomsiktighet på
+Medzery zapnuté	Mellomrom på
+Medzery vypnuté	Mellomrom av
+Zaoblenie zapnuté	Avrunding på
+Zaoblenie vypnuté	Avrunding av
+Blur zapnutý	Uskarphet på
+Blur vypnutý	Uskarphet av
+Lišta a dock reštartované	Linje og dokk startet på nytt
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Innstillinger: maskinvare (NVIDIA, kodeker, fingeravtrykk)
+Akcie: screenshot a anotácia (swappy)	Handlinger: skjermbilde og merknad (swappy)
+Nastavenia: všetko	Innstillinger: innstillinger (alt)
+Nastavenia: prístupnosť	Innstillinger: tilgjengelighet
+Nastavenia: informácie o systéme	Innstillinger: systeminformasjon
+Nastavenia: disky a USB	Innstillinger: disker og USB
+Inštaluj: IRC klient Halloy (#tucniak)	Installer: Halloy IRC-klient (#tucniak)
+Balíčky: kancelária LibreOffice	Installer pakke: LibreOffice-kontor
+Balíčky: kancelária OnlyOffice	Installer pakke: OnlyOffice-kontor
+Balíčky: tvorba	Installer pakke: kreativt
+Balíčky: hry rozšírené	Installer pakke: utvidede spill
+Balíčky: vývoj	Installer pakke: utvikling
+Balíčky: komunikácia	Installer pakke: kommunikasjon
+Balíčky: virtualizácia	Installer pakke: virtualisering
+Balíčky: vybrať balíčky	Installer pakke: velg pakker (velkomst)
+Balíčky: európske služby	Installer pakke: europeiske tjenester
+Aplikácie ›	Apper ›
+Nauč sa ›	Lær ›
+Akcie ›	Handlinger ›
+Prepínače ›	Brytere ›
+Vzhľad ›	Utseende ›
+Nastavenia ›	Innstillinger ›
+Inštaluj ›	Installer ›
+Odinštaluj ›	Avinstaller ›
+Aktualizuj ›	Oppdater ›
+Systém ›	System ›

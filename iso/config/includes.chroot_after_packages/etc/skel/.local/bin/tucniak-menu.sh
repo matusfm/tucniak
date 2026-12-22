@@ -4,7 +4,7 @@
 WALLDIR="$HOME/Pictures/wallpapers"
 STATE="$HOME/.local/state/tucniak"
 mkdir -p "$STATE"
-# jazyk: sk (predvolené) en cs de pl hu uk fr es it nl pt ro hr sl bg sr el, prepína Nastavenia: jazyk
+# jazyk: sk (predvolené) en cs de pl hu uk fr es it nl pt ro hr sl bg sr el sv da fi nb lt lv et ga mt, prepína Nastavenia: jazyk
 TUCNIAK_LANG=$(cat "$HOME/.config/tucniak/lang" 2>/dev/null || echo sk)
 MENU_DICT="$HOME/.local/share/tucniak/menu-$TUCNIAK_LANG.tsv"
 [ -f "$MENU_DICT" ] || MENU_DICT="/usr/share/tucniak/menu-$TUCNIAK_LANG.tsv"
@@ -39,6 +39,15 @@ menu() { # $1 = pocet riadkov (predvolene 12)
     bg) ph="Търси или избери категория" ;;
     sr) ph="Pretražite ili izaberite kategoriju" ;;
     el) ph="Αναζητήστε ή επιλέξτε κατηγορία" ;;
+    sv) ph="Sök eller välj en kategori" ;;
+    da) ph="Søg eller vælg en kategori" ;;
+    fi) ph="Hae tai valitse luokka" ;;
+    nb) ph="Søk eller velg en kategori" ;;
+    lt) ph="Ieškokite arba pasirinkite kategoriją" ;;
+    lv) ph="Meklējiet vai izvēlieties kategoriju" ;;
+    et) ph="Otsi või vali kategooria" ;;
+    ga) ph="Cuardaigh nó roghnaigh catagóir" ;;
+    mt) ph="Fittex jew agħżel kategorija" ;;
     *) ph="Hľadaj alebo vyber kategóriu" ;;
   esac
   fuzzel --dmenu --prompt "tucniaK. › " --placeholder "$ph" --width 46 --lines "${1:-12}"
@@ -47,16 +56,16 @@ menu() { # $1 = pocet riadkov (predvolene 12)
 add_icons() {
   awk '
     function icon(cat) {
-      if (cat ~ /^Aplik/ || cat == "Apps" || cat == "App" || cat == "Anwendungen" || cat == "Alkalmazások" || cat == "Застосунки" || cat == "Applications" || cat == "Aplicaciones" || cat == "Applicazioni" || cat == "Aplicações" || cat == "Aplicații" || cat == "Aplikacije" || cat == "Εφαρμογές" || cat == "Приложения") return "applications-all"
-      if (cat == "Nauč sa" || cat == "Learn" || cat == "Lernen" || cat == "Nauka" || cat == "Tanulás" || cat == "Навчання" || cat == "Apprendre" || cat == "Aprender" || cat == "Impara" || cat == "Leren" || cat == "Nauči" || cat == "Nauči se" || cat == "Învață" || cat == "Μάθε" || cat == "Научи се") return "applications-education"
-      if (cat == "Akcie" || cat == "Trigger" || cat == "Aktionen" || cat == "Műveletek" || cat == "Дії" || cat == "Actions" || cat == "Acciones" || cat == "Azioni" || cat == "Acties" || cat == "Acțiuni" || cat == "Akcije" || cat == "Ações" || cat == "Sproži" || cat == "Ενέργειες" || cat == "Действия") return "applications-utilities"
-      if (cat == "Prepínače" || cat == "Toggle" || cat == "Přepínače" || cat == "Schalter" || cat == "Przełączniki" || cat == "Kapcsolók" || cat == "Перемикачі" || cat == "Interrupteurs" || cat == "Interruptores" || cat == "Interruttori" || cat == "Alternar" || cat == "Comutatoare" || cat == "Prekidači" || cat == "Preklopi" || cat == "Schakelaars" || cat == "Διακόπτες" || cat == "Превключи") return "preferences-desktop"
-      if (cat == "Vzhľad" || cat == "Style" || cat == "Vzhled" || cat == "Aussehen" || cat == "Wygląd" || cat == "Megjelenés" || cat == "Вигляд" || cat == "Apparence" || cat == "Apariencia" || cat == "Aspetto" || cat == "Aspect" || cat == "Estilo" || cat == "Izgled" || cat == "Stijl" || cat == "Videz" || cat == "Εμφάνιση" || cat == "Изглед") return "preferences-desktop-theme"
-      if (cat == "Nastavenia" || cat == "Setup" || cat == "Nastavení" || cat == "Einstellungen" || cat == "Ustawienia" || cat == "Beállítások" || cat == "Налаштування" || cat == "Paramètres" || cat == "Ajustes" || cat == "Impostazioni" || cat == "Definições" || cat == "Instellingen" || cat == "Nastavitve" || cat == "Podešavanja" || cat == "Postavke" || cat == "Setări" || cat == "Ρυθμίσεις" || cat == "Настройки") return "preferences-system"
-      if (cat == "Inštaluj" || cat == "Balíčky" || cat == "AI" || cat == "Install" || cat == "Bundles" || cat == "Instaluj" || cat == "Installieren" || cat == "Pakete" || cat == "Pakiety" || cat == "Telepítés" || cat == "Csomagok" || cat == "Встановлення" || cat == "Пакети" || cat == "Installer" || cat == "Paquets" || cat == "Instalar" || cat == "Paquetes" || cat == "Installa" || cat == "Pacchetti" || cat == "KI" || cat == "MI" || cat == "ШІ" || cat == "IA" || cat == "AI installeren" || cat == "Bundel installeren" || cat == "Bundels" || cat == "Instalar AI" || cat == "Instalar pacote" || cat == "Instalează" || cat == "Instalează AI" || cat == "Instalează pachet" || cat == "Instaliraj" || cat == "Instaliraj AI" || cat == "Instaliraj paket" || cat == "Installeren" || cat == "Namesti" || cat == "Namesti UI" || cat == "Namesti sveženj" || cat == "Pachete" || cat == "Pacotes" || cat == "Paketi" || cat == "Svežnji" || cat == "UI" || cat == "Εγκατέστησε" || cat == "Πακέτα" || cat == "ΤΝ" || cat == "ИИ" || cat == "Инсталирай" || cat == "Инсталирай ИИ" || cat == "Инсталирай комплект" || cat == "Комплекти") return "system-software-install"
-      if (cat == "Odinštaluj" || cat == "Remove" || cat == "Odinstaluj" || cat == "Entfernen" || cat == "Usuń" || cat == "Eltávolítás" || cat == "Видалення" || cat == "Supprimer" || cat == "Eliminar" || cat == "Rimuovi" || cat == "Elimină" || cat == "Odstrani" || cat == "Remover" || cat == "Ukloni" || cat == "Verwijderen" || cat == "Αφαίρεσε" || cat == "Премахни") return "user-trash"
-      if (cat == "Aktualizuj" || cat == "Update" || cat == "Aktualisieren" || cat == "Frissítés" || cat == "Оновлення" || cat == "Mettre à jour" || cat == "Actualizar" || cat == "Aggiorna" || cat == "Actualizează" || cat == "Atualizar" || cat == "Ažuriraj" || cat == "Bijwerken" || cat == "Posodobi" || cat == "Ενημέρωσε" || cat == "Актуализирай") return "system-software-update"
-      if (cat == "Systém" || cat == "System" || cat == "Rendszer" || cat == "Система" || cat == "Système" || cat == "Sistema" || cat == "Sistem" || cat == "Sustav" || cat == "Systeem" || cat == "Σύστημα") return "system-shutdown"
+      if (cat ~ /^Aplik/ || cat == "Apps" || cat == "App" || cat == "Anwendungen" || cat == "Alkalmazások" || cat == "Застосунки" || cat == "Applications" || cat == "Aplicaciones" || cat == "Applicazioni" || cat == "Aplicações" || cat == "Aplicații" || cat == "Aplikacije" || cat == "Εφαρμογές" || cat == "Приложения" || cat == "Appar" || cat == "Sovellukset" || cat == "Apper" || cat == "Programos" || cat == "Lietotnes" || cat == "Rakendused" || cat == "Feidhmchláir" || cat == "Applikazzjonijiet") return "applications-all"
+      if (cat == "Nauč sa" || cat == "Learn" || cat == "Lernen" || cat == "Nauka" || cat == "Tanulás" || cat == "Навчання" || cat == "Apprendre" || cat == "Aprender" || cat == "Impara" || cat == "Leren" || cat == "Nauči" || cat == "Nauči se" || cat == "Învață" || cat == "Μάθε" || cat == "Научи се" || cat == "Lär dig" || cat == "Lær" || cat == "Opi" || cat == "Mokykis" || cat == "Mācies" || cat == "Õpi" || cat == "Foghlaim" || cat == "Tgħallem") return "applications-education"
+      if (cat == "Akcie" || cat == "Trigger" || cat == "Aktionen" || cat == "Műveletek" || cat == "Дії" || cat == "Actions" || cat == "Acciones" || cat == "Azioni" || cat == "Acties" || cat == "Acțiuni" || cat == "Akcije" || cat == "Ações" || cat == "Sproži" || cat == "Ενέργειες" || cat == "Действия" || cat == "Åtgärder" || cat == "Handlinger" || cat == "Toiminnot" || cat == "Veiksmai" || cat == "Darbības" || cat == "Toimingud" || cat == "Gníomhartha" || cat == "Azzjonijiet") return "applications-utilities"
+      if (cat == "Prepínače" || cat == "Toggle" || cat == "Přepínače" || cat == "Schalter" || cat == "Przełączniki" || cat == "Kapcsolók" || cat == "Перемикачі" || cat == "Interrupteurs" || cat == "Interruptores" || cat == "Interruttori" || cat == "Alternar" || cat == "Comutatoare" || cat == "Prekidači" || cat == "Preklopi" || cat == "Schakelaars" || cat == "Διακόπτες" || cat == "Превключи" || cat == "Växla" || cat == "Skift" || cat == "Vaihda" || cat == "Brytere" || cat == "Jungikliai" || cat == "Slēdži" || cat == "Lülitid" || cat == "Lasca" || cat == "Swiċċijiet") return "preferences-desktop"
+      if (cat == "Vzhľad" || cat == "Style" || cat == "Vzhled" || cat == "Aussehen" || cat == "Wygląd" || cat == "Megjelenés" || cat == "Вигляд" || cat == "Apparence" || cat == "Apariencia" || cat == "Aspetto" || cat == "Aspect" || cat == "Estilo" || cat == "Izgled" || cat == "Stijl" || cat == "Videz" || cat == "Εμφάνιση" || cat == "Изглед" || cat == "Utseende" || cat == "Udseende" || cat == "Ulkoasu" || cat == "Išvaizda" || cat == "Izskats" || cat == "Välimus" || cat == "Stíl" || cat == "Dehra") return "preferences-desktop-theme"
+      if (cat == "Nastavenia" || cat == "Setup" || cat == "Nastavení" || cat == "Einstellungen" || cat == "Ustawienia" || cat == "Beállítások" || cat == "Налаштування" || cat == "Paramètres" || cat == "Ajustes" || cat == "Impostazioni" || cat == "Definições" || cat == "Instellingen" || cat == "Nastavitve" || cat == "Podešavanja" || cat == "Postavke" || cat == "Setări" || cat == "Ρυθμίσεις" || cat == "Настройки" || cat == "Inställningar" || cat == "Indstillinger" || cat == "Asetukset" || cat == "Innstillinger" || cat == "Nustatymai" || cat == "Iestatījumi" || cat == "Seaded" || cat == "Socruithe" || cat == "Settings") return "preferences-system"
+      if (cat == "Inštaluj" || cat == "Balíčky" || cat == "AI" || cat == "Install" || cat == "Bundles" || cat == "Instaluj" || cat == "Installieren" || cat == "Pakete" || cat == "Pakiety" || cat == "Telepítés" || cat == "Csomagok" || cat == "Встановлення" || cat == "Пакети" || cat == "Installer" || cat == "Paquets" || cat == "Instalar" || cat == "Paquetes" || cat == "Installa" || cat == "Pacchetti" || cat == "KI" || cat == "MI" || cat == "ШІ" || cat == "IA" || cat == "AI installeren" || cat == "Bundel installeren" || cat == "Bundels" || cat == "Instalar AI" || cat == "Instalar pacote" || cat == "Instalează" || cat == "Instalează AI" || cat == "Instalează pachet" || cat == "Instaliraj" || cat == "Instaliraj AI" || cat == "Instaliraj paket" || cat == "Installeren" || cat == "Namesti" || cat == "Namesti UI" || cat == "Namesti sveženj" || cat == "Pachete" || cat == "Pacotes" || cat == "Paketi" || cat == "Svežnji" || cat == "UI" || cat == "Εγκατέστησε" || cat == "Πακέτα" || cat == "ΤΝ" || cat == "ИИ" || cat == "Инсталирай" || cat == "Инсталирай ИИ" || cat == "Инсталирай комплект" || cat == "Комплекти" || cat == "Installera" || cat == "Installér" || cat == "Asenna" || cat == "Diegti" || cat == "Instalēt" || cat == "Installi" || cat == "Suiteáil") return "system-software-install"
+      if (cat == "Odinštaluj" || cat == "Remove" || cat == "Odinstaluj" || cat == "Entfernen" || cat == "Usuń" || cat == "Eltávolítás" || cat == "Видалення" || cat == "Supprimer" || cat == "Eliminar" || cat == "Rimuovi" || cat == "Elimină" || cat == "Odstrani" || cat == "Remover" || cat == "Ukloni" || cat == "Verwijderen" || cat == "Αφαίρεσε" || cat == "Премахни" || cat == "Avinstallera" || cat == "Afinstallér" || cat == "Poista" || cat == "Avinstaller" || cat == "Pašalinti" || cat == "Atinstalēt" || cat == "Eemalda" || cat == "Bain" || cat == "Neħħi") return "user-trash"
+      if (cat == "Aktualizuj" || cat == "Update" || cat == "Aktualisieren" || cat == "Frissítés" || cat == "Оновлення" || cat == "Mettre à jour" || cat == "Actualizar" || cat == "Aggiorna" || cat == "Actualizează" || cat == "Atualizar" || cat == "Ažuriraj" || cat == "Bijwerken" || cat == "Posodobi" || cat == "Ενημέρωσε" || cat == "Актуализирай" || cat == "Uppdatera" || cat == "Opdatér" || cat == "Päivitä" || cat == "Oppdater" || cat == "Atnaujinti" || cat == "Atjaunināt" || cat == "Uuenda" || cat == "Nuashonraigh" || cat == "Aġġorna") return "system-software-update"
+      if (cat == "Systém" || cat == "System" || cat == "Rendszer" || cat == "Система" || cat == "Système" || cat == "Sistema" || cat == "Sistem" || cat == "Sustav" || cat == "Systeem" || cat == "Σύστημα" || cat == "Järjestelmä" || cat == "Sistēma" || cat == "Süsteem" || cat == "Córas") return "system-shutdown"
       if (cat == "Aplikácia") return "applications-all"
       return "applications-utilities"
     }
@@ -104,6 +113,15 @@ term_hold() {
     bg) done_msg="Готово, Enter затваря..." ;;
     sr) done_msg="Gotovo, Enter zatvara..." ;;
     el) done_msg="Έτοιμο, το Enter κλείνει..." ;;
+    sv) done_msg="Klart, Enter stänger..." ;;
+    da) done_msg="Færdig, Enter lukker..." ;;
+    fi) done_msg="Valmista, Enter sulkee..." ;;
+    nb) done_msg="Ferdig, Enter lukker..." ;;
+    lt) done_msg="Baigta, Enter uždaro..." ;;
+    lv) done_msg="Gatavs, Enter aizver..." ;;
+    et) done_msg="Valmis, Enter sulgeb..." ;;
+    ga) done_msg="Déanta, dúnann Enter..." ;;
+    mt) done_msg="Lest, Enter jagħlaq..." ;;
     *) done_msg="Hotovo, Enter zatvorí..." ;;
   esac
   term "$1; echo; read -p \"$done_msg\" x"

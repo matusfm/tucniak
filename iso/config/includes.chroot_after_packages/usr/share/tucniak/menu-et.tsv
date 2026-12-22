@@ -1,0 +1,150 @@
+# tucniaK. menu preklad SK -> ET, formát: slovenský text<TAB>preklad
+Aplikácie: všetky aplikácie	Rakendused: kõik rakendused
+Nauč sa: klávesové skratky (Super+K)	Õpi: kiirklahvid (Super+K)
+Nauč sa: o tucniaK.	Õpi: teave tucniaK. kohta
+Nauč sa: čo je nové	Õpi: mis on uut
+Nauč sa: privítanie	Õpi: tervitus
+Nauč sa: manuál tucniaK. (web)	Õpi: tucniaK. juhend (veeb)
+Nauč sa: Hyprland wiki	Õpi: Hyprlandi wiki
+Nauč sa: Debian wiki	Õpi: Debiani wiki
+Nauč sa: neovim ťahák	Õpi: neovimi spikker
+Nauč sa: Bash ťahák	Õpi: Bashi spikker
+Nauč sa: Tmux ťahák	Õpi: Tmuxi spikker
+Nauč sa: komunita (Bluesky)	Õpi: kogukond (Bluesky)
+Nauč sa: režim bez stôp	Õpi: jäljetu režiim
+Akcie: screenshot celej obrazovky	Toimingud: ekraanipilt kogu ekraanist
+Akcie: screenshot výberu	Toimingud: ekraanipilt valikust
+Akcie: nahrávanie obrazovky štart/stop	Toimingud: ekraanisalvestus alusta/lõpeta
+Akcie: OCR text zo screenshotu	Toimingud: OCR tekst ekraanipildilt
+Akcie: história schránky	Toimingud: lõikepuhvri ajalugu
+Akcie: výber emoji	Toimingud: emoji valija
+Akcie: pripomienka	Toimingud: meeldetuletus
+Akcie: pomodoro 25 minút	Toimingud: pomodoro 25 minutit
+Akcie: zdieľanie súborov (LocalSend)	Toimingud: failide jagamine (LocalSend)
+Akcie: transkódovať video	Toimingud: video ümberkodeerimine
+Akcie: transkódovať obrázok	Toimingud: pildi ümberkodeerimine
+Akcie: test rýchlosti	Toimingud: kiirustest
+Prepínače: nerušiť (notifikácie)	Lülitid: mitte segada (teavitused)
+Prepínače: zámok pri nečinnosti	Lülitid: jõudeoleku ekraanilukk
+Prepínače: skryť/zobraziť lištu	Lülitid: riba peitmine/näitamine
+Prepínače: priehľadnosť okien	Lülitid: akende läbipaistvus
+Prepínače: medzery medzi oknami	Lülitid: akende vahed
+Prepínače: nočné svetlo	Lülitid: öövalgus
+Vzhľad: téma Navy a mint	Välimus: teema Navy ja mint
+Vzhľad: téma Svetlá	Välimus: teema Hele
+Vzhľad: téma Tokyo Night	Välimus: teema Tokyo Night
+Vzhľad: téma Teplá	Välimus: teema Soe
+Vzhľad: téma Gruvbox	Välimus: teema Gruvbox
+Vzhľad: téma Catppuccin	Välimus: teema Catppuccin
+Vzhľad: téma Nord	Välimus: teema Nord
+Vzhľad: téma Dracula	Välimus: teema Dracula
+Vzhľad: pozadie Mint bodky	Välimus: taustapilt Mint täpid
+Vzhľad: pozadie Vlny	Välimus: taustapilt Lained
+Vzhľad: pozadie Horizont	Välimus: taustapilt Horisont
+Vzhľad: pozadie Kruhy	Välimus: taustapilt Ringid
+Vzhľad: pozadie Šachovnica	Välimus: taustapilt Malelaud
+Vzhľad: pozadie Hory	Välimus: taustapilt Mäed
+Vzhľad: pozadie Konfety	Välimus: taustapilt Konfetti
+Vzhľad: pozadie Dážď	Välimus: taustapilt Vihm
+Vzhľad: pozadie Nápis	Välimus: taustapilt Kiri
+Vzhľad: pozadie Schody	Välimus: taustapilt Trepid
+Vzhľad: font terminálu	Välimus: terminali font
+Vzhľad: lišta hore/dole	Välimus: riba üleval/all
+Vzhľad: zaoblenie okien	Välimus: akende ümarus
+Vzhľad: rozmazanie	Välimus: hägustus
+Vzhľad: šetrič obrazovky	Välimus: ekraanisäästja
+Nastavenia: sieť	Seaded: võrk
+Nastavenia: zvuk	Seaded: heli
+Nastavenia: Bluetooth	Seaded: Bluetooth
+Nastavenia: displej a monitory	Seaded: ekraan ja monitorid
+Nastavenia: klávesnica, myš a touchpad	Seaded: klaviatuur, hiir ja puuteplaat
+Nastavenia: predvolené aplikácie	Seaded: vaikerakendused
+Nastavenia: jazyk (slovenčina / English)	Seaded: keel (slovenčina / English)
+Nastavenia: firewall	Seaded: tulemüür
+Nastavenia: upraviť konfigy	Seaded: konfigide muutmine
+Nastavenia: editovať klávesové skratky	Seaded: kiirklahvide muutmine
+Nastavenia: časové pásmo	Seaded: ajavöönd
+Nastavenia: používateľ a heslo	Seaded: kasutaja ja parool
+Nastavenia: reset konfigov tucniaK.	Seaded: tucniaK. konfigide lähtestamine
+Inštaluj: nainštalovať balík	Installi: installi pakett
+Inštaluj: TUI aplikácie	Installi: TUI rakendused
+Inštaluj: Docker a služby	Installi: Docker ja teenused
+Inštaluj: vývojárske nástroje	Installi: arendustööriistad
+Inštaluj: hry (Steam)	Installi: mängud (Steam)
+Nauč sa: zdroje balíkov (Debian)	Õpi: pakettide allikad (Debian)
+Nauč sa: Windows aplikácie a .exe	Õpi: Windowsi rakendused ja .exe
+Nastavenia: napájanie a batéria	Seaded: toide ja aku
+Nastavenia: tlačiareň a skener	Seaded: printer ja skanner
+Inštaluj: Windows aplikácie (Bottles)	Installi: Windowsi rakendused (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Installi: multimeedia (video, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Installi: kontor (dokumendid)
+Inštaluj: prehliadač	Installi: veebibrauser
+Inštaluj: editor a terminál	Installi: redaktor ja terminal
+Inštaluj: pridať webovú appku	Installi: veebirakenduse lisamine
+Inštaluj: Tor Browser (voliteľné)	Installi: Tor Browser (valikuline)
+AI: Claude Code	Installi AI: Claude Code
+AI: Codex	Installi AI: Codex
+AI: Gemini CLI	Installi AI: Gemini CLI
+AI: webová appka ChatGPT	Installi AI: ChatGPT veebirakendus
+AI: webová appka Claude	Installi AI: Claude veebirakendus
+Odinštaluj: odinštalovať balík	Eemalda: desinstalli pakett
+Odinštaluj: odstrániť webovú appku	Eemalda: veebirakenduse eemaldamine
+Odinštaluj: odinštalovať prehliadač	Eemalda: veebibrauseri desinstallimine
+Odinštaluj: vyčistiť systém	Eemalda: süsteemi puhastamine (autoremove ja vahemälu)
+Aktualizuj: aktualizovať systém	Uuenda: uuenda süsteemi
+Aktualizuj: firmware (fwupd)	Uuenda: püsivara (fwupd)
+Aktualizuj: synchronizovať čas	Uuenda: aja sünkroonimine
+Aktualizuj: zmeniť heslo	Uuenda: parooli muutmine
+Aktualizuj: reštartovať služby a lištu	Uuenda: teenuste ja riba taaskäivitamine
+Aktualizuj: migrácia a záloha konfigov	Uuenda: konfigide migreerimine ja varundamine
+Systém: zamknúť	Süsteem: lukusta
+Systém: šetrič obrazovky	Süsteem: ekraanisäästja
+Systém: uspanie	Süsteem: uinakurežiim
+Systém: hibernácia	Süsteem: talveuni
+Systém: odhlásiť	Süsteem: logi välja
+Systém: reštartovať	Süsteem: taaskäivita
+Systém: vypnúť	Süsteem: lülita välja
+Nahrávanie uložené do ~/Videos	Salvestus salvestatud kausta ~/Videos
+Nahrávam obrazovku, stop cez menu Akcie	Salvestan ekraani, lõpeta Toimingud menüüst
+OCR text skopírovaný do schránky	OCR tekst kopeeritud lõikepuhvrisse
+LocalSend nie je nainštalovaný	LocalSend pole installitud
+Nerušiť prepnuté	Mitte segada ümber lülitatud
+Idle zámok vypnutý	Jõudeoleku lukk väljas
+Idle zámok zapnutý	Jõudeoleku lukk sees
+Lišta skrytá	Riba peidetud
+Lišta zobrazená	Riba näidatud
+Priehľadnosť vypnutá	Läbipaistvus väljas
+Priehľadnosť zapnutá	Läbipaistvus sees
+Medzery zapnuté	Vahed sees
+Medzery vypnuté	Vahed väljas
+Zaoblenie zapnuté	Ümarus sees
+Zaoblenie vypnuté	Ümarus väljas
+Blur zapnutý	Hägustus sees
+Blur vypnutý	Hägustus väljas
+Lišta a dock reštartované	Riba ja dokk taaskäivitatud
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Seaded: riistvara (NVIDIA, koodekid, sõrmejälg)
+Akcie: screenshot a anotácia (swappy)	Toimingud: ekraanipilt ja märkus (swappy)
+Nastavenia: všetko	Seaded: kõik seaded
+Nastavenia: prístupnosť	Seaded: ligipääsetavus
+Nastavenia: informácie o systéme	Seaded: süsteemi teave
+Nastavenia: disky a USB	Seaded: kettad ja USB
+Inštaluj: IRC klient Halloy (#tucniak)	Installi: IRC klient Halloy (#tucniak)
+Balíčky: kancelária LibreOffice	Installi pakett: LibreOffice kontor
+Balíčky: kancelária OnlyOffice	Installi pakett: OnlyOffice kontor
+Balíčky: tvorba	Installi pakett: loomine
+Balíčky: hry rozšírené	Installi pakett: laiendatud mängud
+Balíčky: vývoj	Installi pakett: arendus
+Balíčky: komunikácia	Installi pakett: suhtlus
+Balíčky: virtualizácia	Installi pakett: virtualiseerimine
+Balíčky: vybrať balíčky	Installi pakett: pakettide valimine (tervitus)
+Balíčky: európske služby	Installi pakett: Euroopa teenused
+Aplikácie ›	Rakendused ›
+Nauč sa ›	Õpi ›
+Akcie ›	Toimingud ›
+Prepínače ›	Lülitid ›
+Vzhľad ›	Välimus ›
+Nastavenia ›	Seaded ›
+Inštaluj ›	Installi ›
+Odinštaluj ›	Eemalda ›
+Aktualizuj ›	Uuenda ›
+Systém ›	Süsteem ›

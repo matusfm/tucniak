@@ -1,0 +1,150 @@
+# tucniaK. menu preklad SK -> LV, formát: slovenský text<TAB>latviešu text
+Aplikácie: všetky aplikácie	Lietotnes: visas lietotnes
+Nauč sa: klávesové skratky (Super+K)	Mācies: īsinājumtaustiņi (Super+K)
+Nauč sa: o tucniaK.	Mācies: par tucniaK.
+Nauč sa: čo je nové	Mācies: kas jauns
+Nauč sa: privítanie	Mācies: sveiciens
+Nauč sa: manuál tucniaK. (web)	Mācies: tucniaK. rokasgrāmata (tīmeklis)
+Nauč sa: Hyprland wiki	Mācies: Hyprland wiki
+Nauč sa: Debian wiki	Mācies: Debian wiki
+Nauč sa: neovim ťahák	Mācies: neovim špikeris
+Nauč sa: Bash ťahák	Mācies: Bash špikeris
+Nauč sa: Tmux ťahák	Mācies: Tmux špikeris
+Nauč sa: komunita (Bluesky)	Mācies: kopiena (Bluesky)
+Nauč sa: režim bez stôp	Mācies: režīms bez pēdām
+Akcie: screenshot celej obrazovky	Darbības: visa ekrāna ekrānuzņēmums
+Akcie: screenshot výberu	Darbības: apgabala ekrānuzņēmums
+Akcie: nahrávanie obrazovky štart/stop	Darbības: ekrāna ierakstīšana sākt/apturēt
+Akcie: OCR text zo screenshotu	Darbības: OCR teksts no ekrānuzņēmuma
+Akcie: história schránky	Darbības: starpliktuves vēsture
+Akcie: výber emoji	Darbības: emocijzīmju atlasītājs
+Akcie: pripomienka	Darbības: atgādinājums
+Akcie: pomodoro 25 minút	Darbības: pomodoro 25 minūtes
+Akcie: zdieľanie súborov (LocalSend)	Darbības: failu koplietošana (LocalSend)
+Akcie: transkódovať video	Darbības: pārkodēt video
+Akcie: transkódovať obrázok	Darbības: pārkodēt attēlu
+Akcie: test rýchlosti	Darbības: ātruma tests
+Prepínače: nerušiť (notifikácie)	Slēdži: netraucēt (paziņojumi)
+Prepínače: zámok pri nečinnosti	Slēdži: bloķēšana dīkstāvē
+Prepínače: skryť/zobraziť lištu	Slēdži: paslēpt/rādīt joslu
+Prepínače: priehľadnosť okien	Slēdži: logu caurspīdīgums
+Prepínače: medzery medzi oknami	Slēdži: atstarpes starp logiem
+Prepínače: nočné svetlo	Slēdži: nakts gaisma
+Vzhľad: téma Navy a mint	Izskats: motīvs Navy un mint
+Vzhľad: téma Svetlá	Izskats: motīvs Gaišais
+Vzhľad: téma Tokyo Night	Izskats: motīvs Tokyo Night
+Vzhľad: téma Teplá	Izskats: motīvs Siltais
+Vzhľad: téma Gruvbox	Izskats: motīvs Gruvbox
+Vzhľad: téma Catppuccin	Izskats: motīvs Catppuccin
+Vzhľad: téma Nord	Izskats: motīvs Nord
+Vzhľad: téma Dracula	Izskats: motīvs Dracula
+Vzhľad: pozadie Mint bodky	Izskats: fons Mint punkti
+Vzhľad: pozadie Vlny	Izskats: fons Viļņi
+Vzhľad: pozadie Horizont	Izskats: fons Horizonts
+Vzhľad: pozadie Kruhy	Izskats: fons Apļi
+Vzhľad: pozadie Šachovnica	Izskats: fons Šaha galdiņš
+Vzhľad: pozadie Hory	Izskats: fons Kalni
+Vzhľad: pozadie Konfety	Izskats: fons Konfeti
+Vzhľad: pozadie Dážď	Izskats: fons Lietus
+Vzhľad: pozadie Nápis	Izskats: fons Uzraksts
+Vzhľad: pozadie Schody	Izskats: fons Kāpnes
+Vzhľad: font terminálu	Izskats: termināļa fonts
+Vzhľad: lišta hore/dole	Izskats: josla augšā/apakšā
+Vzhľad: zaoblenie okien	Izskats: logu noapaļošana
+Vzhľad: rozmazanie	Izskats: izplūdums
+Vzhľad: šetrič obrazovky	Izskats: ekrānsaudzētājs
+Nastavenia: sieť	Iestatījumi: tīkls
+Nastavenia: zvuk	Iestatījumi: skaņa
+Nastavenia: Bluetooth	Iestatījumi: Bluetooth
+Nastavenia: displej a monitory	Iestatījumi: displejs un monitori
+Nastavenia: klávesnica, myš a touchpad	Iestatījumi: tastatūra, pele un skārienpaliktnis
+Nastavenia: predvolené aplikácie	Iestatījumi: noklusējuma lietotnes
+Nastavenia: jazyk (slovenčina / English)	Iestatījumi: valoda (slovenčina / English)
+Nastavenia: firewall	Iestatījumi: ugunsmūris
+Nastavenia: upraviť konfigy	Iestatījumi: rediģēt konfigurācijas
+Nastavenia: editovať klávesové skratky	Iestatījumi: rediģēt īsinājumtaustiņus
+Nastavenia: časové pásmo	Iestatījumi: laika josla
+Nastavenia: používateľ a heslo	Iestatījumi: lietotājs un parole
+Nastavenia: reset konfigov tucniaK.	Iestatījumi: atiestatīt tucniaK. konfigurācijas
+Inštaluj: nainštalovať balík	Instalēt: instalēt pakotni
+Inštaluj: TUI aplikácie	Instalēt: TUI lietotnes
+Inštaluj: Docker a služby	Instalēt: Docker un pakalpojumi
+Inštaluj: vývojárske nástroje	Instalēt: izstrādātāju rīki
+Inštaluj: hry (Steam)	Instalēt: spēles (Steam)
+Nauč sa: zdroje balíkov (Debian)	Mācies: pakotņu avoti (Debian)
+Nauč sa: Windows aplikácie a .exe	Mācies: Windows lietotnes un .exe
+Nastavenia: napájanie a batéria	Iestatījumi: barošana un akumulators
+Nastavenia: tlačiareň a skener	Iestatījumi: printeris un skeneris
+Inštaluj: Windows aplikácie (Bottles)	Instalēt: Windows lietotnes (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Instalēt: multivide (video, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Instalēt: birojs (dokumenti)
+Inštaluj: prehliadač	Instalēt: pārlūkprogramma
+Inštaluj: editor a terminál	Instalēt: redaktors un terminālis
+Inštaluj: pridať webovú appku	Instalēt: pievienot tīmekļa lietotni
+Inštaluj: Tor Browser (voliteľné)	Instalēt: Tor Browser (pēc izvēles)
+AI: Claude Code	Instalēt MI: Claude Code
+AI: Codex	Instalēt MI: Codex
+AI: Gemini CLI	Instalēt MI: Gemini CLI
+AI: webová appka ChatGPT	Instalēt MI: ChatGPT tīmekļa lietotne
+AI: webová appka Claude	Instalēt MI: Claude tīmekļa lietotne
+Odinštaluj: odinštalovať balík	Atinstalēt: atinstalēt pakotni
+Odinštaluj: odstrániť webovú appku	Atinstalēt: noņemt tīmekļa lietotni
+Odinštaluj: odinštalovať prehliadač	Atinstalēt: atinstalēt pārlūkprogrammu
+Odinštaluj: vyčistiť systém	Atinstalēt: iztīrīt sistēmu (autoremove un kešatmiņa)
+Aktualizuj: aktualizovať systém	Atjaunināt: atjaunināt sistēmu
+Aktualizuj: firmware (fwupd)	Atjaunināt: programmaparatūra (fwupd)
+Aktualizuj: synchronizovať čas	Atjaunināt: sinhronizēt laiku
+Aktualizuj: zmeniť heslo	Atjaunināt: mainīt paroli
+Aktualizuj: reštartovať služby a lištu	Atjaunināt: restartēt pakalpojumus un joslu
+Aktualizuj: migrácia a záloha konfigov	Atjaunināt: konfigurāciju migrācija un dublēšana
+Systém: zamknúť	Sistēma: bloķēt
+Systém: šetrič obrazovky	Sistēma: ekrānsaudzētājs
+Systém: uspanie	Sistēma: miega režīms
+Systém: hibernácia	Sistēma: hibernācija
+Systém: odhlásiť	Sistēma: izrakstīties
+Systém: reštartovať	Sistēma: restartēt
+Systém: vypnúť	Sistēma: izslēgt
+Nahrávanie uložené do ~/Videos	Ieraksts saglabāts ~/Videos
+Nahrávam obrazovku, stop cez menu Akcie	Ierakstu ekrānu, apturēt izvēlnē Darbības
+OCR text skopírovaný do schránky	OCR teksts nokopēts starpliktuvē
+LocalSend nie je nainštalovaný	LocalSend nav instalēts
+Nerušiť prepnuté	Netraucēt pārslēgts
+Idle zámok vypnutý	Dīkstāves bloķēšana izslēgta
+Idle zámok zapnutý	Dīkstāves bloķēšana ieslēgta
+Lišta skrytá	Josla paslēpta
+Lišta zobrazená	Josla rādīta
+Priehľadnosť vypnutá	Caurspīdīgums izslēgts
+Priehľadnosť zapnutá	Caurspīdīgums ieslēgts
+Medzery zapnuté	Atstarpes ieslēgtas
+Medzery vypnuté	Atstarpes izslēgtas
+Zaoblenie zapnuté	Noapaļošana ieslēgta
+Zaoblenie vypnuté	Noapaļošana izslēgta
+Blur zapnutý	Izplūdums ieslēgts
+Blur vypnutý	Izplūdums izslēgts
+Lišta a dock reštartované	Josla un doks restartēti
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Iestatījumi: aparatūra (NVIDIA, kodeki, pirksta nospiedums)
+Akcie: screenshot a anotácia (swappy)	Darbības: ekrānuzņēmums un anotācija (swappy)
+Nastavenia: všetko	Iestatījumi: iestatījumi (visi)
+Nastavenia: prístupnosť	Iestatījumi: pieejamība
+Nastavenia: informácie o systéme	Iestatījumi: sistēmas informācija
+Nastavenia: disky a USB	Iestatījumi: diski un USB
+Inštaluj: IRC klient Halloy (#tucniak)	Instalēt: Halloy IRC klients (#tucniak)
+Balíčky: kancelária LibreOffice	Instalēt pakotni: LibreOffice birojs
+Balíčky: kancelária OnlyOffice	Instalēt pakotni: OnlyOffice birojs
+Balíčky: tvorba	Instalēt pakotni: radošais darbs
+Balíčky: hry rozšírené	Instalēt pakotni: paplašinātās spēles
+Balíčky: vývoj	Instalēt pakotni: izstrāde
+Balíčky: komunikácia	Instalēt pakotni: saziņa
+Balíčky: virtualizácia	Instalēt pakotni: virtualizācija
+Balíčky: vybrať balíčky	Instalēt pakotni: izvēlēties pakotnes (sveiciens)
+Balíčky: európske služby	Instalēt pakotni: Eiropas pakalpojumi
+Aplikácie ›	Lietotnes ›
+Nauč sa ›	Mācies ›
+Akcie ›	Darbības ›
+Prepínače ›	Slēdži ›
+Vzhľad ›	Izskats ›
+Nastavenia ›	Iestatījumi ›
+Inštaluj ›	Instalēt ›
+Odinštaluj ›	Atinstalēt ›
+Aktualizuj ›	Atjaunināt ›
+Systém ›	Sistēma ›

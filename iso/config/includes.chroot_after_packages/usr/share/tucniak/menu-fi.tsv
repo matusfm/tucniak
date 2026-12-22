@@ -1,0 +1,150 @@
+# tucniaK. menu preklad SK -> FI, formát: slovenský text<TAB>preklad
+Aplikácie: všetky aplikácie	Sovellukset: kaikki sovellukset
+Nauč sa: klávesové skratky (Super+K)	Opi: pikanäppäimet (Super+K)
+Nauč sa: o tucniaK.	Opi: tietoa tucniaK.:sta
+Nauč sa: čo je nové	Opi: mitä uutta
+Nauč sa: privítanie	Opi: tervetuloa
+Nauč sa: manuál tucniaK. (web)	Opi: tucniaK.-opas (verkko)
+Nauč sa: Hyprland wiki	Opi: Hyprland-wiki
+Nauč sa: Debian wiki	Opi: Debian-wiki
+Nauč sa: neovim ťahák	Opi: neovim-lunttilappu
+Nauč sa: Bash ťahák	Opi: Bash-lunttilappu
+Nauč sa: Tmux ťahák	Opi: Tmux-lunttilappu
+Nauč sa: komunita (Bluesky)	Opi: yhteisö (Bluesky)
+Nauč sa: režim bez stôp	Opi: jäljetön tila
+Akcie: screenshot celej obrazovky	Toiminnot: kuvakaappaus koko näytöstä
+Akcie: screenshot výberu	Toiminnot: kuvakaappaus alueesta
+Akcie: nahrávanie obrazovky štart/stop	Toiminnot: näytön tallennus käynnistä/pysäytä
+Akcie: OCR text zo screenshotu	Toiminnot: OCR-teksti kuvakaappauksesta
+Akcie: história schránky	Toiminnot: leikepöydän historia
+Akcie: výber emoji	Toiminnot: emoji-valitsin
+Akcie: pripomienka	Toiminnot: muistutus
+Akcie: pomodoro 25 minút	Toiminnot: pomodoro 25 minuuttia
+Akcie: zdieľanie súborov (LocalSend)	Toiminnot: tiedostojen jakaminen (LocalSend)
+Akcie: transkódovať video	Toiminnot: transkoodaa video
+Akcie: transkódovať obrázok	Toiminnot: transkoodaa kuva
+Akcie: test rýchlosti	Toiminnot: nopeustesti
+Prepínače: nerušiť (notifikácie)	Vaihda: älä häiritse (ilmoitukset)
+Prepínače: zámok pri nečinnosti	Vaihda: lukitus käyttämättömyydessä
+Prepínače: skryť/zobraziť lištu	Vaihda: piilota/näytä palkki
+Prepínače: priehľadnosť okien	Vaihda: ikkunoiden läpinäkyvyys
+Prepínače: medzery medzi oknami	Vaihda: ikkunoiden välit
+Prepínače: nočné svetlo	Vaihda: yövalo
+Vzhľad: téma Navy a mint	Ulkoasu: teema Navy ja mint
+Vzhľad: téma Svetlá	Ulkoasu: teema Vaalea
+Vzhľad: téma Tokyo Night	Ulkoasu: teema Tokyo Night
+Vzhľad: téma Teplá	Ulkoasu: teema Lämmin
+Vzhľad: téma Gruvbox	Ulkoasu: teema Gruvbox
+Vzhľad: téma Catppuccin	Ulkoasu: teema Catppuccin
+Vzhľad: téma Nord	Ulkoasu: teema Nord
+Vzhľad: téma Dracula	Ulkoasu: teema Dracula
+Vzhľad: pozadie Mint bodky	Ulkoasu: taustakuva Mint-pisteet
+Vzhľad: pozadie Vlny	Ulkoasu: taustakuva Aallot
+Vzhľad: pozadie Horizont	Ulkoasu: taustakuva Horisontti
+Vzhľad: pozadie Kruhy	Ulkoasu: taustakuva Ympyrät
+Vzhľad: pozadie Šachovnica	Ulkoasu: taustakuva Shakkilauta
+Vzhľad: pozadie Hory	Ulkoasu: taustakuva Vuoret
+Vzhľad: pozadie Konfety	Ulkoasu: taustakuva Konfetti
+Vzhľad: pozadie Dážď	Ulkoasu: taustakuva Sade
+Vzhľad: pozadie Nápis	Ulkoasu: taustakuva Teksti
+Vzhľad: pozadie Schody	Ulkoasu: taustakuva Portaat
+Vzhľad: font terminálu	Ulkoasu: päätteen fontti
+Vzhľad: lišta hore/dole	Ulkoasu: palkki ylhäällä/alhaalla
+Vzhľad: zaoblenie okien	Ulkoasu: ikkunoiden pyöristys
+Vzhľad: rozmazanie	Ulkoasu: sumennus
+Vzhľad: šetrič obrazovky	Ulkoasu: näytönsäästäjä
+Nastavenia: sieť	Asetukset: verkko
+Nastavenia: zvuk	Asetukset: ääni
+Nastavenia: Bluetooth	Asetukset: Bluetooth
+Nastavenia: displej a monitory	Asetukset: näyttö ja näytöt
+Nastavenia: klávesnica, myš a touchpad	Asetukset: näppäimistö, hiiri ja kosketuslevy
+Nastavenia: predvolené aplikácie	Asetukset: oletussovellukset
+Nastavenia: jazyk (slovenčina / English)	Asetukset: kieli (slovenčina / English)
+Nastavenia: firewall	Asetukset: palomuuri
+Nastavenia: upraviť konfigy	Asetukset: muokkaa asetustiedostoja
+Nastavenia: editovať klávesové skratky	Asetukset: muokkaa pikanäppäimiä
+Nastavenia: časové pásmo	Asetukset: aikavyöhyke
+Nastavenia: používateľ a heslo	Asetukset: käyttäjä ja salasana
+Nastavenia: reset konfigov tucniaK.	Asetukset: palauta tucniaK.-asetukset
+Inštaluj: nainštalovať balík	Asenna: asenna paketti
+Inštaluj: TUI aplikácie	Asenna: TUI-sovellukset
+Inštaluj: Docker a služby	Asenna: Docker ja palvelut
+Inštaluj: vývojárske nástroje	Asenna: kehittäjätyökalut
+Inštaluj: hry (Steam)	Asenna: pelit (Steam)
+Nauč sa: zdroje balíkov (Debian)	Opi: pakettien lähteet (Debian)
+Nauč sa: Windows aplikácie a .exe	Opi: Windows-sovellukset ja .exe
+Nastavenia: napájanie a batéria	Asetukset: virta ja akku
+Nastavenia: tlačiareň a skener	Asetukset: tulostin ja skanneri
+Inštaluj: Windows aplikácie (Bottles)	Asenna: Windows-sovellukset (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Asenna: multimedia (video, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Asenna: toimisto (asiakirjat)
+Inštaluj: prehliadač	Asenna: selain
+Inštaluj: editor a terminál	Asenna: editori ja pääte
+Inštaluj: pridať webovú appku	Asenna: lisää verkkoappi
+Inštaluj: Tor Browser (voliteľné)	Asenna: Tor Browser (valinnainen)
+AI: Claude Code	Asenna AI: Claude Code
+AI: Codex	Asenna AI: Codex
+AI: Gemini CLI	Asenna AI: Gemini CLI
+AI: webová appka ChatGPT	Asenna AI: verkkoappi ChatGPT
+AI: webová appka Claude	Asenna AI: verkkoappi Claude
+Odinštaluj: odinštalovať balík	Poista: poista paketti
+Odinštaluj: odstrániť webovú appku	Poista: poista verkkoappi
+Odinštaluj: odinštalovať prehliadač	Poista: poista selain
+Odinštaluj: vyčistiť systém	Poista: siivoa järjestelmä (autoremove ja välimuisti)
+Aktualizuj: aktualizovať systém	Päivitä: päivitä järjestelmä
+Aktualizuj: firmware (fwupd)	Päivitä: laiteohjelmisto (fwupd)
+Aktualizuj: synchronizovať čas	Päivitä: synkronoi aika
+Aktualizuj: zmeniť heslo	Päivitä: vaihda salasana
+Aktualizuj: reštartovať služby a lištu	Päivitä: käynnistä palvelut ja palkki uudelleen
+Aktualizuj: migrácia a záloha konfigov	Päivitä: asetusten siirto ja varmuuskopio
+Systém: zamknúť	Järjestelmä: lukitse
+Systém: šetrič obrazovky	Järjestelmä: näytönsäästäjä
+Systém: uspanie	Järjestelmä: lepotila
+Systém: hibernácia	Järjestelmä: horrostila
+Systém: odhlásiť	Järjestelmä: kirjaudu ulos
+Systém: reštartovať	Järjestelmä: käynnistä uudelleen
+Systém: vypnúť	Järjestelmä: sammuta
+Nahrávanie uložené do ~/Videos	Tallennus tallennettu kansioon ~/Videos
+Nahrávam obrazovku, stop cez menu Akcie	Tallennan näyttöä, pysäytä Toiminnot-valikosta
+OCR text skopírovaný do schránky	OCR-teksti kopioitu leikepöydälle
+LocalSend nie je nainštalovaný	LocalSend ei ole asennettu
+Nerušiť prepnuté	Älä häiritse vaihdettu
+Idle zámok vypnutý	Käyttämättömyyslukitus pois
+Idle zámok zapnutý	Käyttämättömyyslukitus päällä
+Lišta skrytá	Palkki piilotettu
+Lišta zobrazená	Palkki näytetty
+Priehľadnosť vypnutá	Läpinäkyvyys pois
+Priehľadnosť zapnutá	Läpinäkyvyys päällä
+Medzery zapnuté	Välit päällä
+Medzery vypnuté	Välit pois
+Zaoblenie zapnuté	Pyöristys päällä
+Zaoblenie vypnuté	Pyöristys pois
+Blur zapnutý	Sumennus päällä
+Blur vypnutý	Sumennus pois
+Lišta a dock reštartované	Palkki ja telakka käynnistetty uudelleen
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Asetukset: laitteisto (NVIDIA, koodekit, sormenjälki)
+Akcie: screenshot a anotácia (swappy)	Toiminnot: kuvakaappaus ja merkinnät (swappy)
+Nastavenia: všetko	Asetukset: kaikki asetukset
+Nastavenia: prístupnosť	Asetukset: esteettömyys
+Nastavenia: informácie o systéme	Asetukset: järjestelmätiedot
+Nastavenia: disky a USB	Asetukset: levyt ja USB
+Inštaluj: IRC klient Halloy (#tucniak)	Asenna: Halloy-IRC-asiakas (#tucniak)
+Balíčky: kancelária LibreOffice	Asenna paketti: LibreOffice-toimisto
+Balíčky: kancelária OnlyOffice	Asenna paketti: OnlyOffice-toimisto
+Balíčky: tvorba	Asenna paketti: luominen
+Balíčky: hry rozšírené	Asenna paketti: laajennetut pelit
+Balíčky: vývoj	Asenna paketti: kehitys
+Balíčky: komunikácia	Asenna paketti: viestintä
+Balíčky: virtualizácia	Asenna paketti: virtualisointi
+Balíčky: vybrať balíčky	Asenna paketti: valitse paketit (tervetuloa)
+Balíčky: európske služby	Asenna paketti: eurooppalaiset palvelut
+Aplikácie ›	Sovellukset ›
+Nauč sa ›	Opi ›
+Akcie ›	Toiminnot ›
+Prepínače ›	Vaihda ›
+Vzhľad ›	Ulkoasu ›
+Nastavenia ›	Asetukset ›
+Inštaluj ›	Asenna ›
+Odinštaluj ›	Poista ›
+Aktualizuj ›	Päivitä ›
+Systém ›	Järjestelmä ›

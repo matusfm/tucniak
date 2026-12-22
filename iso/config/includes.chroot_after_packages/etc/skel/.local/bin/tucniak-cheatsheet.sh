@@ -386,6 +386,222 @@ Super+Shift+E  αποσύνδεση
 Super+αριστερό ποντίκι  μετακίνηση παραθύρου
 Super+δεξί ποντίκι  αλλαγή μεγέθους παραθύρου
 EOF
+sv) PROMPT="Genvägar"; cat <<'EOF' ;;
+Super+Enter  terminal (foot)
+Super+Space  programstartare
+Super  tucniaK.-meny
+Super+K  det här fuskbladet
+Super+B  Brave Origin
+Super+E  filer (Thunar)
+Super+C  VSCodium
+Super+Q  stäng fönster
+Super+F  helskärm
+Super+V  flytande fönster
+Super+Shift+V  urklippshistorik
+Super+Ctrl+E  emoji-väljare
+Super+Shift+N  nattljus
+Super+L  lås skärmen
+Super+1..5  arbetsytor
+Super+Shift+1..5  flytta fönster till arbetsyta
+Super+piltangenter  flytta fokus
+Print  skärmbild av hela skärmen
+Super+Shift+S  skärmbild av område
+Super+Shift+E  logga ut
+Super+vänster musknapp  flytta fönster
+Super+höger musknapp  ändra fönsterstorlek
+EOF
+da) PROMPT="Genveje"; cat <<'EOF' ;;
+Super+Enter  terminal (foot)
+Super+Space  programstarter
+Super  tucniaK.-menu
+Super+K  dette snydeark
+Super+B  Brave Origin
+Super+E  filer (Thunar)
+Super+C  VSCodium
+Super+Q  luk vindue
+Super+F  fuldskærm
+Super+V  flydende vindue
+Super+Shift+V  udklipsholderhistorik
+Super+Ctrl+E  emoji-vælger
+Super+Shift+N  natlys
+Super+L  lås skærmen
+Super+1..5  arbejdsområder
+Super+Shift+1..5  flyt vindue til arbejdsområde
+Super+piletaster  flyt fokus
+Print  skærmbillede af hele skærmen
+Super+Shift+S  skærmbillede af område
+Super+Shift+E  log ud
+Super+venstre museknap  flyt vindue
+Super+højre museknap  ændr vinduesstørrelse
+EOF
+fi) PROMPT="Pikanäppäimet"; cat <<'EOF' ;;
+Super+Enter  pääte (foot)
+Super+Space  sovellusten käynnistin
+Super  tucniaK.-valikko
+Super+K  tämä lunttilappu
+Super+B  Brave Origin
+Super+E  tiedostot (Thunar)
+Super+C  VSCodium
+Super+Q  sulje ikkuna
+Super+F  koko näyttö
+Super+V  kelluva ikkuna
+Super+Shift+V  leikepöydän historia
+Super+Ctrl+E  emoji-valitsin
+Super+Shift+N  yövalo
+Super+L  lukitse näyttö
+Super+1..5  työtilat
+Super+Shift+1..5  siirrä ikkuna työtilaan
+Super+nuolinäppäimet  siirrä kohdistus
+Print  kuvakaappaus koko näytöstä
+Super+Shift+S  kuvakaappaus alueesta
+Super+Shift+E  kirjaudu ulos
+Super+vasen hiiren painike  siirrä ikkunaa
+Super+oikea hiiren painike  muuta ikkunan kokoa
+EOF
+nb) PROMPT="Hurtigtaster"; cat <<'EOF' ;;
+Super+Enter  terminal (foot)
+Super+Space  appstarter
+Super  tucniaK.-meny
+Super+K  denne jukselappen
+Super+B  Brave Origin
+Super+E  filer (Thunar)
+Super+C  VSCodium
+Super+Q  lukk vindu
+Super+F  fullskjerm
+Super+V  flytende vindu
+Super+Shift+V  utklippstavlehistorikk
+Super+Ctrl+E  emojivelger
+Super+Shift+N  nattlys
+Super+L  lås skjermen
+Super+1..5  arbeidsområder
+Super+Shift+1..5  flytt vindu til arbeidsområde
+Super+piltaster  flytt fokus
+Print  skjermbilde av hele skjermen
+Super+Shift+S  skjermbilde av område
+Super+Shift+E  logg ut
+Super+venstre mus  flytt vindu
+Super+høyre mus  endre vindusstørrelse
+EOF
+lt) PROMPT="Spartieji klavišai"; cat <<'EOF' ;;
+Super+Enter  terminalas (foot)
+Super+Space  programų paleidimo priemonė
+Super  tucniaK. meniu
+Super+K  ši atmintinė
+Super+B  Brave Origin
+Super+E  failai (Thunar)
+Super+C  VSCodium
+Super+Q  uždaryti langą
+Super+F  visas ekranas
+Super+V  slankiojantis langas
+Super+Shift+V  iškarpinės istorija
+Super+Ctrl+E  jaustukų rinkiklis
+Super+Shift+N  naktinė šviesa
+Super+L  užrakinti ekraną
+Super+1..5  darbo sritys
+Super+Shift+1..5  perkelti langą į darbo sritį
+Super+rodyklės  perkelti fokusą
+Print  viso ekrano nuotrauka
+Super+Shift+S  srities ekrano nuotrauka
+Super+Shift+E  atsijungti
+Super+kairysis pelės mygtukas  perkelti langą
+Super+dešinysis pelės mygtukas  keisti lango dydį
+EOF
+lv) PROMPT="Īsinājumtaustiņi"; cat <<'EOF' ;;
+Super+Enter  terminālis (foot)
+Super+Space  lietotņu palaidējs
+Super  tucniaK. izvēlne
+Super+K  šis špikeris
+Super+B  Brave Origin
+Super+E  faili (Thunar)
+Super+C  VSCodium
+Super+Q  aizvērt logu
+Super+F  pilnekrāns
+Super+V  peldošs logs
+Super+Shift+V  starpliktuves vēsture
+Super+Ctrl+E  emocijzīmju atlasītājs
+Super+Shift+N  nakts gaisma
+Super+L  bloķēt ekrānu
+Super+1..5  darba vietas
+Super+Shift+1..5  pārvietot logu uz darba vietu
+Super+bultiņas  pārvietot fokusu
+Print  visa ekrāna ekrānuzņēmums
+Super+Shift+S  apgabala ekrānuzņēmums
+Super+Shift+E  izrakstīties
+Super+kreisā pele  pārvietot logu
+Super+labā pele  mainīt loga izmēru
+EOF
+et) PROMPT="Kiirklahvid"; cat <<'EOF' ;;
+Super+Enter  terminal (foot)
+Super+Space  rakenduste käivitaja
+Super  tucniaK. menüü
+Super+K  see spikker
+Super+B  Brave Origin
+Super+E  failid (Thunar)
+Super+C  VSCodium
+Super+Q  sulge aken
+Super+F  täisekraan
+Super+V  ujuv aken
+Super+Shift+V  lõikepuhvri ajalugu
+Super+Ctrl+E  emoji valija
+Super+Shift+N  öövalgus
+Super+L  lukusta ekraan
+Super+1..5  tööalad
+Super+Shift+1..5  teisalda aken tööalale
+Super+nooled  teisalda fookust
+Print  ekraanipilt kogu ekraanist
+Super+Shift+S  ekraanipilt valikust
+Super+Shift+E  logi välja
+Super+vasak hiir  teisalda akent
+Super+parem hiir  muuda akna suurust
+EOF
+ga) PROMPT="Aicearraí"; cat <<'EOF' ;;
+Super+Enter  teirminéal (foot)
+Super+Space  lainseálaí feidhmchlár
+Super  roghchlár tucniaK.
+Super+K  an bhileog chabhrach seo
+Super+B  Brave Origin
+Super+E  comhaid (Thunar)
+Super+C  VSCodium
+Super+Q  fuinneog a dhúnadh
+Super+F  lánscáileán
+Super+V  fuinneog ar snámh
+Super+Shift+V  stair an ghearrthaisce
+Super+Ctrl+E  roghnóir emoji
+Super+Shift+N  solas oíche
+Super+L  scáileán a ghlasáil
+Super+1..5  spásanna oibre
+Super+Shift+1..5  fuinneog a bhogadh go spás oibre
+Super+saigheada  fócas a bhogadh
+Print  gabháil scáileáin iomlán
+Super+Shift+S  gabháil limistéir
+Super+Shift+E  logáil amach
+Super+luch chlé  fuinneog a bhogadh
+Super+luch dheas  fuinneog a athmhéidiú
+EOF
+mt) PROMPT="Shortcuts"; cat <<'EOF' ;;
+Super+Enter  terminal (foot)
+Super+Space  launcher tal-applikazzjonijiet
+Super  menu ta' tucniaK.
+Super+K  dan iċ-cheat sheet
+Super+B  Brave Origin
+Super+E  fajls (Thunar)
+Super+C  VSCodium
+Super+Q  agħlaq it-tieqa
+Super+F  skrin sħiħ
+Super+V  tieqa floating
+Super+Shift+V  storja tal-clipboard
+Super+Ctrl+E  għażla tal-emoji
+Super+Shift+N  dawl ta' billejl
+Super+L  aqfel l-iskrin
+Super+1..5  spazji tax-xogħol
+Super+Shift+1..5  mexxi t-tieqa għal spazju tax-xogħol
+Super+vleġeġ  mexxi l-fokus
+Print  screenshot tal-iskrin kollu
+Super+Shift+S  screenshot ta' żona
+Super+Shift+E  oħroġ
+Super+maws xellug  mexxi t-tieqa
+Super+maws lemin  ibdel id-daqs tat-tieqa
+EOF
 en) PROMPT="Shortcuts"; cat <<'EOF' ;;
 Super+Enter  terminal (foot)
 Super+Space  application launcher

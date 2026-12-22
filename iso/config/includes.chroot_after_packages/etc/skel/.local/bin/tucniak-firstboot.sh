@@ -9,12 +9,13 @@ LANGSEL=$(cat "$HOME/.config/tucniak/lang" 2>/dev/null || echo sk)
 
 if command -v zenity >/dev/null 2>&1; then
   # jazyk ako prvá voľba, zvyšok sprievodcu už v ňom
-  choice=$(printf 'Slovenčina\nEnglish\nČeština\nDeutsch\nPolski\nMagyar\nУкраїнська\nFrançais\nEspañol\nItaliano\nNederlands\nPortuguês\nRomână\nHrvatski\nSlovenščina\nБългарски\nSrpski\nΕλληνικά\n' | zenity --width=560 --height=560 --list --title="tucniaK." --column="Jazyk / Language" 2>/dev/null)
+  choice=$(printf 'Slovenčina\nEnglish\nČeština\nDeutsch\nPolski\nMagyar\nУкраїнська\nFrançais\nEspañol\nItaliano\nNederlands\nPortuguês\nRomână\nHrvatski\nSlovenščina\nБългарски\nSrpski\nΕλληνικά\nSvenska\nDansk\nSuomi\nNorsk bokmål\nLietuvių\nLatviešu\nEesti\nGaeilge\nMalti\n' | zenity --width=560 --height=700 --list --title="tucniaK." --column="Jazyk / Language" 2>/dev/null)
   case "$choice" in
     English) LANGSEL=en ;; Čeština) LANGSEL=cs ;; Deutsch) LANGSEL=de ;;
     Polski) LANGSEL=pl ;; Magyar) LANGSEL=hu ;; Українська) LANGSEL=uk ;;
     Français) LANGSEL=fr ;; Español) LANGSEL=es ;; Italiano) LANGSEL=it ;;
     Nederlands) LANGSEL=nl ;; Português) LANGSEL=pt ;; Română) LANGSEL=ro ;; Hrvatski) LANGSEL=hr ;; Slovenščina) LANGSEL=sl ;; Български) LANGSEL=bg ;; Srpski) LANGSEL=sr ;; Ελληνικά) LANGSEL=el ;;
+    Svenska) LANGSEL=sv ;; Dansk) LANGSEL=da ;; Suomi) LANGSEL=fi ;; Norsk\ bokmål) LANGSEL=nb ;; Lietuvių) LANGSEL=lt ;; Latviešu) LANGSEL=lv ;; Eesti) LANGSEL=et ;; Gaeilge) LANGSEL=ga ;; Malti) LANGSEL=mt ;;
     Slovenčina) LANGSEL=sk ;;
   esac
   "$HOME/.local/bin/tucniak-lang.sh" set "$LANGSEL" >/dev/null 2>&1 || echo "$LANGSEL" > "$HOME/.config/tucniak/lang"
@@ -70,6 +71,33 @@ if command -v zenity >/dev/null 2>&1; then
     el) WELCOME="Καλώς ήρθατε στο tucniaK.!\n\nΘα περάσουμε από wifi, πληκτρολόγιο και ζώνη ώρας.\nΤο Super ανοίγει το μενού, το Super+K τις συντομεύσεις."
         T_NET="Δίκτυο"; T_KB="Πληκτρολόγιο"; T_LAYOUT="Διάταξη"; T_TZ="Ζώνη ώρας"; T_ZONE="Ζώνη"
         T_DONE="Έτοιμο. Το μενού είναι Super, οι συντομεύσεις Super+K.\nΚαλή μέρα με τον πιγκουίνο."; KBDEF="gr" ;;
+    sv) WELCOME="Välkommen till tucniaK.!\n\nVi går igenom wifi, tangentbord och tidszon.\nSuper öppnar menyn, Super+K genvägarna."
+        T_NET="Nätverk"; T_KB="Tangentbord"; T_LAYOUT="Layout"; T_TZ="Tidszon"; T_ZONE="Zon"
+        T_DONE="Klart. Menyn är Super, genvägar Super+K.\nHa en trevlig dag med pingvinen."; KBDEF="se" ;;
+    da) WELCOME="Velkommen til tucniaK.!\n\nVi går igennem wifi, tastatur og tidszone.\nSuper åbner menuen, Super+K genvejene."
+        T_NET="Netværk"; T_KB="Tastatur"; T_LAYOUT="Layout"; T_TZ="Tidszone"; T_ZONE="Zone"
+        T_DONE="Færdig. Menuen er Super, genveje Super+K.\nHav en god dag med pingvinen."; KBDEF="dk" ;;
+    fi) WELCOME="Tervetuloa tucniaK.!\n\nKäymme läpi wifin, näppäimistön ja aikavyöhykkeen.\nSuper avaa valikon, Super+K pikanäppäimet."
+        T_NET="Verkko"; T_KB="Näppäimistö"; T_LAYOUT="Asettelu"; T_TZ="Aikavyöhyke"; T_ZONE="Vyöhyke"
+        T_DONE="Valmista. Valikko on Super, pikanäppäimet Super+K.\nMukavaa päivää pingviinin kanssa."; KBDEF="fi" ;;
+    nb) WELCOME="Velkommen til tucniaK.!\n\nVi går gjennom wifi, tastatur og tidssone.\nSuper åpner menyen, Super+K hurtigtastene."
+        T_NET="Nettverk"; T_KB="Tastatur"; T_LAYOUT="Oppsett"; T_TZ="Tidssone"; T_ZONE="Sone"
+        T_DONE="Ferdig. Menyen er Super, hurtigtaster Super+K.\nHa en fin dag med pingvinen."; KBDEF="no" ;;
+    lt) WELCOME="Sveiki atvykę į tucniaK.!\n\nPeržiūrėsime wifi, klaviatūrą ir laiko juostą.\nSuper atidaro meniu, Super+K sparčiuosius klavišus."
+        T_NET="Tinklas"; T_KB="Klaviatūra"; T_LAYOUT="Išdėstymas"; T_TZ="Laiko juosta"; T_ZONE="Juosta"
+        T_DONE="Baigta. Meniu yra Super, spartieji klavišai Super+K.\nGeros dienos su pingvinu."; KBDEF="lt" ;;
+    lv) WELCOME="Laipni lūdzam tucniaK.!\n\nIesim cauri wifi, tastatūrai un laika joslai.\nSuper atver izvēlni, Super+K īsinājumtaustiņus."
+        T_NET="Tīkls"; T_KB="Tastatūra"; T_LAYOUT="Izkārtojums"; T_TZ="Laika josla"; T_ZONE="Josla"
+        T_DONE="Gatavs. Izvēlne ir Super, īsinājumtaustiņi Super+K.\nJauku dienu ar pingvīnu."; KBDEF="lv" ;;
+    et) WELCOME="Tere tulemast tucniaK.-i!\n\nLäbime wifi, klaviatuuri ja ajavööndi.\nSuper avab menüü, Super+K kiirklahvid."
+        T_NET="Võrk"; T_KB="Klaviatuur"; T_LAYOUT="Paigutus"; T_TZ="Ajavöönd"; T_ZONE="Vöönd"
+        T_DONE="Valmis. Menüü on Super, kiirklahvid Super+K.\nIlusat päeva pingviiniga."; KBDEF="ee" ;;
+    ga) WELCOME="Fáilte go tucniaK.!\n\nRachaimid tríd an wifi, méarchlár agus crios ama.\nOsclaíonn Super an roghchlár, Super+K na haicearraí."
+        T_NET="Líonra"; T_KB="Méarchlár"; T_LAYOUT="Leagan amach"; T_TZ="Crios ama"; T_ZONE="Crios"
+        T_DONE="Déanta. Is é Super an roghchlár, aicearraí Super+K.\nLá maith agat leis an bpingin."; KBDEF="ie" ;;
+    mt) WELCOME="Merħba f'tucniaK.!\n\nSe ngħaddu mill-wifi, tastiera u żona tal-ħin.\nSuper jiftaħ il-menu, Super+K is-shortcuts."
+        T_NET="Netwerk"; T_KB="Tastiera"; T_LAYOUT="Tqassim"; T_TZ="Żona tal-ħin"; T_ZONE="Żona"
+        T_DONE="Lest. Il-menu huwa Super, shortcuts Super+K.\nJum sabiħ mal-pingwinu."; KBDEF="mt" ;;
     *)  WELCOME="Vitaj v tucniaK.!\n\nPrejdeme wifi, klávesnicu a časové pásmo.\nSuper otvorí menu, Super+K skratky."
         T_NET="Sieť"; T_KB="Klávesnica"; T_LAYOUT="Rozloženie"; T_TZ="Časové pásmo"; T_ZONE="Pásmo"
         T_DONE="Hotovo. Menu je Super, skratky Super+K.\nPekný deň s tučniakom."; KBDEF="sk" ;;
@@ -83,10 +111,10 @@ if command -v zenity >/dev/null 2>&1; then
       nmcli dev wifi connect "$ssid" password "$pass" >/dev/null 2>&1 || true
     fi
   fi
-  kb=$(printf '%s\nsk\ncz\nus\nde\npl\nhu\nua\nfr\nes\nit\nnl\npt\nro\nhr\nsi\nbg\nrs\ngr\n' "$KBDEF" | awk '!seen[$0]++' | zenity --width=560 --height=420 --list --title="$T_KB" --column="$T_LAYOUT" 2>/dev/null)
+  kb=$(printf '%s\nsk\ncz\nus\nde\npl\nhu\nua\nfr\nes\nit\nnl\npt\nro\nhr\nsi\nbg\nrs\ngr\nse\ndk\nfi\nno\nlt\nlv\nee\nie\nmt\n' "$KBDEF" | awk '!seen[$0]++' | zenity --width=560 --height=420 --list --title="$T_KB" --column="$T_LAYOUT" 2>/dev/null)
   [ -n "$kb" ] && hyprctl keyword input:kb_layout "$kb" >/dev/null 2>&1 && \
     sed -i "s|kb_layout = .*|kb_layout = $kb|" "$HOME/.config/hypr/hyprland.conf" 2>/dev/null
-  tz=$(printf 'Europe/Bratislava\nEurope/Prague\nEurope/Vienna\nEurope/Berlin\nEurope/Warsaw\nEurope/Budapest\nEurope/Kyiv\nEurope/Paris\nEurope/Madrid\nEurope/Rome\nEurope/Amsterdam\nEurope/Lisbon\nEurope/Bucharest\nEurope/Zagreb\nEurope/Ljubljana\nEurope/Sofia\nEurope/Belgrade\nEurope/Athens\nUTC\n' | zenity --width=560 --height=420 --list --title="$T_TZ" --column="$T_ZONE" 2>/dev/null)
+  tz=$(printf 'Europe/Bratislava\nEurope/Prague\nEurope/Vienna\nEurope/Berlin\nEurope/Warsaw\nEurope/Budapest\nEurope/Kyiv\nEurope/Paris\nEurope/Madrid\nEurope/Rome\nEurope/Amsterdam\nEurope/Lisbon\nEurope/Bucharest\nEurope/Zagreb\nEurope/Ljubljana\nEurope/Sofia\nEurope/Belgrade\nEurope/Athens\nEurope/Stockholm\nEurope/Copenhagen\nEurope/Helsinki\nEurope/Oslo\nEurope/Vilnius\nEurope/Riga\nEurope/Tallinn\nEurope/Dublin\nEurope/Malta\nUTC\n' | zenity --width=560 --height=420 --list --title="$T_TZ" --column="$T_ZONE" 2>/dev/null)
   [ -n "$tz" ] && timedatectl set-timezone "$tz" 2>/dev/null || true
   zenity --width=560 --height=300 --info --title="tucniaK." --text="$T_DONE" 2>/dev/null
 else

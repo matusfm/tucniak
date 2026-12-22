@@ -1,0 +1,150 @@
+# tucniaK. menu preklad SK -> GA, formát: slovenský text<TAB>preklad
+Aplikácie: všetky aplikácie	Feidhmchláir: gach feidhmchlár
+Nauč sa: klávesové skratky (Super+K)	Foghlaim: aicearraí méarchláir (Super+K)
+Nauč sa: o tucniaK.	Foghlaim: faoi tucniaK.
+Nauč sa: čo je nové	Foghlaim: cad atá nua
+Nauč sa: privítanie	Foghlaim: fáilte
+Nauč sa: manuál tucniaK. (web)	Foghlaim: lámhleabhar tucniaK. (gréasán)
+Nauč sa: Hyprland wiki	Foghlaim: vicí Hyprland
+Nauč sa: Debian wiki	Foghlaim: vicí Debian
+Nauč sa: neovim ťahák	Foghlaim: bileog chabhrach neovim
+Nauč sa: Bash ťahák	Foghlaim: bileog chabhrach Bash
+Nauč sa: Tmux ťahák	Foghlaim: bileog chabhrach Tmux
+Nauč sa: komunita (Bluesky)	Foghlaim: pobal (Bluesky)
+Nauč sa: režim bez stôp	Foghlaim: mód gan rian
+Akcie: screenshot celej obrazovky	Gníomhartha: gabháil scáileáin iomlán
+Akcie: screenshot výberu	Gníomhartha: gabháil limistéir
+Akcie: nahrávanie obrazovky štart/stop	Gníomhartha: taifeadadh scáileáin tosú/stad
+Akcie: OCR text zo screenshotu	Gníomhartha: téacs OCR ó ghabháil scáileáin
+Akcie: história schránky	Gníomhartha: stair an ghearrthaisce
+Akcie: výber emoji	Gníomhartha: roghnóir emoji
+Akcie: pripomienka	Gníomhartha: meabhrúchán
+Akcie: pomodoro 25 minút	Gníomhartha: pomodoro 25 nóiméad
+Akcie: zdieľanie súborov (LocalSend)	Gníomhartha: roinnt comhad (LocalSend)
+Akcie: transkódovať video	Gníomhartha: físeán a thraschódú
+Akcie: transkódovať obrázok	Gníomhartha: íomhá a thraschódú
+Akcie: test rýchlosti	Gníomhartha: tástáil luais
+Prepínače: nerušiť (notifikácie)	Lasca: ná cuir isteach (fógraí)
+Prepínače: zámok pri nečinnosti	Lasca: glas scáileáin díomhaoin
+Prepínače: skryť/zobraziť lištu	Lasca: barra a cheilt/taispeáint
+Prepínače: priehľadnosť okien	Lasca: trédhearcacht fuinneog
+Prepínače: medzery medzi oknami	Lasca: bearnaí fuinneog
+Prepínače: nočné svetlo	Lasca: solas oíche
+Vzhľad: téma Navy a mint	Stíl: téama Navy agus mint
+Vzhľad: téma Svetlá	Stíl: téama Éadrom
+Vzhľad: téma Tokyo Night	Stíl: téama Tokyo Night
+Vzhľad: téma Teplá	Stíl: téama Te
+Vzhľad: téma Gruvbox	Stíl: téama Gruvbox
+Vzhľad: téma Catppuccin	Stíl: téama Catppuccin
+Vzhľad: téma Nord	Stíl: téama Nord
+Vzhľad: téma Dracula	Stíl: téama Dracula
+Vzhľad: pozadie Mint bodky	Stíl: cúlra Spotaí Mint
+Vzhľad: pozadie Vlny	Stíl: cúlra Tonnta
+Vzhľad: pozadie Horizont	Stíl: cúlra Léaslíne
+Vzhľad: pozadie Kruhy	Stíl: cúlra Ciorcail
+Vzhľad: pozadie Šachovnica	Stíl: cúlra Clár fichille
+Vzhľad: pozadie Hory	Stíl: cúlra Sléibhte
+Vzhľad: pozadie Konfety	Stíl: cúlra Coinfití
+Vzhľad: pozadie Dážď	Stíl: cúlra Báisteach
+Vzhľad: pozadie Nápis	Stíl: cúlra Litreoireacht
+Vzhľad: pozadie Schody	Stíl: cúlra Staighre
+Vzhľad: font terminálu	Stíl: cló teirminéil
+Vzhľad: lišta hore/dole	Stíl: barra thuas/thíos
+Vzhľad: zaoblenie okien	Stíl: cruinniú fuinneog
+Vzhľad: rozmazanie	Stíl: doiléiriú
+Vzhľad: šetrič obrazovky	Stíl: coigilteoir scáileáin
+Nastavenia: sieť	Socruithe: líonra
+Nastavenia: zvuk	Socruithe: fuaim
+Nastavenia: Bluetooth	Socruithe: Bluetooth
+Nastavenia: displej a monitory	Socruithe: taispeáint agus monatóirí
+Nastavenia: klávesnica, myš a touchpad	Socruithe: méarchlár, luch agus ceap tadhaill
+Nastavenia: predvolené aplikácie	Socruithe: feidhmchláir réamhshocraithe
+Nastavenia: jazyk (slovenčina / English)	Socruithe: teanga (slovenčina / English)
+Nastavenia: firewall	Socruithe: balla dóiteáin
+Nastavenia: upraviť konfigy	Socruithe: cumraíochtaí a chur in eagar
+Nastavenia: editovať klávesové skratky	Socruithe: aicearraí méarchláir a chur in eagar
+Nastavenia: časové pásmo	Socruithe: crios ama
+Nastavenia: používateľ a heslo	Socruithe: úsáideoir agus pasfhocal
+Nastavenia: reset konfigov tucniaK.	Socruithe: cumraíochtaí tucniaK. a athshocrú
+Inštaluj: nainštalovať balík	Suiteáil: pacáiste a shuiteáil
+Inštaluj: TUI aplikácie	Suiteáil: feidhmchláir TUI
+Inštaluj: Docker a služby	Suiteáil: Docker agus seirbhísí
+Inštaluj: vývojárske nástroje	Suiteáil: uirlisí forbartha
+Inštaluj: hry (Steam)	Suiteáil: cluichí (Steam)
+Nauč sa: zdroje balíkov (Debian)	Foghlaim: foinsí pacáistí (Debian)
+Nauč sa: Windows aplikácie a .exe	Foghlaim: feidhmchláir Windows agus .exe
+Nastavenia: napájanie a batéria	Socruithe: cumhacht agus ceallraí
+Nastavenia: tlačiareň a skener	Socruithe: printéir agus scanóir
+Inštaluj: Windows aplikácie (Bottles)	Suiteáil: feidhmchláir Windows (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Suiteáil: ilmheáin (físeán, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Suiteáil: oifig (doiciméid)
+Inštaluj: prehliadač	Suiteáil: brabhsálaí
+Inštaluj: editor a terminál	Suiteáil: eagarthóir agus teirminéal
+Inštaluj: pridať webovú appku	Suiteáil: feidhmchlár gréasáin a chur leis
+Inštaluj: Tor Browser (voliteľné)	Suiteáil: Tor Browser (roghnach)
+AI: Claude Code	Suiteáil AI: Claude Code
+AI: Codex	Suiteáil AI: Codex
+AI: Gemini CLI	Suiteáil AI: Gemini CLI
+AI: webová appka ChatGPT	Suiteáil AI: feidhmchlár gréasáin ChatGPT
+AI: webová appka Claude	Suiteáil AI: feidhmchlár gréasáin Claude
+Odinštaluj: odinštalovať balík	Bain: pacáiste a dhíshuiteáil
+Odinštaluj: odstrániť webovú appku	Bain: feidhmchlár gréasáin a bhaint
+Odinštaluj: odinštalovať prehliadač	Bain: brabhsálaí a dhíshuiteáil
+Odinštaluj: vyčistiť systém	Bain: córas a ghlanadh (autoremove agus taisce)
+Aktualizuj: aktualizovať systém	Nuashonraigh: córas a nuashonrú
+Aktualizuj: firmware (fwupd)	Nuashonraigh: firmware (fwupd)
+Aktualizuj: synchronizovať čas	Nuashonraigh: am a shioncronú
+Aktualizuj: zmeniť heslo	Nuashonraigh: pasfhocal a athrú
+Aktualizuj: reštartovať služby a lištu	Nuashonraigh: seirbhísí agus barra a atosú
+Aktualizuj: migrácia a záloha konfigov	Nuashonraigh: imirce agus cúltaca cumraíochtaí
+Systém: zamknúť	Córas: glasáil
+Systém: šetrič obrazovky	Córas: coigilteoir scáileáin
+Systém: uspanie	Córas: fionraí
+Systém: hibernácia	Córas: geimhriúchán
+Systém: odhlásiť	Córas: logáil amach
+Systém: reštartovať	Córas: atosú
+Systém: vypnúť	Córas: múch
+Nahrávanie uložené do ~/Videos	Taifeadadh sábháilte go ~/Videos
+Nahrávam obrazovku, stop cez menu Akcie	Ag taifeadadh scáileáin, stad tríd an roghchlár Gníomhartha
+OCR text skopírovaný do schránky	Téacs OCR cóipeáilte go dtí an gearrthaisce
+LocalSend nie je nainštalovaný	Níl LocalSend suiteáilte
+Nerušiť prepnuté	Ná cuir isteach athraithe
+Idle zámok vypnutý	Glas díomhaoin múchta
+Idle zámok zapnutý	Glas díomhaoin ar siúl
+Lišta skrytá	Barra ceilte
+Lišta zobrazená	Barra taispeánta
+Priehľadnosť vypnutá	Trédhearcacht múchta
+Priehľadnosť zapnutá	Trédhearcacht ar siúl
+Medzery zapnuté	Bearnaí ar siúl
+Medzery vypnuté	Bearnaí múchta
+Zaoblenie zapnuté	Cruinniú ar siúl
+Zaoblenie vypnuté	Cruinniú múchta
+Blur zapnutý	Doiléiriú ar siúl
+Blur vypnutý	Doiléiriú múchta
+Lišta a dock reštartované	Barra agus duga atosaithe
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Socruithe: crua-earraí (NVIDIA, códaigh, méarlorg)
+Akcie: screenshot a anotácia (swappy)	Gníomhartha: gabháil scáileáin agus nóta (swappy)
+Nastavenia: všetko	Socruithe: socruithe go léir
+Nastavenia: prístupnosť	Socruithe: inrochtaineacht
+Nastavenia: informácie o systéme	Socruithe: eolas córais
+Nastavenia: disky a USB	Socruithe: dioscaí agus USB
+Inštaluj: IRC klient Halloy (#tucniak)	Suiteáil: cliant IRC Halloy (#tucniak)
+Balíčky: kancelária LibreOffice	Suiteáil beart: oifig LibreOffice
+Balíčky: kancelária OnlyOffice	Suiteáil beart: oifig OnlyOffice
+Balíčky: tvorba	Suiteáil beart: cruthú
+Balíčky: hry rozšírené	Suiteáil beart: cluichí leathnaithe
+Balíčky: vývoj	Suiteáil beart: forbairt
+Balíčky: komunikácia	Suiteáil beart: cumarsáid
+Balíčky: virtualizácia	Suiteáil beart: fíorúlú
+Balíčky: vybrať balíčky	Suiteáil beart: bearta a roghnú (fáilte)
+Balíčky: európske služby	Suiteáil beart: seirbhísí Eorpacha
+Aplikácie ›	Feidhmchláir ›
+Nauč sa ›	Foghlaim ›
+Akcie ›	Gníomhartha ›
+Prepínače ›	Lasca ›
+Vzhľad ›	Stíl ›
+Nastavenia ›	Socruithe ›
+Inštaluj ›	Suiteáil ›
+Odinštaluj ›	Bain ›
+Aktualizuj ›	Nuashonraigh ›
+Systém ›	Córas ›

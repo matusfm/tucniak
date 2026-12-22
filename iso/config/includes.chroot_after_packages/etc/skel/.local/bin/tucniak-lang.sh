@@ -1,5 +1,5 @@
 #!/bin/sh
-# tucniaK. jazyk: sk en cs de pl hu uk fr es it nl pt ro hr sl bg sr el
+# tucniaK. jazyk: sk en cs de pl hu uk fr es it nl pt ro hr sl bg sr el sv da fi nb lt lv et ga mt
 # Použitie: tucniak-lang.sh [get|set KOD|select|list]
 # Nastavenie: ~/.config/tucniak/lang, locale cez environment.d a hyprland env,
 # klávesnica kb_layout v hyprland.conf aj naživo cez hyprctl.
@@ -27,6 +27,15 @@ sl|Slovenščina|sl_SI.UTF-8|si|sl_SI:sl
 bg|Български|bg_BG.UTF-8|bg|bg_BG:bg
 sr|Srpski|sr_RS.UTF-8@latin|rs|sr_RS:sr
 el|Ελληνικά|el_GR.UTF-8|gr|el_GR:el
+sv|Svenska|sv_SE.UTF-8|se|sv_SE:sv
+da|Dansk|da_DK.UTF-8|dk|da_DK:da
+fi|Suomi|fi_FI.UTF-8|fi|fi_FI:fi
+nb|Norsk bokmål|nb_NO.UTF-8|no|nb_NO:nb
+lt|Lietuvių|lt_LT.UTF-8|lt|lt_LT:lt
+lv|Latviešu|lv_LV.UTF-8|lv|lv_LV:lv
+et|Eesti|et_EE.UTF-8|ee|et_EE:et
+ga|Gaeilge|ga_IE.UTF-8|ie|ga_IE:ga
+mt|Malti|mt_MT.UTF-8|mt|mt_MT:mt
 EOF
 }
 
@@ -74,6 +83,15 @@ set_lang() {
     bg) n_title="Известия"; n_clear="Изчисти всички"; n_dnd="Не безпокой" ;;
     sr) n_title="Obaveštenja"; n_clear="Obriši sve"; n_dnd="Ne uznemiravaj" ;;
     el) n_title="Ειδοποιήσεις"; n_clear="Εκκαθάριση όλων"; n_dnd="Μην ενοχλείτε" ;;
+    sv) n_title="Aviseringar"; n_clear="Rensa alla"; n_dnd="Stör ej" ;;
+    da) n_title="Notifikationer"; n_clear="Ryd alle"; n_dnd="Forstyr ikke" ;;
+    fi) n_title="Ilmoitukset"; n_clear="Tyhjennä kaikki"; n_dnd="Älä häiritse" ;;
+    nb) n_title="Varsler"; n_clear="Fjern alle"; n_dnd="Ikke forstyrr" ;;
+    lt) n_title="Pranešimai"; n_clear="Išvalyti visus"; n_dnd="Netrukdyti" ;;
+    lv) n_title="Paziņojumi"; n_clear="Notīrīt visus"; n_dnd="Netraucēt" ;;
+    et) n_title="Teavitused"; n_clear="Kustuta kõik"; n_dnd="Mitte segada" ;;
+    ga) n_title="Fógraí"; n_clear="Glan gach rud"; n_dnd="Ná cuir isteach" ;;
+    mt) n_title="Notifiki"; n_clear="Ħassar kollox"; n_dnd="Tiddisturbax" ;;
     *)  n_title="Notifications"; n_clear="Clear All"; n_dnd="Do Not Disturb" ;;
   esac
   mkdir -p "$HOME/.config/swaync"
@@ -97,10 +115,19 @@ set_lang() {
     pt) msg="Idioma definido para Português. Termine sessão e volte a entrar para aplicar toda a locale." ;;
     ro) msg="Limba a fost setată la Română. Deconectează-te și conectează-te din nou pentru locale complet." ;;
     hr) msg="Jezik je postavljen na hrvatski. Odjavi se i ponovno prijavi za cijeli locale." ;;
-    sl) msg="Jezik je nastavljen na X. Za celotno lokalizacijo se odjavite in znova prijavite." ;;
-    bg) msg="Езикът е зададен на X. Излезте и влезте отново за пълната локализация." ;;
+    sl) msg="Jezik je nastavljen na slovenščino. Za celotno lokalizacijo se odjavite in znova prijavite." ;;
+    bg) msg="Езикът е зададен на български. Излезте и влезте отново за пълната локализация." ;;
     sr) msg="Jezik je podešen na srpski. Odjavite se i ponovo se prijavite za ceo lokal." ;;
     el) msg="Η γλώσσα ορίστηκε σε ελληνικά. Αποσυνδεθείτε και συνδεθείτε ξανά για το πλήρες locale." ;;
+    sv) msg="Språket är inställt på svenska. Logga ut och in igen för fullständig locale." ;;
+    da) msg="Sproget er indstillet til dansk. Log ud og ind igen for fuld locale." ;;
+    fi) msg="Kieli on asetettu suomeksi. Kirjaudu ulos ja takaisin sisään, jotta koko locale tulee käyttöön." ;;
+    nb) msg="Språket er satt til norsk bokmål. Logg ut og inn igjen for full locale." ;;
+    lt) msg="Kalba nustatyta į lietuvių. Norėdami taikyti visą lokalę, atsijunkite ir prisijunkite iš naujo." ;;
+    lv) msg="Valoda iestatīta uz latviešu. Lai piemērotu pilnu lokāli, izrakstieties un piesakieties no jauna." ;;
+    et) msg="Keel seatud eesti keelele. Täieliku locale jaoks logi välja ja uuesti sisse." ;;
+    ga) msg="Tá an teanga socraithe go Gaeilge. Logáil amach agus isteach arís le haghaidh an locale iomlán." ;;
+    mt) msg="Il-lingwa ġiet issettjata għall-Malti. Oħroġ u erġa' idħol għal-locale sħiħ." ;;
     *)  msg="Language set to English. Log out and back in for the full locale." ;;
   esac
   notify-send "tucniaK." "$msg" 2>/dev/null || true
@@ -115,7 +142,7 @@ case "${1:-get}" in
     if command -v zenity >/dev/null 2>&1; then
       choice=$(printf '%s\n' "$names" | zenity --width=560 --height=420 --list --title="tucniaK. jazyk / language" --column="Jazyk / Language" 2>/dev/null)
     elif command -v fuzzel >/dev/null 2>&1; then
-      choice=$(printf '%s\n' "$names" | fuzzel --dmenu --prompt "Jazyk / Language: " --width 40 --lines 18)
+      choice=$(printf '%s\n' "$names" | fuzzel --dmenu --prompt "Jazyk / Language: " --width 40 --lines 27)
     else
       choice=""
     fi

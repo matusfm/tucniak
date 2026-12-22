@@ -1,0 +1,150 @@
+# tucniaK. menu preklad SK -> LT, formát: slovenský text<TAB>lietuvių text
+Aplikácie: všetky aplikácie	Programos: visos programos
+Nauč sa: klávesové skratky (Super+K)	Mokykis: spartieji klavišai (Super+K)
+Nauč sa: o tucniaK.	Mokykis: apie tucniaK.
+Nauč sa: čo je nové	Mokykis: kas naujo
+Nauč sa: privítanie	Mokykis: pasveikinimas
+Nauč sa: manuál tucniaK. (web)	Mokykis: tucniaK. vadovas (žiniatinklis)
+Nauč sa: Hyprland wiki	Mokykis: Hyprland wiki
+Nauč sa: Debian wiki	Mokykis: Debian wiki
+Nauč sa: neovim ťahák	Mokykis: neovim atmintinė
+Nauč sa: Bash ťahák	Mokykis: Bash atmintinė
+Nauč sa: Tmux ťahák	Mokykis: Tmux atmintinė
+Nauč sa: komunita (Bluesky)	Mokykis: bendruomenė (Bluesky)
+Nauč sa: režim bez stôp	Mokykis: režimas be pėdsakų
+Akcie: screenshot celej obrazovky	Veiksmai: viso ekrano nuotrauka
+Akcie: screenshot výberu	Veiksmai: srities ekrano nuotrauka
+Akcie: nahrávanie obrazovky štart/stop	Veiksmai: ekrano įrašymas pradėti/stabdyti
+Akcie: OCR text zo screenshotu	Veiksmai: OCR tekstas iš ekrano nuotraukos
+Akcie: história schránky	Veiksmai: iškarpinės istorija
+Akcie: výber emoji	Veiksmai: jaustukų rinkiklis
+Akcie: pripomienka	Veiksmai: priminimas
+Akcie: pomodoro 25 minút	Veiksmai: pomodoro 25 minutės
+Akcie: zdieľanie súborov (LocalSend)	Veiksmai: failų bendrinimas (LocalSend)
+Akcie: transkódovať video	Veiksmai: perkoduoti vaizdo įrašą
+Akcie: transkódovať obrázok	Veiksmai: perkoduoti paveikslėlį
+Akcie: test rýchlosti	Veiksmai: greičio testas
+Prepínače: nerušiť (notifikácie)	Jungikliai: netrukdyti (pranešimai)
+Prepínače: zámok pri nečinnosti	Jungikliai: užraktas neveikiant
+Prepínače: skryť/zobraziť lištu	Jungikliai: slėpti/rodyti juostą
+Prepínače: priehľadnosť okien	Jungikliai: langų skaidrumas
+Prepínače: medzery medzi oknami	Jungikliai: tarpai tarp langų
+Prepínače: nočné svetlo	Jungikliai: naktinė šviesa
+Vzhľad: téma Navy a mint	Išvaizda: tema Navy ir mint
+Vzhľad: téma Svetlá	Išvaizda: tema Šviesi
+Vzhľad: téma Tokyo Night	Išvaizda: tema Tokyo Night
+Vzhľad: téma Teplá	Išvaizda: tema Šilta
+Vzhľad: téma Gruvbox	Išvaizda: tema Gruvbox
+Vzhľad: téma Catppuccin	Išvaizda: tema Catppuccin
+Vzhľad: téma Nord	Išvaizda: tema Nord
+Vzhľad: téma Dracula	Išvaizda: tema Dracula
+Vzhľad: pozadie Mint bodky	Išvaizda: fonas Mint taškai
+Vzhľad: pozadie Vlny	Išvaizda: fonas Bangos
+Vzhľad: pozadie Horizont	Išvaizda: fonas Horizontas
+Vzhľad: pozadie Kruhy	Išvaizda: fonas Apskritimai
+Vzhľad: pozadie Šachovnica	Išvaizda: fonas Šachmatų lenta
+Vzhľad: pozadie Hory	Išvaizda: fonas Kalnai
+Vzhľad: pozadie Konfety	Išvaizda: fonas Konfeti
+Vzhľad: pozadie Dážď	Išvaizda: fonas Lietus
+Vzhľad: pozadie Nápis	Išvaizda: fonas Užrašas
+Vzhľad: pozadie Schody	Išvaizda: fonas Laiptai
+Vzhľad: font terminálu	Išvaizda: terminalo šriftas
+Vzhľad: lišta hore/dole	Išvaizda: juosta viršuje/apačioje
+Vzhľad: zaoblenie okien	Išvaizda: langų apvalinimas
+Vzhľad: rozmazanie	Išvaizda: suliejimas
+Vzhľad: šetrič obrazovky	Išvaizda: ekrano užsklanda
+Nastavenia: sieť	Nustatymai: tinklas
+Nastavenia: zvuk	Nustatymai: garsas
+Nastavenia: Bluetooth	Nustatymai: Bluetooth
+Nastavenia: displej a monitory	Nustatymai: ekranas ir monitoriai
+Nastavenia: klávesnica, myš a touchpad	Nustatymai: klaviatūra, pelė ir jutiklinis kilimėlis
+Nastavenia: predvolené aplikácie	Nustatymai: numatytosios programos
+Nastavenia: jazyk (slovenčina / English)	Nustatymai: kalba (slovenčina / English)
+Nastavenia: firewall	Nustatymai: ugniasienė
+Nastavenia: upraviť konfigy	Nustatymai: redaguoti konfigūracijas
+Nastavenia: editovať klávesové skratky	Nustatymai: redaguoti sparčiuosius klavišus
+Nastavenia: časové pásmo	Nustatymai: laiko juosta
+Nastavenia: používateľ a heslo	Nustatymai: naudotojas ir slaptažodis
+Nastavenia: reset konfigov tucniaK.	Nustatymai: atkurti tucniaK. konfigūracijas
+Inštaluj: nainštalovať balík	Diegti: įdiegti paketą
+Inštaluj: TUI aplikácie	Diegti: TUI programos
+Inštaluj: Docker a služby	Diegti: Docker ir paslaugos
+Inštaluj: vývojárske nástroje	Diegti: kūrėjų įrankiai
+Inštaluj: hry (Steam)	Diegti: žaidimai (Steam)
+Nauč sa: zdroje balíkov (Debian)	Mokykis: paketų šaltiniai (Debian)
+Nauč sa: Windows aplikácie a .exe	Mokykis: Windows programos ir .exe
+Nastavenia: napájanie a batéria	Nustatymai: maitinimas ir akumuliatorius
+Nastavenia: tlačiareň a skener	Nustatymai: spausdintuvas ir skaitytuvas
+Inštaluj: Windows aplikácie (Bottles)	Diegti: Windows programos (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Diegti: daugialypė terpė (vaizdo įrašai, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Diegti: biuras (dokumentai)
+Inštaluj: prehliadač	Diegti: naršyklė
+Inštaluj: editor a terminál	Diegti: redaktorius ir terminalas
+Inštaluj: pridať webovú appku	Diegti: pridėti žiniatinklio programą
+Inštaluj: Tor Browser (voliteľné)	Diegti: Tor Browser (pasirenkama)
+AI: Claude Code	Diegti DI: Claude Code
+AI: Codex	Diegti DI: Codex
+AI: Gemini CLI	Diegti DI: Gemini CLI
+AI: webová appka ChatGPT	Diegti DI: ChatGPT žiniatinklio programa
+AI: webová appka Claude	Diegti DI: Claude žiniatinklio programa
+Odinštaluj: odinštalovať balík	Pašalinti: pašalinti paketą
+Odinštaluj: odstrániť webovú appku	Pašalinti: pašalinti žiniatinklio programą
+Odinštaluj: odinštalovať prehliadač	Pašalinti: pašalinti naršyklę
+Odinštaluj: vyčistiť systém	Pašalinti: išvalyti sistemą (autoremove ir talpykla)
+Aktualizuj: aktualizovať systém	Atnaujinti: atnaujinti sistemą
+Aktualizuj: firmware (fwupd)	Atnaujinti: programinė įranga (fwupd)
+Aktualizuj: synchronizovať čas	Atnaujinti: sinchronizuoti laiką
+Aktualizuj: zmeniť heslo	Atnaujinti: keisti slaptažodį
+Aktualizuj: reštartovať služby a lištu	Atnaujinti: paleisti paslaugas ir juostą iš naujo
+Aktualizuj: migrácia a záloha konfigov	Atnaujinti: konfigūracijų perkėlimas ir atsarginė kopija
+Systém: zamknúť	Sistema: užrakinti
+Systém: šetrič obrazovky	Sistema: ekrano užsklanda
+Systém: uspanie	Sistema: miego režimas
+Systém: hibernácia	Sistema: žiemos miego režimas
+Systém: odhlásiť	Sistema: atsijungti
+Systém: reštartovať	Sistema: paleisti iš naujo
+Systém: vypnúť	Sistema: išjungti
+Nahrávanie uložené do ~/Videos	Įrašas išsaugotas ~/Videos
+Nahrávam obrazovku, stop cez menu Akcie	Įrašau ekraną, stabdyti per Veiksmai meniu
+OCR text skopírovaný do schránky	OCR tekstas nukopijuotas į iškarpinę
+LocalSend nie je nainštalovaný	LocalSend neįdiegta
+Nerušiť prepnuté	Netrukdyti perjungta
+Idle zámok vypnutý	Neveikimo užraktas išjungtas
+Idle zámok zapnutý	Neveikimo užraktas įjungtas
+Lišta skrytá	Juosta paslėpta
+Lišta zobrazená	Juosta rodoma
+Priehľadnosť vypnutá	Skaidrumas išjungtas
+Priehľadnosť zapnutá	Skaidrumas įjungtas
+Medzery zapnuté	Tarpai įjungti
+Medzery vypnuté	Tarpai išjungti
+Zaoblenie zapnuté	Apvalinimas įjungtas
+Zaoblenie vypnuté	Apvalinimas išjungtas
+Blur zapnutý	Suliejimas įjungtas
+Blur vypnutý	Suliejimas išjungtas
+Lišta a dock reštartované	Juosta ir dokas paleisti iš naujo
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Nustatymai: aparatinė įranga (NVIDIA, kodekai, piršto atspaudas)
+Akcie: screenshot a anotácia (swappy)	Veiksmai: ekrano nuotrauka ir anotacija (swappy)
+Nastavenia: všetko	Nustatymai: nustatymai (visi)
+Nastavenia: prístupnosť	Nustatymai: prieinamumas
+Nastavenia: informácie o systéme	Nustatymai: sistemos informacija
+Nastavenia: disky a USB	Nustatymai: diskai ir USB
+Inštaluj: IRC klient Halloy (#tucniak)	Diegti: Halloy IRC klientas (#tucniak)
+Balíčky: kancelária LibreOffice	Diegti paketą: LibreOffice biuras
+Balíčky: kancelária OnlyOffice	Diegti paketą: OnlyOffice biuras
+Balíčky: tvorba	Diegti paketą: kūryba
+Balíčky: hry rozšírené	Diegti paketą: išplėsti žaidimai
+Balíčky: vývoj	Diegti paketą: kūrimas
+Balíčky: komunikácia	Diegti paketą: komunikacija
+Balíčky: virtualizácia	Diegti paketą: virtualizacija
+Balíčky: vybrať balíčky	Diegti paketą: pasirinkti paketus (pasveikinimas)
+Balíčky: európske služby	Diegti paketą: Europos paslaugos
+Aplikácie ›	Programos ›
+Nauč sa ›	Mokykis ›
+Akcie ›	Veiksmai ›
+Prepínače ›	Jungikliai ›
+Vzhľad ›	Išvaizda ›
+Nastavenia ›	Nustatymai ›
+Inštaluj ›	Diegti ›
+Odinštaluj ›	Pašalinti ›
+Aktualizuj ›	Atnaujinti ›
+Systém ›	Sistema ›

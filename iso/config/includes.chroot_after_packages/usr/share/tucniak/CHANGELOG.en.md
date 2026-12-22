@@ -2,7 +2,7 @@
 
 ## 1.3 (in preparation)
 
-- New languages: Czech, German, Polish, Hungarian, Ukrainian, French, Spanish, Italian, Dutch, Portuguese, Romanian, Croatian, Slovenian, Bulgarian, Serbian and Greek. Menu, welcome, cheat sheet, first boot wizard, locale and keyboard.
+- New languages: Czech, German, Polish, Hungarian, Ukrainian, French, Spanish, Italian, Dutch, Portuguese, Romanian, Croatian, Slovenian, Bulgarian, Serbian, Greek, Swedish, Danish, Finnish, Norwegian, Lithuanian, Latvian, Estonian, Irish and Maltese. That is every language on the European list, 27 in total with Slovak and English. Menu, welcome, cheat sheet, first boot wizard, locale and keyboard.
 - Optional European services bundle in the Bundles menu: Vivaldi, Proton Mail, Proton Drive, Tuta, Collabora Office, Organic Maps, OsmAnd, Element, Threema, Joplin, Proton Pass, Proton VPN, Mullvad VPN, DeepL, Le Chat, Qobuz, Deezer, Mastodon and PeerTube. Nothing installs on its own, you pick service by service.
 
 ## 1.2 (21 December 2026)

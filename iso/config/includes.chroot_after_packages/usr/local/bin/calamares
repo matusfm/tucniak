@@ -40,6 +40,15 @@ case "$TUCNIAK_LANG" in
   bg) LOC=bg_BG.UTF-8; LNG=bg_BG:bg ;;
   sr) LOC=sr_RS.UTF-8@latin; LNG=sr_RS:sr ;;
   el) LOC=el_GR.UTF-8; LNG=el_GR:el ;;
+  sv) LOC=sv_SE.UTF-8; LNG=sv_SE:sv ;;
+  da) LOC=da_DK.UTF-8; LNG=da_DK:da ;;
+  fi) LOC=fi_FI.UTF-8; LNG=fi_FI:fi ;;
+  nb) LOC=nb_NO.UTF-8; LNG=nb_NO:nb ;;
+  lt) LOC=lt_LT.UTF-8; LNG=lt_LT:lt ;;
+  lv) LOC=lv_LV.UTF-8; LNG=lv_LV:lv ;;
+  et) LOC=et_EE.UTF-8; LNG=et_EE:et ;;
+  ga) LOC=ga_IE.UTF-8; LNG=ga_IE:ga ;;
+  mt) LOC=mt_MT.UTF-8; LNG=mt_MT:mt ;;
   *)  LOC=sk_SK.UTF-8; LNG=sk_SK:sk ;;
 esac
 export LANG=$LOC LANGUAGE=$LNG LC_ALL=$LOC

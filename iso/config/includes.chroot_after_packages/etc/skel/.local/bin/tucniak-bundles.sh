@@ -3,9 +3,9 @@
 # pouzivatel si vyberie a instalacia bezi v terminali so sudo heslom.
 # Pouzitie: tucniak-bundles.sh [kancelaria|tvorba|hry|vyvoj|komunikacia|virtualizacia|europske]
 L=$(cat "$HOME/.config/tucniak/lang" 2>/dev/null || echo sk)
-case "$L" in sk|en|cs|de|pl|hu|uk|fr|es|it|nl|pt|ro|hr|sl|bg|sr|el) L10N="$L" ;; *) L10N="sk" ;; esac
-case "$L" in de) HUN="hunspell-de-de" ;; en) HUN="hunspell-en-us" ;; pt) HUN="hunspell-pt-pt" ;; *) HUN="hunspell-$L10N" ;; esac
-case "$L" in pt) TB="pt-pt" ;; *) TB="$L10N" ;; esac
+case "$L" in sk|en|cs|de|pl|hu|uk|fr|es|it|nl|pt|ro|hr|sl|bg|sr|el|sv|da|fi|nb|lt|lv|et|ga) L10N="$L" ;; mt) L10N="en" ;; *) L10N="sk" ;; esac
+case "$L" in de) HUN="hunspell-de-de" ;; en|mt) HUN="hunspell-en-us" ;; pt) HUN="hunspell-pt-pt" ;; nb) HUN="hunspell-no" ;; fi) HUN="voikko-fi" ;; et) HUN="myspell-et" ;; ga) HUN="myspell-ga" ;; *) HUN="hunspell-$L10N" ;; esac
+case "$L" in pt) TB="pt-pt" ;; sv) TB="sv-se" ;; nb) TB="nb-no" ;; ga) TB="ga-ie" ;; mt) TB="en-gb" ;; es) TB="es-es" ;; *) TB="$L10N" ;; esac
 
 run_term() {
   if command -v foot >/dev/null 2>&1; then foot sh -c "$1; echo; read -p 'Hotovo, Enter zatvorí...' x"
@@ -61,6 +61,15 @@ euro_bundle() {
     bg) ET="Европейски услуги"; EX="Незадължителни европейски приложения и услуги. Нищо не се инсталира без вашия избор." ;;
     sr) ET="Evropske usluge"; EX="Opcione evropske aplikacije i usluge. Ništa se ne instalira bez vašeg izbora." ;;
     el) ET="Ευρωπαϊκές υπηρεσίες"; EX="Προαιρετικές ευρωπαϊκές εφαρμογές και υπηρεσίες. Τίποτα δεν εγκαθίσταται χωρίς την επιλογή σας." ;;
+    sv) ET="Europeiska tjänster"; EX="Valfria europeiska appar och tjänster. Inget installeras utan ditt val." ;;
+    da) ET="Europæiske tjenester"; EX="Valgfri europæiske apps og tjenester. Intet installeres uden dit valg." ;;
+    fi) ET="Eurooppalaiset palvelut"; EX="Valinnaiset eurooppalaiset sovellukset ja palvelut. Mikään ei asennu ilman valintaasi." ;;
+    nb) ET="Europeiske tjenester"; EX="Valgfrie europeiske apper og tjenester. Ingenting installeres uten ditt valg." ;;
+    lt) ET="Europos paslaugos"; EX="Pasirenkamos Europos programos ir paslaugos. Nieko neįdiegiama be jūsų pasirinkimo." ;;
+    lv) ET="Eiropas pakalpojumi"; EX="Izvēles Eiropas lietotnes un pakalpojumi. Nekas neinstalējas bez jūsu izvēles." ;;
+    et) ET="Euroopa teenused"; EX="Valikulised Euroopa rakendused ja teenused. Midagi ei installi ilma sinu valikuta." ;;
+    ga) ET="Seirbhísí Eorpacha"; EX="Feidhmchláir agus seirbhísí Eorpacha roghnacha. Ní shuiteáiltear aon rud gan do rogha." ;;
+    mt) ET="Servizzi Ewropej"; EX="Applikazzjonijiet u servizzi Ewropej mhux obbligatorji. Xejn ma jiġi installat mingħajr l-għażla tiegħek." ;;
     *) ET="Európske služby"; EX="Voliteľné európske aplikácie a služby. Nič sa neinštaluje bez tvojho výberu." ;;
   esac
   if command -v zenity >/dev/null 2>&1; then
@@ -134,6 +143,15 @@ if command -v zenity >/dev/null 2>&1; then
     bg) TITLE="Незадължителни комплекти приложения"; TEXT="Изберете какво да инсталирате. Нищо не се инсталира без вашия избор." ;;
     sr) TITLE="Opcioni paketi aplikacija"; TEXT="Izaberite šta da instalirate. Ništa se ne instalira bez vašeg izbora." ;;
     el) TITLE="Προαιρετικά πακέτα εφαρμογών"; TEXT="Επιλέξτε τι να εγκαταστήσετε. Τίποτα δεν εγκαθίσταται χωρίς την επιλογή σας." ;;
+    sv) TITLE="Valfria appaket"; TEXT="Välj vad som ska installeras. Inget installeras utan ditt val." ;;
+    da) TITLE="Valgfri app-pakker"; TEXT="Vælg, hvad der skal installeres. Intet installeres uden dit valg." ;;
+    fi) TITLE="Valinnaiset sovelluspaketit"; TEXT="Valitse, mitä asennetaan. Mikään ei asennu ilman valintaasi." ;;
+    nb) TITLE="Valgfrie app-pakker"; TEXT="Velg hva som skal installeres. Ingenting installeres uten ditt valg." ;;
+    lt) TITLE="Pasirenkami programų paketai"; TEXT="Pasirinkite, ką įdiegti. Nieko neįdiegiama be jūsų pasirinkimo." ;;
+    lv) TITLE="Izvēles lietotņu pakotnes"; TEXT="Izvēlieties, ko instalēt. Nekas neinstalējas bez jūsu izvēles." ;;
+    et) TITLE="Valikulised rakendusepaketid"; TEXT="Vali, mida installida. Midagi ei installi ilma sinu valikuta." ;;
+    ga) TITLE="Bearta roghnacha feidhmchlár"; TEXT="Roghnaigh cad atá le suiteáil. Ní shuiteáiltear aon rud gan do rogha." ;;
+    mt) TITLE="Pakketti ta' applikazzjonijiet mhux obbligatorji"; TEXT="Agħżel x'tinstalla. Xejn ma jiġi installat mingħajr l-għażla tiegħek." ;;
     *) TITLE="Voliteľné balíčky aplikácií"; TEXT="Vyber, čo nainštalovať. Nič sa neinštaluje bez tvojho výberu." ;;
   esac
   sel=$(zenity --list --checklist --title "$TITLE" --text "$TEXT" \
