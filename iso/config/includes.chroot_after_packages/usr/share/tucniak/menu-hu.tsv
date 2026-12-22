@@ -1,0 +1,149 @@
+# tucniaK. menu preklad SK -> HU, formát: slovenský text<TAB>preklad
+Aplikácie: všetky aplikácie	Alkalmazások: minden alkalmazás
+Nauč sa: klávesové skratky (Super+K)	Tanulás: billentyűparancsok (Super+K)
+Nauč sa: o tucniaK.	Tanulás: a tucniaK.-ról
+Nauč sa: čo je nové	Tanulás: újdonságok
+Nauč sa: privítanie	Tanulás: üdvözlés
+Nauč sa: manuál tucniaK. (web)	Tanulás: tucniaK. kézikönyv (web)
+Nauč sa: Hyprland wiki	Tanulás: Hyprland wiki
+Nauč sa: Debian wiki	Tanulás: Debian wiki
+Nauč sa: neovim ťahák	Tanulás: neovim puska
+Nauč sa: Bash ťahák	Tanulás: Bash puska
+Nauč sa: Tmux ťahák	Tanulás: Tmux puska
+Nauč sa: komunita (Bluesky)	Tanulás: közösség (Bluesky)
+Nauč sa: režim bez stôp	Tanulás: nyom nélküli mód
+Akcie: screenshot celej obrazovky	Műveletek: képernyőkép az egész képernyőről
+Akcie: screenshot výberu	Műveletek: képernyőkép kijelölésről
+Akcie: nahrávanie obrazovky štart/stop	Műveletek: képernyőfelvétel indítás/leállítás
+Akcie: OCR text zo screenshotu	Műveletek: OCR szöveg képernyőképről
+Akcie: história schránky	Műveletek: vágólap előzményei
+Akcie: výber emoji	Műveletek: emoji választó
+Akcie: pripomienka	Műveletek: emlékeztető
+Akcie: pomodoro 25 minút	Műveletek: pomodoro 25 perc
+Akcie: zdieľanie súborov (LocalSend)	Műveletek: fájlmegosztás (LocalSend)
+Akcie: transkódovať video	Műveletek: videó átkódolása
+Akcie: transkódovať obrázok	Műveletek: kép átkódolása
+Akcie: test rýchlosti	Műveletek: sebességteszt
+Prepínače: nerušiť (notifikácie)	Kapcsolók: ne zavarj (értesítések)
+Prepínače: zámok pri nečinnosti	Kapcsolók: tétlenségi zárolás
+Prepínače: skryť/zobraziť lištu	Kapcsolók: sáv elrejtése/megjelenítése
+Prepínače: priehľadnosť okien	Kapcsolók: ablakátlátszóság
+Prepínače: medzery medzi oknami	Kapcsolók: ablakok közötti térköz
+Prepínače: nočné svetlo	Kapcsolók: éjszakai fény
+Vzhľad: téma Navy a mint	Megjelenés: Sötétkék és menta téma
+Vzhľad: téma Svetlá	Megjelenés: Világos téma
+Vzhľad: téma Tokyo Night	Megjelenés: Tokyo Night téma
+Vzhľad: téma Teplá	Megjelenés: Meleg téma
+Vzhľad: téma Gruvbox	Megjelenés: Gruvbox téma
+Vzhľad: téma Catppuccin	Megjelenés: Catppuccin téma
+Vzhľad: téma Nord	Megjelenés: Nord téma
+Vzhľad: téma Dracula	Megjelenés: Dracula téma
+Vzhľad: pozadie Mint bodky	Megjelenés: Menta pöttyök háttérkép
+Vzhľad: pozadie Vlny	Megjelenés: Hullámok háttérkép
+Vzhľad: pozadie Horizont	Megjelenés: Horizont háttérkép
+Vzhľad: pozadie Kruhy	Megjelenés: Körök háttérkép
+Vzhľad: pozadie Šachovnica	Megjelenés: Sakktábla háttérkép
+Vzhľad: pozadie Hory	Megjelenés: Hegyek háttérkép
+Vzhľad: pozadie Konfety	Megjelenés: Konfetti háttérkép
+Vzhľad: pozadie Dážď	Megjelenés: Eső háttérkép
+Vzhľad: pozadie Nápis	Megjelenés: Felirat háttérkép
+Vzhľad: pozadie Schody	Megjelenés: Lépcsők háttérkép
+Vzhľad: font terminálu	Megjelenés: terminál betűtípusa
+Vzhľad: lišta hore/dole	Megjelenés: sáv fent/lent
+Vzhľad: zaoblenie okien	Megjelenés: ablakok lekerekítése
+Vzhľad: rozmazanie	Megjelenés: elmosás
+Vzhľad: šetrič obrazovky	Megjelenés: képernyővédő
+Nastavenia: sieť	Beállítások: hálózat
+Nastavenia: zvuk	Beállítások: hang
+Nastavenia: Bluetooth	Beállítások: Bluetooth
+Nastavenia: displej a monitory	Beállítások: kijelző és monitorok
+Nastavenia: klávesnica, myš a touchpad	Beállítások: billentyűzet, egér és érintőpad
+Nastavenia: predvolené aplikácie	Beállítások: alapértelmezett alkalmazások
+Nastavenia: jazyk (slovenčina / English)	Beállítások: nyelv
+Nastavenia: firewall	Beállítások: tűzfal
+Nastavenia: upraviť konfigy	Beállítások: konfigurációk szerkesztése
+Nastavenia: editovať klávesové skratky	Beállítások: billentyűparancsok szerkesztése
+Nastavenia: časové pásmo	Beállítások: időzóna
+Nastavenia: používateľ a heslo	Beállítások: felhasználó és jelszó
+Nastavenia: reset konfigov tucniaK.	Beállítások: tucniaK. konfigurációk visszaállítása
+Inštaluj: nainštalovať balík	Telepítés: csomag telepítése
+Inštaluj: TUI aplikácie	Telepítés: TUI alkalmazások
+Inštaluj: Docker a služby	Telepítés: Docker és szolgáltatások
+Inštaluj: vývojárske nástroje	Telepítés: fejlesztői eszközök
+Inštaluj: hry (Steam)	Telepítés: játékok (Steam)
+Nauč sa: zdroje balíkov (Debian)	Tanulás: csomagforrások (Debian)
+Nauč sa: Windows aplikácie a .exe	Tanulás: Windows alkalmazások és .exe
+Nastavenia: napájanie a batéria	Beállítások: energia és akkumulátor
+Nastavenia: tlačiareň a skener	Beállítások: nyomtató és szkenner
+Inštaluj: Windows aplikácie (Bottles)	Telepítés: Windows alkalmazások (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Telepítés: multimédia (videó, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Telepítés: iroda (dokumentumok)
+Inštaluj: prehliadač	Telepítés: böngésző
+Inštaluj: editor a terminál	Telepítés: szerkesztő és terminál
+Inštaluj: pridať webovú appku	Telepítés: webalkalmazás hozzáadása
+Inštaluj: Tor Browser (voliteľné)	Telepítés: Tor Browser (opcionális)
+AI: Claude Code	MI: Claude Code
+AI: Codex	MI: Codex
+AI: Gemini CLI	MI: Gemini CLI
+AI: webová appka ChatGPT	MI: ChatGPT webalkalmazás
+AI: webová appka Claude	MI: Claude webalkalmazás
+Odinštaluj: odinštalovať balík	Eltávolítás: csomag eltávolítása
+Odinštaluj: odstrániť webovú appku	Eltávolítás: webalkalmazás eltávolítása
+Odinštaluj: odinštalovať prehliadač	Eltávolítás: böngésző eltávolítása
+Odinštaluj: vyčistiť systém	Eltávolítás: rendszer tisztítása
+Aktualizuj: aktualizovať systém	Frissítés: rendszer frissítése
+Aktualizuj: firmware (fwupd)	Frissítés: firmware (fwupd)
+Aktualizuj: synchronizovať čas	Frissítés: idő szinkronizálása
+Aktualizuj: zmeniť heslo	Frissítés: jelszó módosítása
+Aktualizuj: reštartovať služby a lištu	Frissítés: szolgáltatások és sáv újraindítása
+Aktualizuj: migrácia a záloha konfigov	Frissítés: konfigurációk migrálása és mentése
+Systém: zamknúť	Rendszer: zárolás
+Systém: šetrič obrazovky	Rendszer: képernyővédő
+Systém: uspanie	Rendszer: felfüggesztés
+Systém: hibernácia	Rendszer: hibernálás
+Systém: odhlásiť	Rendszer: kijelentkezés
+Systém: reštartovať	Rendszer: újraindítás
+Systém: vypnúť	Rendszer: leállítás
+Nahrávanie uložené do ~/Videos	Felvétel mentve: ~/Videos
+Nahrávam obrazovku, stop cez menu Akcie	Képernyőfelvétel folyamatban, leállítás a Műveletek menüben
+OCR text skopírovaný do schránky	OCR szöveg a vágólapra másolva
+LocalSend nie je nainštalovaný	A LocalSend nincs telepítve
+Nerušiť prepnuté	Ne zavarj átkapcsolva
+Idle zámok vypnutý	Tétlenségi zárolás kikapcsolva
+Idle zámok zapnutý	Tétlenségi zárolás bekapcsolva
+Lišta skrytá	Sáv elrejtve
+Lišta zobrazená	Sáv megjelenítve
+Priehľadnosť vypnutá	Átlátszóság kikapcsolva
+Priehľadnosť zapnutá	Átlátszóság bekapcsolva
+Medzery zapnuté	Térköz bekapcsolva
+Medzery vypnuté	Térköz kikapcsolva
+Zaoblenie zapnuté	Lekerekítés bekapcsolva
+Zaoblenie vypnuté	Lekerekítés kikapcsolva
+Blur zapnutý	Elmosás bekapcsolva
+Blur vypnutý	Elmosás kikapcsolva
+Lišta a dock reštartované	Sáv és dock újraindítva
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Beállítások: hardver (NVIDIA, kodekek, ujjlenyomat)
+Akcie: screenshot a anotácia (swappy)	Műveletek: képernyőkép és jegyzetelés (swappy)
+Nastavenia: všetko	Beállítások: minden beállítás
+Nastavenia: prístupnosť	Beállítások: akadálymentesség
+Nastavenia: informácie o systéme	Beállítások: rendszerinformáció
+Nastavenia: disky a USB	Beállítások: lemezek és USB
+Inštaluj: IRC klient Halloy (#tucniak)	Telepítés: Halloy IRC kliens (#tucniak)
+Balíčky: kancelária LibreOffice	Csomagok: LibreOffice iroda
+Balíčky: kancelária OnlyOffice	Csomagok: OnlyOffice iroda
+Balíčky: tvorba	Csomagok: alkotás
+Balíčky: hry rozšírené	Csomagok: bővített játékok
+Balíčky: vývoj	Csomagok: fejlesztés
+Balíčky: komunikácia	Csomagok: kommunikáció
+Balíčky: virtualizácia	Csomagok: virtualizáció
+Balíčky: vybrať balíčky	Csomagok: csomagok kiválasztása
+Aplikácie ›	Alkalmazások ›
+Nauč sa ›	Tanulás ›
+Akcie ›	Műveletek ›
+Prepínače ›	Kapcsolók ›
+Vzhľad ›	Megjelenés ›
+Nastavenia ›	Beállítások ›
+Inštaluj ›	Telepítés ›
+Odinštaluj ›	Eltávolítás ›
+Aktualizuj ›	Frissítés ›
+Systém ›	Rendszer ›

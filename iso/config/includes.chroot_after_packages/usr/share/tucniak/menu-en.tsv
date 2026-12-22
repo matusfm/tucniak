@@ -1,111 +1,111 @@
 # tucniaK. menu preklad SK -> EN, formát: slovenský text<TAB>english text
 Aplikácie: všetky aplikácie	Apps: all applications
-Learn: klávesové skratky (Super+K)	Learn: keyboard shortcuts (Super+K)
-Learn: o tucniaK.	Learn: about tucniaK.
-Learn: čo je nové	Learn: what's new
-Learn: privítanie	Learn: welcome
-Learn: manuál tucniaK. (web)	Learn: tucniaK. manual (web)
-Learn: Hyprland wiki	Learn: Hyprland wiki
-Learn: Debian wiki	Learn: Debian wiki
-Learn: neovim cheat sheet	Learn: neovim cheat sheet
-Learn: Bash cheat sheet	Learn: Bash cheat sheet
-Learn: Tmux cheat sheet	Learn: Tmux cheat sheet
-Learn: komunita (Bluesky)	Learn: community (Bluesky)
-Learn: režim bez stôp	Learn: no-trace mode
-Trigger: screenshot celej obrazovky	Trigger: screenshot whole screen
-Trigger: screenshot výberu	Trigger: screenshot area
-Trigger: nahrávanie obrazovky štart/stop	Trigger: screen recording start/stop
-Trigger: OCR text zo screenshotu	Trigger: OCR text from screenshot
-Trigger: história schránky	Trigger: clipboard history
-Trigger: emoji picker	Trigger: emoji picker
-Trigger: pripomienka	Trigger: reminder
-Trigger: pomodoro 25 minút	Trigger: pomodoro 25 minutes
-Trigger: zdieľanie súborov (LocalSend)	Trigger: file sharing (LocalSend)
-Trigger: transkódovať video	Trigger: transcode video
-Trigger: transkódovať obrázok	Trigger: transcode image
-Trigger: speed test	Trigger: speed test
-Toggle: nerušiť (notifikácie)	Toggle: do not disturb (notifications)
-Toggle: idle zámok obrazovky	Toggle: idle screen lock
-Toggle: skryť/zobraziť lištu	Toggle: hide/show bar
-Toggle: priehľadnosť okien	Toggle: window transparency
-Toggle: medzery medzi oknami	Toggle: window gaps
-Toggle: night light	Toggle: night light
-Style: téma Navy a mint	Style: theme Navy and mint
-Style: téma Svetlá	Style: theme Light
-Style: téma Tokyo Night	Style: theme Tokyo Night
-Style: téma Teplá	Style: theme Warm
-Style: téma Gruvbox	Style: theme Gruvbox
-Style: téma Catppuccin	Style: theme Catppuccin
-Style: téma Nord	Style: theme Nord
-Style: téma Dracula	Style: theme Dracula
-Style: pozadie Mint bodky	Style: wallpaper Mint dots
-Style: pozadie Vlny	Style: wallpaper Waves
-Style: pozadie Horizont	Style: wallpaper Horizon
-Style: pozadie Kruhy	Style: wallpaper Circles
-Style: pozadie Šachovnica	Style: wallpaper Chessboard
-Style: pozadie Hory	Style: wallpaper Mountains
-Style: pozadie Konfety	Style: wallpaper Confetti
-Style: pozadie Dážď	Style: wallpaper Rain
-Style: pozadie Nápis	Style: wallpaper Lettering
-Style: pozadie Schody	Style: wallpaper Stairs
-Style: font terminálu	Style: terminal font
-Style: lišta hore/dole	Style: bar top/bottom
-Style: zaoblenie okien	Style: window rounding
-Style: blur (rozmazanie)	Style: blur
-Style: screensaver	Style: screensaver
-Setup: sieť	Setup: network
-Setup: zvuk	Setup: sound
-Setup: bluetooth	Setup: bluetooth
-Setup: displej a monitory	Setup: display and monitors
-Setup: klávesnica, myš a touchpad	Setup: keyboard, mouse and touchpad
-Setup: predvolené aplikácie	Setup: default applications
-Setup: jazyk (slovenčina / English)	Setup: language (slovenčina / English)
-Setup: firewall	Setup: firewall
-Setup: editovať configy	Setup: edit configs
-Setup: editovať klávesové skratky	Setup: edit keyboard shortcuts
-Setup: časové pásmo	Setup: time zone
-Setup: používateľ a heslo	Setup: user and password
-Setup: reset configov tucniaK.	Setup: reset tucniaK. configs
-Install: nainštalovať balík	Install: install a package
-Install: TUI aplikácie	Install: TUI applications
-Install: Docker a služby	Install: Docker and services
-Install: vývojárske nástroje	Install: developer tools
-Install: gaming	Install: gaming
-Learn: zdroje balíkov (Debian)	Learn: package sources (Debian)
-Learn: Windows aplikácie a .exe	Learn: Windows applications and .exe
-Setup: napájanie a batéria	Setup: power and battery
-Setup: tlačiareň a skener	Setup: printer and scanner
-Install: Windows aplikácie (Bottles)	Install: Windows applications (Bottles)
-Install: multimédiá (video, Spotify, Netflix)	Install: multimedia (video, Spotify, Netflix)
-Install: kancelária (Office dokumenty)	Install: office (Office documents)
-Install: prehliadač	Install: browser
-Install: editor a terminál	Install: editor and terminal
-Install: pridať web appku	Install: add a web app
-Install: Tor Browser (voliteľné)	Install: Tor Browser (optional)
-Install AI: Claude Code	Install AI: Claude Code
-Install AI: Codex	Install AI: Codex
-Install AI: Gemini CLI	Install AI: Gemini CLI
-Install AI: web appka ChatGPT	Install AI: ChatGPT web app
-Install AI: web appka Claude	Install AI: Claude web app
-Remove: odinštalovať balík	Remove: uninstall a package
-Remove: odstrániť web appku	Remove: remove a web app
-Remove: odinštalovať prehliadač	Remove: uninstall a browser
-Remove: vyčistiť systém (autoremove a cache)	Remove: clean up system (autoremove and cache)
-Update: aktualizovať systém	Update: update the system
-Update: firmware (fwupd)	Update: firmware (fwupd)
-Update: synchronizovať čas	Update: sync time
-Update: zmeniť heslo	Update: change password
-Update: reštartovať služby a lištu	Update: restart services and bar
-Update: migrácia a záloha configov	Update: config migration and backup
-System: zamknúť	System: lock
-System: screensaver	System: screensaver
-System: suspend (uspanie)	System: suspend
-System: hibernate	System: hibernate
-System: odhlásiť	System: log out
-System: reštartovať	System: restart
-System: vypnúť	System: shut down
+Nauč sa: klávesové skratky (Super+K)	Learn: keyboard shortcuts (Super+K)
+Nauč sa: o tucniaK.	Learn: about tucniaK.
+Nauč sa: čo je nové	Learn: what's new
+Nauč sa: privítanie	Learn: welcome
+Nauč sa: manuál tucniaK. (web)	Learn: tucniaK. manual (web)
+Nauč sa: Hyprland wiki	Learn: Hyprland wiki
+Nauč sa: Debian wiki	Learn: Debian wiki
+Nauč sa: neovim ťahák	Learn: neovim cheat sheet
+Nauč sa: Bash ťahák	Learn: Bash cheat sheet
+Nauč sa: Tmux ťahák	Learn: Tmux cheat sheet
+Nauč sa: komunita (Bluesky)	Learn: community (Bluesky)
+Nauč sa: režim bez stôp	Learn: no-trace mode
+Akcie: screenshot celej obrazovky	Trigger: screenshot whole screen
+Akcie: screenshot výberu	Trigger: screenshot area
+Akcie: nahrávanie obrazovky štart/stop	Trigger: screen recording start/stop
+Akcie: OCR text zo screenshotu	Trigger: OCR text from screenshot
+Akcie: história schránky	Trigger: clipboard history
+Akcie: výber emoji	Trigger: emoji picker
+Akcie: pripomienka	Trigger: reminder
+Akcie: pomodoro 25 minút	Trigger: pomodoro 25 minutes
+Akcie: zdieľanie súborov (LocalSend)	Trigger: file sharing (LocalSend)
+Akcie: transkódovať video	Trigger: transcode video
+Akcie: transkódovať obrázok	Trigger: transcode image
+Akcie: test rýchlosti	Trigger: speed test
+Prepínače: nerušiť (notifikácie)	Toggle: do not disturb (notifications)
+Prepínače: zámok pri nečinnosti	Toggle: idle screen lock
+Prepínače: skryť/zobraziť lištu	Toggle: hide/show bar
+Prepínače: priehľadnosť okien	Toggle: window transparency
+Prepínače: medzery medzi oknami	Toggle: window gaps
+Prepínače: nočné svetlo	Toggle: night light
+Vzhľad: téma Navy a mint	Style: theme Navy and mint
+Vzhľad: téma Svetlá	Style: theme Light
+Vzhľad: téma Tokyo Night	Style: theme Tokyo Night
+Vzhľad: téma Teplá	Style: theme Warm
+Vzhľad: téma Gruvbox	Style: theme Gruvbox
+Vzhľad: téma Catppuccin	Style: theme Catppuccin
+Vzhľad: téma Nord	Style: theme Nord
+Vzhľad: téma Dracula	Style: theme Dracula
+Vzhľad: pozadie Mint bodky	Style: wallpaper Mint dots
+Vzhľad: pozadie Vlny	Style: wallpaper Waves
+Vzhľad: pozadie Horizont	Style: wallpaper Horizon
+Vzhľad: pozadie Kruhy	Style: wallpaper Circles
+Vzhľad: pozadie Šachovnica	Style: wallpaper Chessboard
+Vzhľad: pozadie Hory	Style: wallpaper Mountains
+Vzhľad: pozadie Konfety	Style: wallpaper Confetti
+Vzhľad: pozadie Dážď	Style: wallpaper Rain
+Vzhľad: pozadie Nápis	Style: wallpaper Lettering
+Vzhľad: pozadie Schody	Style: wallpaper Stairs
+Vzhľad: font terminálu	Style: terminal font
+Vzhľad: lišta hore/dole	Style: bar top/bottom
+Vzhľad: zaoblenie okien	Style: window rounding
+Vzhľad: rozmazanie	Style: blur
+Vzhľad: šetrič obrazovky	Style: screensaver
+Nastavenia: sieť	Setup: network
+Nastavenia: zvuk	Setup: sound
+Nastavenia: Bluetooth	Setup: bluetooth
+Nastavenia: displej a monitory	Setup: display and monitors
+Nastavenia: klávesnica, myš a touchpad	Setup: keyboard, mouse and touchpad
+Nastavenia: predvolené aplikácie	Setup: default applications
+Nastavenia: jazyk (slovenčina / English)	Setup: language (slovenčina / English)
+Nastavenia: firewall	Setup: firewall
+Nastavenia: upraviť konfigy	Setup: edit configs
+Nastavenia: editovať klávesové skratky	Setup: edit keyboard shortcuts
+Nastavenia: časové pásmo	Setup: time zone
+Nastavenia: používateľ a heslo	Setup: user and password
+Nastavenia: reset konfigov tucniaK.	Setup: reset tucniaK. configs
+Inštaluj: nainštalovať balík	Install: install a package
+Inštaluj: TUI aplikácie	Install: TUI applications
+Inštaluj: Docker a služby	Install: Docker and services
+Inštaluj: vývojárske nástroje	Install: developer tools
+Inštaluj: hry (Steam)	Install: gaming
+Nauč sa: zdroje balíkov (Debian)	Learn: package sources (Debian)
+Nauč sa: Windows aplikácie a .exe	Learn: Windows applications and .exe
+Nastavenia: napájanie a batéria	Setup: power and battery
+Nastavenia: tlačiareň a skener	Setup: printer and scanner
+Inštaluj: Windows aplikácie (Bottles)	Install: Windows applications (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Install: multimedia (video, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Install: office (Office documents)
+Inštaluj: prehliadač	Install: browser
+Inštaluj: editor a terminál	Install: editor and terminal
+Inštaluj: pridať webovú appku	Install: add a web app
+Inštaluj: Tor Browser (voliteľné)	Install: Tor Browser (optional)
+AI: Claude Code	Install AI: Claude Code
+AI: Codex	Install AI: Codex
+AI: Gemini CLI	Install AI: Gemini CLI
+AI: webová appka ChatGPT	Install AI: ChatGPT web app
+AI: webová appka Claude	Install AI: Claude web app
+Odinštaluj: odinštalovať balík	Remove: uninstall a package
+Odinštaluj: odstrániť webovú appku	Remove: remove a web app
+Odinštaluj: odinštalovať prehliadač	Remove: uninstall a browser
+Odinštaluj: vyčistiť systém	Remove: clean up system (autoremove and cache)
+Aktualizuj: aktualizovať systém	Update: update the system
+Aktualizuj: firmware (fwupd)	Update: firmware (fwupd)
+Aktualizuj: synchronizovať čas	Update: sync time
+Aktualizuj: zmeniť heslo	Update: change password
+Aktualizuj: reštartovať služby a lištu	Update: restart services and bar
+Aktualizuj: migrácia a záloha konfigov	Update: config migration and backup
+Systém: zamknúť	System: lock
+Systém: šetrič obrazovky	System: screensaver
+Systém: uspanie	System: suspend
+Systém: hibernácia	System: hibernate
+Systém: odhlásiť	System: log out
+Systém: reštartovať	System: restart
+Systém: vypnúť	System: shut down
 Nahrávanie uložené do ~/Videos	Recording saved to ~/Videos
-Nahrávam obrazovku, stop cez menu Trigger	Recording screen, stop via the Trigger menu
+Nahrávam obrazovku, stop cez menu Akcie	Recording screen, stop via the Trigger menu
 OCR text skopírovaný do schránky	OCR text copied to clipboard
 LocalSend nie je nainštalovaný	LocalSend is not installed
 Nerušiť prepnuté	Do not disturb toggled
@@ -122,4 +122,28 @@ Zaoblenie vypnuté	Rounding off
 Blur zapnutý	Blur on
 Blur vypnutý	Blur off
 Lišta a dock reštartované	Bar and dock restarted
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Setup: hardware (NVIDIA, codecs, fingerprint)
+Akcie: screenshot a anotácia (swappy)	Trigger: screenshot and annotate (swappy)
+Nastavenia: všetko	Setup: settings (all)
+Nastavenia: prístupnosť	Setup: accessibility
+Nastavenia: informácie o systéme	Setup: system information
+Nastavenia: disky a USB	Setup: disks and USB
+Inštaluj: IRC klient Halloy (#tucniak)	Install: Halloy IRC client (#tucniak)
+Balíčky: kancelária LibreOffice	Install bundle: LibreOffice office
+Balíčky: kancelária OnlyOffice	Install bundle: OnlyOffice office
+Balíčky: tvorba	Install bundle: creation
+Balíčky: hry rozšírené	Install bundle: extended games
+Balíčky: vývoj	Install bundle: development
+Balíčky: komunikácia	Install bundle: communication
+Balíčky: virtualizácia	Install bundle: virtualization
+Balíčky: vybrať balíčky	Install bundle: pick bundles (welcome)
 Aplikácie ›	Apps ›
+Nauč sa ›	Learn ›
+Akcie ›	Trigger ›
+Prepínače ›	Toggle ›
+Vzhľad ›	Style ›
+Nastavenia ›	Setup ›
+Inštaluj ›	Install ›
+Odinštaluj ›	Remove ›
+Aktualizuj ›	Update ›
+Systém ›	System ›

@@ -1,26 +1,42 @@
 #!/bin/sh
-# tucniaK. jazyk: slovenčina (sk) alebo English (en)
-# Použitie: tucniak-lang.sh [get|set sk|set en|select]
+# tucniaK. jazyk: sk en cs de pl hu uk fr es it
+# Použitie: tucniak-lang.sh [get|set KOD|select|list]
 # Nastavenie: ~/.config/tucniak/lang, locale cez environment.d a hyprland env,
-# klávesnica kb_layout v hyprland.conf (sk / us) aj naživo cez hyprctl.
+# klávesnica kb_layout v hyprland.conf aj naživo cez hyprctl.
 LANGFILE="$HOME/.config/tucniak/lang"
 mkdir -p "$HOME/.config/tucniak"
 
+# kód|natívny názov|locale|klávesnica|LANGUAGE
+lang_table() {
+  cat <<'EOF'
+sk|Slovenčina|sk_SK.UTF-8|sk|sk_SK:sk
+en|English|en_US.UTF-8|us|en_US:en
+cs|Čeština|cs_CZ.UTF-8|cz|cs_CZ:cs
+de|Deutsch|de_DE.UTF-8|de|de_DE:de
+pl|Polski|pl_PL.UTF-8|pl|pl_PL:pl
+hu|Magyar|hu_HU.UTF-8|hu|hu_HU:hu
+uk|Українська|uk_UA.UTF-8|ua|uk_UA:uk
+fr|Français|fr_FR.UTF-8|fr|fr_FR:fr
+es|Español|es_ES.UTF-8|es|es_ES:es
+it|Italiano|it_IT.UTF-8|it|it_IT:it
+EOF
+}
+
 get_lang() {
   l=$(cat "$LANGFILE" 2>/dev/null)
-  case "$l" in en) echo en ;; *) echo sk ;; esac
+  if lang_table | cut -d'|' -f1 | grep -qx "$l"; then echo "$l"; else echo sk; fi
 }
 
 set_lang() {
-  case "$1" in
-    en) loc="en_US.UTF-8"; kb="us"; lng="en_US:en" ;;
-    *)  loc="sk_SK.UTF-8"; kb="sk"; lng="sk_SK:sk"; set -- sk ;;
-  esac
-  echo "$1" > "$LANGFILE"
-  # locale pre systemd user session a aplikácie po opätovnom prihlásení
+  row=$(lang_table | awk -F'|' -v c="$1" '$1==c')
+  [ -n "$row" ] || row=$(lang_table | head -1)
+  code=$(printf '%s' "$row" | cut -d'|' -f1)
+  loc=$(printf '%s' "$row" | cut -d'|' -f3)
+  kb=$(printf '%s' "$row" | cut -d'|' -f4)
+  lng=$(printf '%s' "$row" | cut -d'|' -f5)
+  echo "$code" > "$LANGFILE"
   mkdir -p "$HOME/.config/environment.d"
   printf 'LANG=%s\nLANGUAGE=%s\n' "$loc" "$lng" > "$HOME/.config/environment.d/10-tucniak-lang.conf"
-  # locale a klávesnica v Hyprlande
   conf="$HOME/.config/hypr/hyprland.conf"
   if [ -f "$conf" ]; then
     if grep -q '^env = LANG,' "$conf"; then
@@ -31,40 +47,56 @@ set_lang() {
     sed -i "s|kb_layout = .*|kb_layout = $kb|" "$conf"
   fi
   hyprctl keyword input:kb_layout "$kb" >/dev/null 2>&1 || true
-  # swaync popisky a fastfetch kľúče podľa jazyka
+  # swaync popisky podľa jazyka
+  case "$code" in
+    sk) n_title="Notifikácie"; n_clear="Vymazať všetko"; n_dnd="Nerušiť" ;;
+    cs) n_title="Oznámení"; n_clear="Vymazat vše"; n_dnd="Nerušit" ;;
+    de) n_title="Benachrichtigungen"; n_clear="Alle löschen"; n_dnd="Nicht stören" ;;
+    pl) n_title="Powiadomienia"; n_clear="Wyczyść wszystko"; n_dnd="Nie przeszkadzać" ;;
+    hu) n_title="Értesítések"; n_clear="Összes törlése"; n_dnd="Ne zavarj" ;;
+    uk) n_title="Сповіщення"; n_clear="Очистити все"; n_dnd="Не турбувати" ;;
+    fr) n_title="Notifications"; n_clear="Tout effacer"; n_dnd="Ne pas déranger" ;;
+    es) n_title="Notificaciones"; n_clear="Borrar todo"; n_dnd="No molestar" ;;
+    it) n_title="Notifiche"; n_clear="Cancella tutto"; n_dnd="Non disturbare" ;;
+    *)  n_title="Notifications"; n_clear="Clear All"; n_dnd="Do Not Disturb" ;;
+  esac
   mkdir -p "$HOME/.config/swaync"
-  if [ "$1" = en ]; then
-    printf '%s\n' '{"positionX":"right","positionY":"top","widgets":["title","dnd","notifications"],"widget-config":{"title":{"text":"Notifications","clear-all-button":true,"button-text":"Clear All"},"dnd":{"text":"Do Not Disturb"}}}' > "$HOME/.config/swaync/config.json"
-  else
-    printf '%s\n' '{"positionX":"right","positionY":"top","widgets":["title","dnd","notifications"],"widget-config":{"title":{"text":"Notifikácie","clear-all-button":true,"button-text":"Vymazať všetko"},"dnd":{"text":"Nerušiť"}}}' > "$HOME/.config/swaync/config.json"
-  fi
+  printf '{"positionX":"right","positionY":"top","widgets":["title","dnd","notifications"],"widget-config":{"title":{"text":"%s","clear-all-button":true,"button-text":"%s"},"dnd":{"text":"%s"}}}\n' \
+    "$n_title" "$n_clear" "$n_dnd" > "$HOME/.config/swaync/config.json"
   swaync-client --reload-config >/dev/null 2>&1 || true
-  # systémové locale, ak ide bez hesla (v prototype), inak stačí user nastavenie
   if command -v localectl >/dev/null 2>&1; then
     sudo -n localectl set-locale "LANG=$loc" >/dev/null 2>&1 || true
   fi
-  if [ "$1" = en ]; then
-    notify-send "tucniaK." "Language set to English. Log out and back in for the full locale." 2>/dev/null || true
-  else
-    notify-send "tucniaK." "Jazyk nastavený na slovenčinu. Pre celé locale sa odhlás a prihlás znova." 2>/dev/null || true
-  fi
+  case "$code" in
+    sk) msg="Jazyk nastavený na slovenčinu. Pre celé locale sa odhlás a prihlás znova." ;;
+    cs) msg="Jazyk nastaven na češtinu. Pro celé locale se odhlaste a přihlaste znovu." ;;
+    de) msg="Sprache auf Deutsch eingestellt. Für die volle Locale ab- und wieder anmelden." ;;
+    pl) msg="Język ustawiony na polski. Aby zastosować pełne locale, wyloguj się i zaloguj ponownie." ;;
+    hu) msg="A nyelv magyarra állítva. A teljes locale-hoz jelentkezz ki és be újra." ;;
+    uk) msg="Мову встановлено на українську. Для повної локалі вийдіть і увійдіть знову." ;;
+    fr) msg="Langue définie sur le français. Déconnectez-vous et reconnectez-vous pour la locale complète." ;;
+    es) msg="Idioma configurado en español. Cierra sesión y vuelve a entrar para la configuración regional completa." ;;
+    it) msg="Lingua impostata su italiano. Esci e rientra per la locale completa." ;;
+    *)  msg="Language set to English. Log out and back in for the full locale." ;;
+  esac
+  notify-send "tucniaK." "$msg" 2>/dev/null || true
 }
 
 case "${1:-get}" in
   get) get_lang ;;
+  list) lang_table ;;
   set) set_lang "$2" ;;
   select)
+    names=$(lang_table | cut -d'|' -f2)
     if command -v zenity >/dev/null 2>&1; then
-      choice=$(printf 'Slovenčina\nEnglish\n' | zenity --width=560 --height=380 --list --title="tucniaK. jazyk / language" --column="Jazyk / Language" 2>/dev/null)
+      choice=$(printf '%s\n' "$names" | zenity --width=560 --height=420 --list --title="tucniaK. jazyk / language" --column="Jazyk / Language" 2>/dev/null)
     elif command -v fuzzel >/dev/null 2>&1; then
-      choice=$(printf 'Slovenčina\nEnglish\n' | fuzzel --dmenu --prompt "Jazyk / Language: " --width 40 --lines 2)
+      choice=$(printf '%s\n' "$names" | fuzzel --dmenu --prompt "Jazyk / Language: " --width 40 --lines 10)
     else
       choice=""
     fi
-    case "$choice" in
-      English) set_lang en ;;
-      Slovenčina) set_lang sk ;;
-    esac
+    code=$(lang_table | awk -F'|' -v n="$choice" '$2==n {print $1}')
+    [ -n "$code" ] && set_lang "$code"
     ;;
-  *) echo "Použitie: $0 [get|set sk|set en|select]" >&2; exit 1 ;;
+  *) echo "Použitie: $0 [get|set KOD|select|list]" >&2; exit 1 ;;
 esac

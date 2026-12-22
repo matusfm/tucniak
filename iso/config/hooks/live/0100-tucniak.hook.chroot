@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 # locale
-sed -i 's/^# sk_SK.UTF-8/sk_SK.UTF-8/; s/^# en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen
+sed -i 's/^# \(sk_SK\|en_US\|cs_CZ\|de_DE\|pl_PL\|hu_HU\|uk_UA\|fr_FR\|es_ES\|it_IT\).UTF-8/\1.UTF-8/' /etc/locale.gen
 locale-gen
 echo 'LANG=sk_SK.UTF-8' > /etc/default/locale
 ln -sf /usr/share/zoneinfo/Europe/Bratislava /etc/localtime

@@ -4,41 +4,51 @@
 WALLDIR="$HOME/Pictures/wallpapers"
 STATE="$HOME/.local/state/tucniak"
 mkdir -p "$STATE"
-# jazyk: sk (predvolené) alebo en, prepína Nastavenia: jazyk / tucniak-lang.sh
+# jazyk: sk (predvolené) en cs de pl hu uk fr es it, prepína Nastavenia: jazyk
 TUCNIAK_LANG=$(cat "$HOME/.config/tucniak/lang" 2>/dev/null || echo sk)
-MENU_DICT="$HOME/.local/share/tucniak/menu-en.tsv"
-[ -f "$MENU_DICT" ] || MENU_DICT="/usr/share/tucniak/menu-en.tsv"
-tr_items() { # SK -> EN podľa slovníka, len v angličtine
-  if [ "$TUCNIAK_LANG" = en ] && [ -f "$MENU_DICT" ]; then
+MENU_DICT="$HOME/.local/share/tucniak/menu-$TUCNIAK_LANG.tsv"
+[ -f "$MENU_DICT" ] || MENU_DICT="/usr/share/tucniak/menu-$TUCNIAK_LANG.tsv"
+tr_items() { # SK -> jazyk podľa slovníka, slovenčina bez prekladu
+  if [ "$TUCNIAK_LANG" != sk ] && [ -f "$MENU_DICT" ]; then
     awk -F'\t' 'NR==FNR { if ($1 !~ /^#/) m[$1]=$2; next } { print ($0 in m) ? m[$0] : $0 }' "$MENU_DICT" -
   else cat; fi
 }
-untr_items() { # EN -> SK, aby case nižšie sedel v oboch jazykoch
-  if [ "$TUCNIAK_LANG" = en ] && [ -f "$MENU_DICT" ]; then
+untr_items() { # jazyk -> SK, aby case nižšie sedel vo všetkých jazykoch
+  if [ "$TUCNIAK_LANG" != sk ] && [ -f "$MENU_DICT" ]; then
     awk -F'\t' 'NR==FNR { if ($1 !~ /^#/) m[$2]=$1; next } { print ($0 in m) ? m[$0] : $0 }' "$MENU_DICT" -
   else cat; fi
 }
 FILTER=${1:-}
 
 menu() { # $1 = pocet riadkov (predvolene 12)
-  if [ "$TUCNIAK_LANG" = en ]; then ph="Search or pick a category"
-  else ph="Hľadaj alebo vyber kategóriu"; fi
+  case "$TUCNIAK_LANG" in
+    en) ph="Search or pick a category" ;;
+    cs) ph="Hledej nebo vyber kategorii" ;;
+    de) ph="Suchen oder Kategorie wählen" ;;
+    pl) ph="Szukaj lub wybierz kategorię" ;;
+    hu) ph="Keress vagy válassz kategóriát" ;;
+    uk) ph="Шукайте або виберіть категорію" ;;
+    fr) ph="Rechercher ou choisir une catégorie" ;;
+    es) ph="Busca o elige una categoría" ;;
+    it) ph="Cerca o scegli una categoria" ;;
+    *) ph="Hľadaj alebo vyber kategóriu" ;;
+  esac
   fuzzel --dmenu --prompt "tucniaK. › " --placeholder "$ph" --width 46 --lines "${1:-12}"
 }
 # ikona podla kategorie (Papirus-Dark), rofi dmenu protokol
 add_icons() {
   awk '
     function icon(cat) {
-      if (cat ~ /^Aplik/ || cat == "Apps" || cat == "App") return "applications-all"
-      if (cat == "Nauč sa" || cat == "Learn") return "applications-education"
-      if (cat == "Akcie" || cat == "Trigger") return "applications-utilities"
-      if (cat == "Prepínače" || cat == "Toggle") return "preferences-desktop"
-      if (cat == "Vzhľad" || cat == "Style") return "preferences-desktop-theme"
-      if (cat == "Nastavenia" || cat == "Setup") return "preferences-system"
-      if (cat == "Inštaluj" || cat == "Balíčky" || cat == "AI" || cat == "Install" || cat == "Bundles") return "system-software-install"
-      if (cat == "Odinštaluj" || cat == "Remove") return "user-trash"
-      if (cat == "Aktualizuj" || cat == "Update") return "system-software-update"
-      if (cat == "Systém" || cat == "System") return "system-shutdown"
+      if (cat ~ /^Aplik/ || cat == "Apps" || cat == "App" || cat == "Anwendungen" || cat == "Alkalmazások" || cat == "Застосунки" || cat == "Applications" || cat == "Aplicaciones" || cat == "Applicazioni") return "applications-all"
+      if (cat == "Nauč sa" || cat == "Learn" || cat == "Lernen" || cat == "Nauka" || cat == "Tanulás" || cat == "Навчання" || cat == "Apprendre" || cat == "Aprender" || cat == "Impara") return "applications-education"
+      if (cat == "Akcie" || cat == "Trigger" || cat == "Aktionen" || cat == "Műveletek" || cat == "Дії" || cat == "Actions" || cat == "Acciones" || cat == "Azioni") return "applications-utilities"
+      if (cat == "Prepínače" || cat == "Toggle" || cat == "Přepínače" || cat == "Schalter" || cat == "Przełączniki" || cat == "Kapcsolók" || cat == "Перемикачі" || cat == "Interrupteurs" || cat == "Interruptores" || cat == "Interruttori") return "preferences-desktop"
+      if (cat == "Vzhľad" || cat == "Style" || cat == "Vzhled" || cat == "Aussehen" || cat == "Wygląd" || cat == "Megjelenés" || cat == "Вигляд" || cat == "Apparence" || cat == "Apariencia" || cat == "Aspetto") return "preferences-desktop-theme"
+      if (cat == "Nastavenia" || cat == "Setup" || cat == "Nastavení" || cat == "Einstellungen" || cat == "Ustawienia" || cat == "Beállítások" || cat == "Налаштування" || cat == "Paramètres" || cat == "Ajustes" || cat == "Impostazioni") return "preferences-system"
+      if (cat == "Inštaluj" || cat == "Balíčky" || cat == "AI" || cat == "Install" || cat == "Bundles" || cat == "Instaluj" || cat == "Installieren" || cat == "Pakete" || cat == "Pakiety" || cat == "Telepítés" || cat == "Csomagok" || cat == "Встановлення" || cat == "Пакети" || cat == "Installer" || cat == "Paquets" || cat == "Instalar" || cat == "Paquetes" || cat == "Installa" || cat == "Pacchetti" || cat == "KI" || cat == "MI" || cat == "ШІ" || cat == "IA") return "system-software-install"
+      if (cat == "Odinštaluj" || cat == "Remove" || cat == "Odinstaluj" || cat == "Entfernen" || cat == "Usuń" || cat == "Eltávolítás" || cat == "Видалення" || cat == "Supprimer" || cat == "Eliminar" || cat == "Rimuovi") return "user-trash"
+      if (cat == "Aktualizuj" || cat == "Update" || cat == "Aktualisieren" || cat == "Frissítés" || cat == "Оновлення" || cat == "Mettre à jour" || cat == "Actualizar" || cat == "Aggiorna") return "system-software-update"
+      if (cat == "Systém" || cat == "System" || cat == "Rendszer" || cat == "Система" || cat == "Système" || cat == "Sistema") return "system-shutdown"
       if (cat == "Aplikácia") return "applications-all"
       return "applications-utilities"
     }
@@ -68,8 +78,19 @@ term() {
   if command -v foot >/dev/null 2>&1; then foot sh -c "$1"; else kitty -e sh -c "$1"; fi
 }
 term_hold() {
-  if [ "$TUCNIAK_LANG" = en ]; then term "$1; echo; read -p \"Done, Enter closes...\" x"
-  else term "$1; echo; read -p \"Hotovo, Enter zatvorí...\" x"; fi
+  case "$TUCNIAK_LANG" in
+    en) done_msg="Done, Enter closes..." ;;
+    cs) done_msg="Hotovo, Enter zavře..." ;;
+    de) done_msg="Fertig, Enter schließt..." ;;
+    pl) done_msg="Gotowe, Enter zamyka..." ;;
+    hu) done_msg="Kész, Enter bezár..." ;;
+    uk) done_msg="Готово, Enter закриває..." ;;
+    fr) done_msg="Terminé, Entrée ferme..." ;;
+    es) done_msg="Listo, Enter cierra..." ;;
+    it) done_msg="Fatto, Invio chiude..." ;;
+    *) done_msg="Hotovo, Enter zatvorí..." ;;
+  esac
+  term "$1; echo; read -p \"$done_msg\" x"
 }
 notify() { notify-send "tucniaK." "$(printf '%s\n' "$1" | tr_items)" 2>/dev/null || true; }
 set_wall() {
@@ -252,11 +273,11 @@ case "$choice" in
   "Nauč sa: klávesové"*) "$HOME/.local/bin/tucniak-cheatsheet.sh" ;;
   "Nauč sa: o tucniaK.") term_hold 'clear; echo tucniaK.; echo "Debian + Hyprland pre ľudí zvyknutých na Debian. / for people used to Debian."; echo; fastfetch; echo; [ -f /usr/share/tucniak/CHANGELOG.md ] && head -30 /usr/share/tucniak/CHANGELOG.md' ;;
   "Nauč sa: čo je nové")
-    if [ "$TUCNIAK_LANG" = en ] && [ -f /usr/share/tucniak/CHANGELOG.en.md ]; then term 'less /usr/share/tucniak/CHANGELOG.en.md'
+    if [ "$TUCNIAK_LANG" != sk ] && [ -f /usr/share/tucniak/CHANGELOG.en.md ]; then term 'less /usr/share/tucniak/CHANGELOG.en.md'
     else term 'less /usr/share/tucniak/CHANGELOG.md 2>/dev/null || less "$HOME/CHANGELOG.md"'; fi ;;
   "Nauč sa: privítanie") "$HOME/.local/bin/tucniak-welcome.sh" --force ;;
   "Nauč sa: režim bez stôp")
-    if [ "$TUCNIAK_LANG" = en ]; then term_hold 'clear; echo "No-trace mode"; echo; echo "When booting from USB, pick in the GRUB menu:"; echo "  tucniaK. rezim bez stop (live v RAM)"; echo; echo "The whole system runs only in RAM, nothing is written to disk,"; echo "no swap and no persistence. No traces remain after shutdown."; echo; echo "Note: you need enough RAM, at least 8 GB recommended."'
+    if [ "$TUCNIAK_LANG" != sk ]; then term_hold 'clear; echo "No-trace mode"; echo; echo "When booting from USB, pick in the GRUB menu:"; echo "  tucniaK. rezim bez stop (live v RAM)"; echo; echo "The whole system runs only in RAM, nothing is written to disk,"; echo "no swap and no persistence. No traces remain after shutdown."; echo; echo "Note: you need enough RAM, at least 8 GB recommended."'
     else term_hold 'clear; echo "Režim bez stôp"; echo; echo "Pri boote z USB si v GRUB menu vyber:"; echo "  tucniaK. rezim bez stop (live v RAM)"; echo; echo "Celý systém beží len v RAM, nič sa nezapisuje na disk,"; echo "nepoužíva sa swap ani persistence. Po vypnutí nezostanú stopy."; echo; echo "Pozor: potrebuješ dosť RAM, aspoň 8 GB odporúčame."'; fi ;;
   "Nauč sa: manuál"*) xdg-open https://kacmar.online/tucniak ;;
   "Nauč sa: Hyprland wiki") xdg-open https://wiki.hypr.land ;;

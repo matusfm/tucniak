@@ -1,0 +1,149 @@
+# tucniaK. menu preklad SK -> ES, formát: slovenský text<TAB>preklad
+Aplikácie: všetky aplikácie	Aplicaciones: todas las aplicaciones
+Nauč sa: klávesové skratky (Super+K)	Aprender: atajos de teclado (Super+K)
+Nauč sa: o tucniaK.	Aprender: acerca de tucniaK.
+Nauč sa: čo je nové	Aprender: novedades
+Nauč sa: privítanie	Aprender: bienvenida
+Nauč sa: manuál tucniaK. (web)	Aprender: manual de tucniaK. (web)
+Nauč sa: Hyprland wiki	Aprender: wiki de Hyprland
+Nauč sa: Debian wiki	Aprender: wiki de Debian
+Nauč sa: neovim ťahák	Aprender: chuleta de neovim
+Nauč sa: Bash ťahák	Aprender: chuleta de Bash
+Nauč sa: Tmux ťahák	Aprender: chuleta de Tmux
+Nauč sa: komunita (Bluesky)	Aprender: comunidad (Bluesky)
+Nauč sa: režim bez stôp	Aprender: modo sin rastros
+Akcie: screenshot celej obrazovky	Acciones: captura de toda la pantalla
+Akcie: screenshot výberu	Acciones: captura de una zona
+Akcie: nahrávanie obrazovky štart/stop	Acciones: grabación de pantalla iniciar/detener
+Akcie: OCR text zo screenshotu	Acciones: texto OCR desde una captura
+Akcie: história schránky	Acciones: historial del portapapeles
+Akcie: výber emoji	Acciones: selector de emoji
+Akcie: pripomienka	Acciones: recordatorio
+Akcie: pomodoro 25 minút	Acciones: pomodoro 25 minutos
+Akcie: zdieľanie súborov (LocalSend)	Acciones: compartir archivos (LocalSend)
+Akcie: transkódovať video	Acciones: transcodificar vídeo
+Akcie: transkódovať obrázok	Acciones: transcodificar imagen
+Akcie: test rýchlosti	Acciones: prueba de velocidad
+Prepínače: nerušiť (notifikácie)	Interruptores: no molestar (notificaciones)
+Prepínače: zámok pri nečinnosti	Interruptores: bloqueo por inactividad
+Prepínače: skryť/zobraziť lištu	Interruptores: ocultar/mostrar la barra
+Prepínače: priehľadnosť okien	Interruptores: transparencia de ventanas
+Prepínače: medzery medzi oknami	Interruptores: espacios entre ventanas
+Prepínače: nočné svetlo	Interruptores: luz nocturna
+Vzhľad: téma Navy a mint	Apariencia: tema Azul marino y menta
+Vzhľad: téma Svetlá	Apariencia: tema Claro
+Vzhľad: téma Tokyo Night	Apariencia: tema Tokyo Night
+Vzhľad: téma Teplá	Apariencia: tema Cálido
+Vzhľad: téma Gruvbox	Apariencia: tema Gruvbox
+Vzhľad: téma Catppuccin	Apariencia: tema Catppuccin
+Vzhľad: téma Nord	Apariencia: tema Nord
+Vzhľad: téma Dracula	Apariencia: tema Dracula
+Vzhľad: pozadie Mint bodky	Apariencia: fondo Puntos de menta
+Vzhľad: pozadie Vlny	Apariencia: fondo Olas
+Vzhľad: pozadie Horizont	Apariencia: fondo Horizonte
+Vzhľad: pozadie Kruhy	Apariencia: fondo Círculos
+Vzhľad: pozadie Šachovnica	Apariencia: fondo Tablero de ajedrez
+Vzhľad: pozadie Hory	Apariencia: fondo Montañas
+Vzhľad: pozadie Konfety	Apariencia: fondo Confeti
+Vzhľad: pozadie Dážď	Apariencia: fondo Lluvia
+Vzhľad: pozadie Nápis	Apariencia: fondo Inscripción
+Vzhľad: pozadie Schody	Apariencia: fondo Escaleras
+Vzhľad: font terminálu	Apariencia: fuente del terminal
+Vzhľad: lišta hore/dole	Apariencia: barra arriba/abajo
+Vzhľad: zaoblenie okien	Apariencia: redondeo de ventanas
+Vzhľad: rozmazanie	Apariencia: desenfoque
+Vzhľad: šetrič obrazovky	Apariencia: protector de pantalla
+Nastavenia: sieť	Ajustes: red
+Nastavenia: zvuk	Ajustes: sonido
+Nastavenia: Bluetooth	Ajustes: Bluetooth
+Nastavenia: displej a monitory	Ajustes: pantalla y monitores
+Nastavenia: klávesnica, myš a touchpad	Ajustes: teclado, ratón y panel táctil
+Nastavenia: predvolené aplikácie	Ajustes: aplicaciones predeterminadas
+Nastavenia: jazyk (slovenčina / English)	Ajustes: idioma
+Nastavenia: firewall	Ajustes: cortafuegos
+Nastavenia: upraviť konfigy	Ajustes: editar configuraciones
+Nastavenia: editovať klávesové skratky	Ajustes: editar atajos de teclado
+Nastavenia: časové pásmo	Ajustes: zona horaria
+Nastavenia: používateľ a heslo	Ajustes: usuario y contraseña
+Nastavenia: reset konfigov tucniaK.	Ajustes: restablecer configuraciones de tucniaK.
+Inštaluj: nainštalovať balík	Instalar: instalar un paquete
+Inštaluj: TUI aplikácie	Instalar: aplicaciones TUI
+Inštaluj: Docker a služby	Instalar: Docker y servicios
+Inštaluj: vývojárske nástroje	Instalar: herramientas de desarrollo
+Inštaluj: hry (Steam)	Instalar: juegos (Steam)
+Nauč sa: zdroje balíkov (Debian)	Aprender: fuentes de paquetes (Debian)
+Nauč sa: Windows aplikácie a .exe	Aprender: aplicaciones de Windows y .exe
+Nastavenia: napájanie a batéria	Ajustes: energía y batería
+Nastavenia: tlačiareň a skener	Ajustes: impresora y escáner
+Inštaluj: Windows aplikácie (Bottles)	Instalar: aplicaciones de Windows (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Instalar: multimedia (vídeo, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Instalar: oficina (documentos)
+Inštaluj: prehliadač	Instalar: navegador
+Inštaluj: editor a terminál	Instalar: editor y terminal
+Inštaluj: pridať webovú appku	Instalar: añadir una aplicación web
+Inštaluj: Tor Browser (voliteľné)	Instalar: Tor Browser (opcional)
+AI: Claude Code	IA: Claude Code
+AI: Codex	IA: Codex
+AI: Gemini CLI	IA: Gemini CLI
+AI: webová appka ChatGPT	IA: aplicación web ChatGPT
+AI: webová appka Claude	IA: aplicación web Claude
+Odinštaluj: odinštalovať balík	Eliminar: desinstalar un paquete
+Odinštaluj: odstrániť webovú appku	Eliminar: eliminar una aplicación web
+Odinštaluj: odinštalovať prehliadač	Eliminar: desinstalar un navegador
+Odinštaluj: vyčistiť systém	Eliminar: limpiar el sistema
+Aktualizuj: aktualizovať systém	Actualizar: actualizar el sistema
+Aktualizuj: firmware (fwupd)	Actualizar: firmware (fwupd)
+Aktualizuj: synchronizovať čas	Actualizar: sincronizar la hora
+Aktualizuj: zmeniť heslo	Actualizar: cambiar la contraseña
+Aktualizuj: reštartovať služby a lištu	Actualizar: reiniciar servicios y barra
+Aktualizuj: migrácia a záloha konfigov	Actualizar: migración y copia de configuraciones
+Systém: zamknúť	Sistema: bloquear
+Systém: šetrič obrazovky	Sistema: protector de pantalla
+Systém: uspanie	Sistema: suspender
+Systém: hibernácia	Sistema: hibernar
+Systém: odhlásiť	Sistema: cerrar sesión
+Systém: reštartovať	Sistema: reiniciar
+Systém: vypnúť	Sistema: apagar
+Nahrávanie uložené do ~/Videos	Grabación guardada en ~/Videos
+Nahrávam obrazovku, stop cez menu Akcie	Grabando pantalla, detener desde el menú Acciones
+OCR text skopírovaný do schránky	Texto OCR copiado al portapapeles
+LocalSend nie je nainštalovaný	LocalSend no está instalado
+Nerušiť prepnuté	No molestar alternado
+Idle zámok vypnutý	Bloqueo por inactividad desactivado
+Idle zámok zapnutý	Bloqueo por inactividad activado
+Lišta skrytá	Barra oculta
+Lišta zobrazená	Barra mostrada
+Priehľadnosť vypnutá	Transparencia desactivada
+Priehľadnosť zapnutá	Transparencia activada
+Medzery zapnuté	Espacios activados
+Medzery vypnuté	Espacios desactivados
+Zaoblenie zapnuté	Redondeo activado
+Zaoblenie vypnuté	Redondeo desactivado
+Blur zapnutý	Desenfoque activado
+Blur vypnutý	Desenfoque desactivado
+Lišta a dock reštartované	Barra y dock reiniciados
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Ajustes: hardware (NVIDIA, códecs, huella dactilar)
+Akcie: screenshot a anotácia (swappy)	Acciones: captura y anotación (swappy)
+Nastavenia: všetko	Ajustes: todos los ajustes
+Nastavenia: prístupnosť	Ajustes: accesibilidad
+Nastavenia: informácie o systéme	Ajustes: información del sistema
+Nastavenia: disky a USB	Ajustes: discos y USB
+Inštaluj: IRC klient Halloy (#tucniak)	Instalar: cliente IRC Halloy (#tucniak)
+Balíčky: kancelária LibreOffice	Paquetes: oficina LibreOffice
+Balíčky: kancelária OnlyOffice	Paquetes: oficina OnlyOffice
+Balíčky: tvorba	Paquetes: creación
+Balíčky: hry rozšírené	Paquetes: juegos extendidos
+Balíčky: vývoj	Paquetes: desarrollo
+Balíčky: komunikácia	Paquetes: comunicación
+Balíčky: virtualizácia	Paquetes: virtualización
+Balíčky: vybrať balíčky	Paquetes: elegir paquetes
+Aplikácie ›	Aplicaciones ›
+Nauč sa ›	Aprender ›
+Akcie ›	Acciones ›
+Prepínače ›	Interruptores ›
+Vzhľad ›	Apariencia ›
+Nastavenia ›	Ajustes ›
+Inštaluj ›	Instalar ›
+Odinštaluj ›	Eliminar ›
+Aktualizuj ›	Actualizar ›
+Systém ›	Sistema ›

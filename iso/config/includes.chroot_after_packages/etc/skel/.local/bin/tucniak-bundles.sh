@@ -3,6 +3,8 @@
 # pouzivatel si vyberie a instalacia bezi v terminali so sudo heslom.
 # Pouzitie: tucniak-bundles.sh [kancelaria|tvorba|hry|vyvoj|komunikacia|virtualizacia]
 L=$(cat "$HOME/.config/tucniak/lang" 2>/dev/null || echo sk)
+case "$L" in sk|en|cs|de|pl|hu|uk|fr|es|it) L10N="$L" ;; *) L10N="sk" ;; esac
+case "$L" in de) HUN="hunspell-de-de" ;; en) HUN="hunspell-en-us" ;; *) HUN="hunspell-$L10N" ;; esac
 
 run_term() {
   if command -v foot >/dev/null 2>&1; then foot sh -c "$1; echo; read -p 'Hotovo, Enter zatvorí...' x"
@@ -13,12 +15,12 @@ flatpak_install() { run_term "flatpak install -y flathub $1"; }
 
 bundle() {
   case "$1" in
-    kancelaria-libreoffice) apt_install "libreoffice libreoffice-l10n-sk hunspell-sk" ;;
+    kancelaria-libreoffice) apt_install "libreoffice libreoffice-l10n-$L10N $HUN" ;;
     kancelaria-onlyoffice) flatpak_install "org.onlyoffice.desktopeditors" ;;
     tvorba) apt_install "gimp krita inkscape blender kdenlive obs-studio audacity" ;;
     hry) apt_install "lutris retroarch gamescope moonlight-qt" ;;
     vyvoj) apt_install "git build-essential neovim tmux distrobox podman" ;;
-    komunikacia) apt_install "thunderbird thunderbird-l10n-sk" ;;
+    komunikacia) apt_install "thunderbird thunderbird-l10n-$L10N" ;;
     komunikacia-irc) "$HOME/.local/bin/tucniak-irc.sh" >/dev/null 2>&1 & ;;
     komunikacia-signal) flatpak_install "org.signal.Signal" ;;
     komunikacia-obsidian) flatpak_install "md.obsidian.Obsidian" ;;
@@ -30,8 +32,18 @@ if [ -n "$1" ]; then bundle "$1"; exit 0; fi
 
 # vyber balickov: zenity checklist, zalozne fuzzel
 if command -v zenity >/dev/null 2>&1; then
-  if [ "$L" = en ]; then TITLE="Optional app bundles"; TEXT="Pick what to install. Nothing installs without your choice."
-  else TITLE="Voliteľné balíčky aplikácií"; TEXT="Vyber, čo nainštalovať. Nič sa neinštaluje bez tvojho výberu."; fi
+  case "$L" in
+    en) TITLE="Optional app bundles"; TEXT="Pick what to install. Nothing installs without your choice." ;;
+    cs) TITLE="Volitelné balíčky aplikací"; TEXT="Vyberte, co nainstalovat. Nic se neinstaluje bez vašeho výběru." ;;
+    de) TITLE="Optionale App-Pakete"; TEXT="Wählen, was installiert wird. Nichts installiert sich ohne Auswahl." ;;
+    pl) TITLE="Opcjonalne pakiety aplikacji"; TEXT="Wybierz, co zainstalować. Nic nie instaluje się bez wyboru." ;;
+    hu) TITLE="Opcionális alkalmazáscsomagok"; TEXT="Válaszd ki, mit telepítsünk. Semmi nem települ választás nélkül." ;;
+    uk) TITLE="Необов'язкові пакети застосунків"; TEXT="Виберіть, що встановити. Нічого не встановлюється без вибору." ;;
+    fr) TITLE="Paquets d'applications optionnels"; TEXT="Choisissez quoi installer. Rien ne s'installe sans votre choix." ;;
+    es) TITLE="Paquetes de aplicaciones opcionales"; TEXT="Elige qué instalar. Nada se instala sin tu elección." ;;
+    it) TITLE="Pacchetti di applicazioni opzionali"; TEXT="Scegli cosa installare. Niente si installa senza la tua scelta." ;;
+    *) TITLE="Voliteľné balíčky aplikácií"; TEXT="Vyber, čo nainštalovať. Nič sa neinštaluje bez tvojho výberu." ;;
+  esac
   sel=$(zenity --list --checklist --title "$TITLE" --text "$TEXT" \
     --width 620 --height 420 --hide-column=2 --column "" --column "ID" --column "Balíček" --column "Veľkosť" \
     FALSE "kancelaria-libreoffice" "Kancelária LibreOffice" "~800 MB" \
