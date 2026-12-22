@@ -1,0 +1,150 @@
+# tucniaK. menu preklad SK -> NL, formát: slovenský text<TAB>preklad
+Aplikácie: všetky aplikácie	Apps: alle applicaties
+Nauč sa: klávesové skratky (Super+K)	Leren: sneltoetsen (Super+K)
+Nauč sa: o tucniaK.	Leren: over tucniaK.
+Nauč sa: čo je nové	Leren: wat is nieuw
+Nauč sa: privítanie	Leren: welkom
+Nauč sa: manuál tucniaK. (web)	Leren: tucniaK. handleiding (web)
+Nauč sa: Hyprland wiki	Leren: Hyprland-wiki
+Nauč sa: Debian wiki	Leren: Debian-wiki
+Nauč sa: neovim ťahák	Leren: neovim-spiekbriefje
+Nauč sa: Bash ťahák	Leren: Bash-spiekbriefje
+Nauč sa: Tmux ťahák	Leren: Tmux-spiekbriefje
+Nauč sa: komunita (Bluesky)	Leren: community (Bluesky)
+Nauč sa: režim bez stôp	Leren: modus zonder sporen
+Akcie: screenshot celej obrazovky	Acties: schermafbeelding van heel scherm
+Akcie: screenshot výberu	Acties: schermafbeelding van gebied
+Akcie: nahrávanie obrazovky štart/stop	Acties: schermopname start/stop
+Akcie: OCR text zo screenshotu	Acties: OCR-tekst uit schermafbeelding
+Akcie: história schránky	Acties: klembordgeschiedenis
+Akcie: výber emoji	Acties: emoji-kiezer
+Akcie: pripomienka	Acties: herinnering
+Akcie: pomodoro 25 minút	Acties: pomodoro 25 minuten
+Akcie: zdieľanie súborov (LocalSend)	Acties: bestanden delen (LocalSend)
+Akcie: transkódovať video	Acties: video transcoderen
+Akcie: transkódovať obrázok	Acties: afbeelding transcoderen
+Akcie: test rýchlosti	Acties: snelheidstest
+Prepínače: nerušiť (notifikácie)	Schakelaars: niet storen (meldingen)
+Prepínače: zámok pri nečinnosti	Schakelaars: vergrendeling bij inactiviteit
+Prepínače: skryť/zobraziť lištu	Schakelaars: balk verbergen/tonen
+Prepínače: priehľadnosť okien	Schakelaars: transparantie van vensters
+Prepínače: medzery medzi oknami	Schakelaars: ruimte tussen vensters
+Prepínače: nočné svetlo	Schakelaars: nachtlicht
+Vzhľad: téma Navy a mint	Stijl: thema Navy en mint
+Vzhľad: téma Svetlá	Stijl: thema Licht
+Vzhľad: téma Tokyo Night	Stijl: thema Tokyo Night
+Vzhľad: téma Teplá	Stijl: thema Warm
+Vzhľad: téma Gruvbox	Stijl: thema Gruvbox
+Vzhľad: téma Catppuccin	Stijl: thema Catppuccin
+Vzhľad: téma Nord	Stijl: thema Nord
+Vzhľad: téma Dracula	Stijl: thema Dracula
+Vzhľad: pozadie Mint bodky	Stijl: achtergrond Mint stippen
+Vzhľad: pozadie Vlny	Stijl: achtergrond Golven
+Vzhľad: pozadie Horizont	Stijl: achtergrond Horizon
+Vzhľad: pozadie Kruhy	Stijl: achtergrond Cirkels
+Vzhľad: pozadie Šachovnica	Stijl: achtergrond Schaakbord
+Vzhľad: pozadie Hory	Stijl: achtergrond Bergen
+Vzhľad: pozadie Konfety	Stijl: achtergrond Confetti
+Vzhľad: pozadie Dážď	Stijl: achtergrond Regen
+Vzhľad: pozadie Nápis	Stijl: achtergrond Belettering
+Vzhľad: pozadie Schody	Stijl: achtergrond Trappen
+Vzhľad: font terminálu	Stijl: lettertype van terminal
+Vzhľad: lišta hore/dole	Stijl: balk boven/onder
+Vzhľad: zaoblenie okien	Stijl: afronding van vensters
+Vzhľad: rozmazanie	Stijl: vervaging
+Vzhľad: šetrič obrazovky	Stijl: schermbeveiliging
+Nastavenia: sieť	Instellingen: netwerk
+Nastavenia: zvuk	Instellingen: geluid
+Nastavenia: Bluetooth	Instellingen: Bluetooth
+Nastavenia: displej a monitory	Instellingen: beeldscherm en monitoren
+Nastavenia: klávesnica, myš a touchpad	Instellingen: toetsenbord, muis en touchpad
+Nastavenia: predvolené aplikácie	Instellingen: standaardapplicaties
+Nastavenia: jazyk (slovenčina / English)	Instellingen: taal (slovenčina / English)
+Nastavenia: firewall	Instellingen: firewall
+Nastavenia: upraviť konfigy	Instellingen: configuraties bewerken
+Nastavenia: editovať klávesové skratky	Instellingen: sneltoetsen bewerken
+Nastavenia: časové pásmo	Instellingen: tijdzone
+Nastavenia: používateľ a heslo	Instellingen: gebruiker en wachtwoord
+Nastavenia: reset konfigov tucniaK.	Instellingen: tucniaK.-configuraties resetten
+Inštaluj: nainštalovať balík	Installeren: een pakket installeren
+Inštaluj: TUI aplikácie	Installeren: TUI-applicaties
+Inštaluj: Docker a služby	Installeren: Docker en diensten
+Inštaluj: vývojárske nástroje	Installeren: ontwikkelaarstools
+Inštaluj: hry (Steam)	Installeren: gamen
+Nauč sa: zdroje balíkov (Debian)	Leren: pakketbronnen (Debian)
+Nauč sa: Windows aplikácie a .exe	Leren: Windows-applicaties en .exe
+Nastavenia: napájanie a batéria	Instellingen: energie en batterij
+Nastavenia: tlačiareň a skener	Instellingen: printer en scanner
+Inštaluj: Windows aplikácie (Bottles)	Installeren: Windows-applicaties (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Installeren: multimedia (video, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Installeren: kantoor (Office-documenten)
+Inštaluj: prehliadač	Installeren: browser
+Inštaluj: editor a terminál	Installeren: editor en terminal
+Inštaluj: pridať webovú appku	Installeren: een webapp toevoegen
+Inštaluj: Tor Browser (voliteľné)	Installeren: Tor Browser (optioneel)
+AI: Claude Code	AI installeren: Claude Code
+AI: Codex	AI installeren: Codex
+AI: Gemini CLI	AI installeren: Gemini CLI
+AI: webová appka ChatGPT	AI installeren: ChatGPT-webapp
+AI: webová appka Claude	AI installeren: Claude-webapp
+Odinštaluj: odinštalovať balík	Verwijderen: een pakket verwijderen
+Odinštaluj: odstrániť webovú appku	Verwijderen: een webapp verwijderen
+Odinštaluj: odinštalovať prehliadač	Verwijderen: een browser verwijderen
+Odinštaluj: vyčistiť systém	Verwijderen: systeem opschonen (autoremove en cache)
+Aktualizuj: aktualizovať systém	Bijwerken: systeem bijwerken
+Aktualizuj: firmware (fwupd)	Bijwerken: firmware (fwupd)
+Aktualizuj: synchronizovať čas	Bijwerken: tijd synchroniseren
+Aktualizuj: zmeniť heslo	Bijwerken: wachtwoord wijzigen
+Aktualizuj: reštartovať služby a lištu	Bijwerken: diensten en balk herstarten
+Aktualizuj: migrácia a záloha konfigov	Bijwerken: configuratiemigratie en back-up
+Systém: zamknúť	Systeem: vergrendelen
+Systém: šetrič obrazovky	Systeem: schermbeveiliging
+Systém: uspanie	Systeem: slaapstand
+Systém: hibernácia	Systeem: winterslaap
+Systém: odhlásiť	Systeem: afmelden
+Systém: reštartovať	Systeem: herstarten
+Systém: vypnúť	Systeem: afsluiten
+Nahrávanie uložené do ~/Videos	Opname opgeslagen in ~/Videos
+Nahrávam obrazovku, stop cez menu Akcie	Scherm wordt opgenomen, stop via menu Acties
+OCR text skopírovaný do schránky	OCR-tekst gekopieerd naar klembord
+LocalSend nie je nainštalovaný	LocalSend is niet geïnstalleerd
+Nerušiť prepnuté	Niet storen omgeschakeld
+Idle zámok vypnutý	Vergrendeling bij inactiviteit uit
+Idle zámok zapnutý	Vergrendeling bij inactiviteit aan
+Lišta skrytá	Balk verborgen
+Lišta zobrazená	Balk zichtbaar
+Priehľadnosť vypnutá	Transparantie uit
+Priehľadnosť zapnutá	Transparantie aan
+Medzery zapnuté	Ruimte tussen vensters aan
+Medzery vypnuté	Ruimte tussen vensters uit
+Zaoblenie zapnuté	Afronding aan
+Zaoblenie vypnuté	Afronding uit
+Blur zapnutý	Vervaging aan
+Blur vypnutý	Vervaging uit
+Lišta a dock reštartované	Balk en dock herstart
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Instellingen: hardware (NVIDIA, codecs, vingerafdruk)
+Akcie: screenshot a anotácia (swappy)	Acties: schermafbeelding en annotatie (swappy)
+Nastavenia: všetko	Instellingen: alle instellingen
+Nastavenia: prístupnosť	Instellingen: toegankelijkheid
+Nastavenia: informácie o systéme	Instellingen: systeeminformatie
+Nastavenia: disky a USB	Instellingen: schijven en USB
+Inštaluj: IRC klient Halloy (#tucniak)	Installeren: Halloy IRC-client (#tucniak)
+Balíčky: kancelária LibreOffice	Bundel installeren: kantoor LibreOffice
+Balíčky: kancelária OnlyOffice	Bundel installeren: kantoor OnlyOffice
+Balíčky: tvorba	Bundel installeren: creatie
+Balíčky: hry rozšírené	Bundel installeren: uitgebreide games
+Balíčky: vývoj	Bundel installeren: ontwikkeling
+Balíčky: komunikácia	Bundel installeren: communicatie
+Balíčky: virtualizácia	Bundel installeren: virtualisatie
+Balíčky: vybrať balíčky	Bundel installeren: bundels kiezen (welkom)
+Balíčky: európske služby	Bundel installeren: Europese diensten
+Aplikácie ›	Apps ›
+Nauč sa ›	Leren ›
+Akcie ›	Acties ›
+Prepínače ›	Schakelaars ›
+Vzhľad ›	Stijl ›
+Nastavenia ›	Instellingen ›
+Inštaluj ›	Installeren ›
+Odinštaluj ›	Verwijderen ›
+Aktualizuj ›	Bijwerken ›
+Systém ›	Systeem ›

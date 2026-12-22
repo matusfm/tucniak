@@ -1,5 +1,5 @@
 #!/bin/sh
-# tucniaK. jazyk: sk en cs de pl hu uk fr es it
+# tucniaK. jazyk: sk en cs de pl hu uk fr es it nl pt ro hr sl bg sr el
 # Použitie: tucniak-lang.sh [get|set KOD|select|list]
 # Nastavenie: ~/.config/tucniak/lang, locale cez environment.d a hyprland env,
 # klávesnica kb_layout v hyprland.conf aj naživo cez hyprctl.
@@ -19,6 +19,14 @@ uk|Українська|uk_UA.UTF-8|ua|uk_UA:uk
 fr|Français|fr_FR.UTF-8|fr|fr_FR:fr
 es|Español|es_ES.UTF-8|es|es_ES:es
 it|Italiano|it_IT.UTF-8|it|it_IT:it
+nl|Nederlands|nl_NL.UTF-8|nl|nl_NL:nl
+pt|Português|pt_PT.UTF-8|pt|pt_PT:pt
+ro|Română|ro_RO.UTF-8|ro|ro_RO:ro
+hr|Hrvatski|hr_HR.UTF-8|hr|hr_HR:hr
+sl|Slovenščina|sl_SI.UTF-8|si|sl_SI:sl
+bg|Български|bg_BG.UTF-8|bg|bg_BG:bg
+sr|Srpski|sr_RS.UTF-8@latin|rs|sr_RS:sr
+el|Ελληνικά|el_GR.UTF-8|gr|el_GR:el
 EOF
 }
 
@@ -58,6 +66,14 @@ set_lang() {
     fr) n_title="Notifications"; n_clear="Tout effacer"; n_dnd="Ne pas déranger" ;;
     es) n_title="Notificaciones"; n_clear="Borrar todo"; n_dnd="No molestar" ;;
     it) n_title="Notifiche"; n_clear="Cancella tutto"; n_dnd="Non disturbare" ;;
+    nl) n_title="Meldingen"; n_clear="Alles wissen"; n_dnd="Niet storen" ;;
+    pt) n_title="Notificações"; n_clear="Limpar tudo"; n_dnd="Não incomodar" ;;
+    ro) n_title="Notificări"; n_clear="Șterge tot"; n_dnd="Nu deranja" ;;
+    hr) n_title="Obavijesti"; n_clear="Obriši sve"; n_dnd="Ne ometaj" ;;
+    sl) n_title="Obvestila"; n_clear="Počisti vse"; n_dnd="Ne moti" ;;
+    bg) n_title="Известия"; n_clear="Изчисти всички"; n_dnd="Не безпокой" ;;
+    sr) n_title="Obaveštenja"; n_clear="Obriši sve"; n_dnd="Ne uznemiravaj" ;;
+    el) n_title="Ειδοποιήσεις"; n_clear="Εκκαθάριση όλων"; n_dnd="Μην ενοχλείτε" ;;
     *)  n_title="Notifications"; n_clear="Clear All"; n_dnd="Do Not Disturb" ;;
   esac
   mkdir -p "$HOME/.config/swaync"
@@ -77,6 +93,14 @@ set_lang() {
     fr) msg="Langue définie sur le français. Déconnectez-vous et reconnectez-vous pour la locale complète." ;;
     es) msg="Idioma configurado en español. Cierra sesión y vuelve a entrar para la configuración regional completa." ;;
     it) msg="Lingua impostata su italiano. Esci e rientra per la locale completa." ;;
+    nl) msg="Taal ingesteld op Nederlands. Meld je af en weer aan voor de volledige locale." ;;
+    pt) msg="Idioma definido para Português. Termine sessão e volte a entrar para aplicar toda a locale." ;;
+    ro) msg="Limba a fost setată la Română. Deconectează-te și conectează-te din nou pentru locale complet." ;;
+    hr) msg="Jezik je postavljen na hrvatski. Odjavi se i ponovno prijavi za cijeli locale." ;;
+    sl) msg="Jezik je nastavljen na X. Za celotno lokalizacijo se odjavite in znova prijavite." ;;
+    bg) msg="Езикът е зададен на X. Излезте и влезте отново за пълната локализация." ;;
+    sr) msg="Jezik je podešen na srpski. Odjavite se i ponovo se prijavite za ceo lokal." ;;
+    el) msg="Η γλώσσα ορίστηκε σε ελληνικά. Αποσυνδεθείτε και συνδεθείτε ξανά για το πλήρες locale." ;;
     *)  msg="Language set to English. Log out and back in for the full locale." ;;
   esac
   notify-send "tucniaK." "$msg" 2>/dev/null || true
@@ -91,7 +115,7 @@ case "${1:-get}" in
     if command -v zenity >/dev/null 2>&1; then
       choice=$(printf '%s\n' "$names" | zenity --width=560 --height=420 --list --title="tucniaK. jazyk / language" --column="Jazyk / Language" 2>/dev/null)
     elif command -v fuzzel >/dev/null 2>&1; then
-      choice=$(printf '%s\n' "$names" | fuzzel --dmenu --prompt "Jazyk / Language: " --width 40 --lines 10)
+      choice=$(printf '%s\n' "$names" | fuzzel --dmenu --prompt "Jazyk / Language: " --width 40 --lines 18)
     else
       choice=""
     fi

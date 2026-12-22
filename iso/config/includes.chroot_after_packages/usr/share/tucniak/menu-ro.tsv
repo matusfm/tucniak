@@ -1,0 +1,150 @@
+# tucniaK. menu preklad SK -> RO, formát: slovenský text<TAB>preklad
+Aplikácie: všetky aplikácie	Aplicații: toate aplicațiile
+Nauč sa: klávesové skratky (Super+K)	Învață: scurtături de tastatură (Super+K)
+Nauč sa: o tucniaK.	Învață: despre tucniaK.
+Nauč sa: čo je nové	Învață: ce este nou
+Nauč sa: privítanie	Învață: bun venit
+Nauč sa: manuál tucniaK. (web)	Învață: manual tucniaK. (web)
+Nauč sa: Hyprland wiki	Învață: wiki Hyprland
+Nauč sa: Debian wiki	Învață: wiki Debian
+Nauč sa: neovim ťahák	Învață: ghid rapid neovim
+Nauč sa: Bash ťahák	Învață: ghid rapid Bash
+Nauč sa: Tmux ťahák	Învață: ghid rapid Tmux
+Nauč sa: komunita (Bluesky)	Învață: comunitate (Bluesky)
+Nauč sa: režim bez stôp	Învață: mod fără urme
+Akcie: screenshot celej obrazovky	Acțiuni: captură de ecran întreagă
+Akcie: screenshot výberu	Acțiuni: captură de ecran a zonei
+Akcie: nahrávanie obrazovky štart/stop	Acțiuni: înregistrare ecran pornire/oprire
+Akcie: OCR text zo screenshotu	Acțiuni: text OCR din captura de ecran
+Akcie: história schránky	Acțiuni: istoric clipboard
+Akcie: výber emoji	Acțiuni: selector de emoji
+Akcie: pripomienka	Acțiuni: memento
+Akcie: pomodoro 25 minút	Acțiuni: pomodoro 25 de minute
+Akcie: zdieľanie súborov (LocalSend)	Acțiuni: partajare fișiere (LocalSend)
+Akcie: transkódovať video	Acțiuni: transcodează video
+Akcie: transkódovať obrázok	Acțiuni: transcodează imagine
+Akcie: test rýchlosti	Acțiuni: test de viteză
+Prepínače: nerušiť (notifikácie)	Comutatoare: nu deranja (notificări)
+Prepínače: zámok pri nečinnosti	Comutatoare: blocare ecran la inactivitate
+Prepínače: skryť/zobraziť lištu	Comutatoare: ascunde/arată bara
+Prepínače: priehľadnosť okien	Comutatoare: transparență ferestre
+Prepínače: medzery medzi oknami	Comutatoare: spații între ferestre
+Prepínače: nočné svetlo	Comutatoare: lumină de noapte
+Vzhľad: téma Navy a mint	Aspect: tema Navy și mint
+Vzhľad: téma Svetlá	Aspect: tema Deschisă
+Vzhľad: téma Tokyo Night	Aspect: tema Tokyo Night
+Vzhľad: téma Teplá	Aspect: tema Caldă
+Vzhľad: téma Gruvbox	Aspect: tema Gruvbox
+Vzhľad: téma Catppuccin	Aspect: tema Catppuccin
+Vzhľad: téma Nord	Aspect: tema Nord
+Vzhľad: téma Dracula	Aspect: tema Dracula
+Vzhľad: pozadie Mint bodky	Aspect: fundal Puncte mint
+Vzhľad: pozadie Vlny	Aspect: fundal Valuri
+Vzhľad: pozadie Horizont	Aspect: fundal Orizont
+Vzhľad: pozadie Kruhy	Aspect: fundal Cercuri
+Vzhľad: pozadie Šachovnica	Aspect: fundal Tablă de șah
+Vzhľad: pozadie Hory	Aspect: fundal Munți
+Vzhľad: pozadie Konfety	Aspect: fundal Confetti
+Vzhľad: pozadie Dážď	Aspect: fundal Ploaie
+Vzhľad: pozadie Nápis	Aspect: fundal Litere
+Vzhľad: pozadie Schody	Aspect: fundal Scări
+Vzhľad: font terminálu	Aspect: font terminal
+Vzhľad: lišta hore/dole	Aspect: bară sus/jos
+Vzhľad: zaoblenie okien	Aspect: rotunjire ferestre
+Vzhľad: rozmazanie	Aspect: estompare
+Vzhľad: šetrič obrazovky	Aspect: protector de ecran
+Nastavenia: sieť	Setări: rețea
+Nastavenia: zvuk	Setări: sunet
+Nastavenia: Bluetooth	Setări: Bluetooth
+Nastavenia: displej a monitory	Setări: afișaj și monitoare
+Nastavenia: klávesnica, myš a touchpad	Setări: tastatură, mouse și touchpad
+Nastavenia: predvolené aplikácie	Setări: aplicații implicite
+Nastavenia: jazyk (slovenčina / English)	Setări: limbă (slovenčina / English)
+Nastavenia: firewall	Setări: firewall
+Nastavenia: upraviť konfigy	Setări: editează configurațiile
+Nastavenia: editovať klávesové skratky	Setări: editează scurtăturile de tastatură
+Nastavenia: časové pásmo	Setări: fus orar
+Nastavenia: používateľ a heslo	Setări: utilizator și parolă
+Nastavenia: reset konfigov tucniaK.	Setări: resetează configurațiile tucniaK.
+Inštaluj: nainštalovať balík	Instalează: instalează un pachet
+Inštaluj: TUI aplikácie	Instalează: aplicații TUI
+Inštaluj: Docker a služby	Instalează: Docker și servicii
+Inštaluj: vývojárske nástroje	Instalează: instrumente de dezvoltare
+Inštaluj: hry (Steam)	Instalează: jocuri
+Nauč sa: zdroje balíkov (Debian)	Învață: surse de pachete (Debian)
+Nauč sa: Windows aplikácie a .exe	Învață: aplicații Windows și .exe
+Nastavenia: napájanie a batéria	Setări: alimentare și baterie
+Nastavenia: tlačiareň a skener	Setări: imprimantă și scaner
+Inštaluj: Windows aplikácie (Bottles)	Instalează: aplicații Windows (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Instalează: multimedia (video, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Instalează: birou (documente Office)
+Inštaluj: prehliadač	Instalează: browser
+Inštaluj: editor a terminál	Instalează: editor și terminal
+Inštaluj: pridať webovú appku	Instalează: adaugă o aplicație web
+Inštaluj: Tor Browser (voliteľné)	Instalează: Tor Browser (opțional)
+AI: Claude Code	Instalează AI: Claude Code
+AI: Codex	Instalează AI: Codex
+AI: Gemini CLI	Instalează AI: Gemini CLI
+AI: webová appka ChatGPT	Instalează AI: aplicație web ChatGPT
+AI: webová appka Claude	Instalează AI: aplicație web Claude
+Odinštaluj: odinštalovať balík	Elimină: dezinstalează un pachet
+Odinštaluj: odstrániť webovú appku	Elimină: elimină o aplicație web
+Odinštaluj: odinštalovať prehliadač	Elimină: dezinstalează un browser
+Odinštaluj: vyčistiť systém	Elimină: curăță sistemul (autoremove și cache)
+Aktualizuj: aktualizovať systém	Actualizează: actualizează sistemul
+Aktualizuj: firmware (fwupd)	Actualizează: firmware (fwupd)
+Aktualizuj: synchronizovať čas	Actualizează: sincronizează ora
+Aktualizuj: zmeniť heslo	Actualizează: schimbă parola
+Aktualizuj: reštartovať služby a lištu	Actualizează: repornește serviciile și bara
+Aktualizuj: migrácia a záloha konfigov	Actualizează: migrare și copie de rezervă a configurațiilor
+Systém: zamknúť	Sistem: blochează
+Systém: šetrič obrazovky	Sistem: protector de ecran
+Systém: uspanie	Sistem: suspendă
+Systém: hibernácia	Sistem: hibernează
+Systém: odhlásiť	Sistem: deconectează-te
+Systém: reštartovať	Sistem: repornește
+Systém: vypnúť	Sistem: oprește
+Nahrávanie uložené do ~/Videos	Înregistrare salvată în ~/Videos
+Nahrávam obrazovku, stop cez menu Akcie	Înregistrez ecranul, oprește din meniul Acțiuni
+OCR text skopírovaný do schránky	Text OCR copiat în clipboard
+LocalSend nie je nainštalovaný	LocalSend nu este instalat
+Nerušiť prepnuté	Nu deranja comutat
+Idle zámok vypnutý	Blocare la inactivitate oprită
+Idle zámok zapnutý	Blocare la inactivitate pornită
+Lišta skrytá	Bară ascunsă
+Lišta zobrazená	Bară afișată
+Priehľadnosť vypnutá	Transparență oprită
+Priehľadnosť zapnutá	Transparență pornită
+Medzery zapnuté	Spații pornite
+Medzery vypnuté	Spații oprite
+Zaoblenie zapnuté	Rotunjire pornită
+Zaoblenie vypnuté	Rotunjire oprită
+Blur zapnutý	Estompare pornită
+Blur vypnutý	Estompare oprită
+Lišta a dock reštartované	Bară și dock repornite
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Setări: hardware (NVIDIA, codecuri, amprentă)
+Akcie: screenshot a anotácia (swappy)	Acțiuni: captură de ecran și adnotare (swappy)
+Nastavenia: všetko	Setări: toate setările
+Nastavenia: prístupnosť	Setări: accesibilitate
+Nastavenia: informácie o systéme	Setări: informații despre sistem
+Nastavenia: disky a USB	Setări: discuri și USB
+Inštaluj: IRC klient Halloy (#tucniak)	Instalează: client IRC Halloy (#tucniak)
+Balíčky: kancelária LibreOffice	Instalează pachet: birou LibreOffice
+Balíčky: kancelária OnlyOffice	Instalează pachet: birou OnlyOffice
+Balíčky: tvorba	Instalează pachet: creație
+Balíčky: hry rozšírené	Instalează pachet: jocuri extinse
+Balíčky: vývoj	Instalează pachet: dezvoltare
+Balíčky: komunikácia	Instalează pachet: comunicare
+Balíčky: virtualizácia	Instalează pachet: virtualizare
+Balíčky: vybrať balíčky	Instalează pachet: alege pachetele (bun venit)
+Balíčky: európske služby	Instalează pachet: Servicii europene
+Aplikácie ›	Aplicații ›
+Nauč sa ›	Învață ›
+Akcie ›	Acțiuni ›
+Prepínače ›	Comutatoare ›
+Vzhľad ›	Aspect ›
+Nastavenia ›	Setări ›
+Inštaluj ›	Instalează ›
+Odinštaluj ›	Elimină ›
+Aktualizuj ›	Actualizează ›
+Systém ›	Sistem ›

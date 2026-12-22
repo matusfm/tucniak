@@ -1,0 +1,150 @@
+# tucniaK. menu preklad SK -> PT, formát: slovenský text<TAB>preklad
+Aplikácie: všetky aplikácie	Aplicações: todas as aplicações
+Nauč sa: klávesové skratky (Super+K)	Aprender: atalhos de teclado (Super+K)
+Nauč sa: o tucniaK.	Aprender: sobre o tucniaK.
+Nauč sa: čo je nové	Aprender: o que há de novo
+Nauč sa: privítanie	Aprender: boas-vindas
+Nauč sa: manuál tucniaK. (web)	Aprender: manual do tucniaK. (web)
+Nauč sa: Hyprland wiki	Aprender: wiki do Hyprland
+Nauč sa: Debian wiki	Aprender: wiki do Debian
+Nauč sa: neovim ťahák	Aprender: guia rápido do neovim
+Nauč sa: Bash ťahák	Aprender: guia rápido de Bash
+Nauč sa: Tmux ťahák	Aprender: guia rápido de Tmux
+Nauč sa: komunita (Bluesky)	Aprender: comunidade (Bluesky)
+Nauč sa: režim bez stôp	Aprender: modo sem rastos
+Akcie: screenshot celej obrazovky	Ações: captura de ecrã inteiro
+Akcie: screenshot výberu	Ações: captura de uma área do ecrã
+Akcie: nahrávanie obrazovky štart/stop	Ações: gravação de ecrã iniciar/parar
+Akcie: OCR text zo screenshotu	Ações: texto OCR da captura de ecrã
+Akcie: história schránky	Ações: histórico da área de transferência
+Akcie: výber emoji	Ações: seletor de emoji
+Akcie: pripomienka	Ações: lembrete
+Akcie: pomodoro 25 minút	Ações: pomodoro de 25 minutos
+Akcie: zdieľanie súborov (LocalSend)	Ações: partilha de ficheiros (LocalSend)
+Akcie: transkódovať video	Ações: transcodificar vídeo
+Akcie: transkódovať obrázok	Ações: transcodificar imagem
+Akcie: test rýchlosti	Ações: teste de velocidade
+Prepínače: nerušiť (notifikácie)	Alternar: não incomodar (notificações)
+Prepínače: zámok pri nečinnosti	Alternar: bloqueio por inatividade
+Prepínače: skryť/zobraziť lištu	Alternar: ocultar/mostrar barra
+Prepínače: priehľadnosť okien	Alternar: transparência das janelas
+Prepínače: medzery medzi oknami	Alternar: espaços entre janelas
+Prepínače: nočné svetlo	Alternar: luz noturna
+Vzhľad: téma Navy a mint	Estilo: tema Navy e menta
+Vzhľad: téma Svetlá	Estilo: tema Claro
+Vzhľad: téma Tokyo Night	Estilo: tema Tokyo Night
+Vzhľad: téma Teplá	Estilo: tema Quente
+Vzhľad: téma Gruvbox	Estilo: tema Gruvbox
+Vzhľad: téma Catppuccin	Estilo: tema Catppuccin
+Vzhľad: téma Nord	Estilo: tema Nord
+Vzhľad: téma Dracula	Estilo: tema Dracula
+Vzhľad: pozadie Mint bodky	Estilo: papel de parede Pontos menta
+Vzhľad: pozadie Vlny	Estilo: papel de parede Ondas
+Vzhľad: pozadie Horizont	Estilo: papel de parede Horizonte
+Vzhľad: pozadie Kruhy	Estilo: papel de parede Círculos
+Vzhľad: pozadie Šachovnica	Estilo: papel de parede Tabuleiro de xadrez
+Vzhľad: pozadie Hory	Estilo: papel de parede Montanhas
+Vzhľad: pozadie Konfety	Estilo: papel de parede Confetes
+Vzhľad: pozadie Dážď	Estilo: papel de parede Chuva
+Vzhľad: pozadie Nápis	Estilo: papel de parede Letras
+Vzhľad: pozadie Schody	Estilo: papel de parede Escadas
+Vzhľad: font terminálu	Estilo: tipo de letra do terminal
+Vzhľad: lišta hore/dole	Estilo: barra em cima/baixo
+Vzhľad: zaoblenie okien	Estilo: arredondamento das janelas
+Vzhľad: rozmazanie	Estilo: desfocagem
+Vzhľad: šetrič obrazovky	Estilo: proteção de ecrã
+Nastavenia: sieť	Definições: rede
+Nastavenia: zvuk	Definições: som
+Nastavenia: Bluetooth	Definições: Bluetooth
+Nastavenia: displej a monitory	Definições: ecrã e monitores
+Nastavenia: klávesnica, myš a touchpad	Definições: teclado, rato e touchpad
+Nastavenia: predvolené aplikácie	Definições: aplicações predefinidas
+Nastavenia: jazyk (slovenčina / English)	Definições: idioma (slovenčina / English)
+Nastavenia: firewall	Definições: firewall
+Nastavenia: upraviť konfigy	Definições: editar configurações
+Nastavenia: editovať klávesové skratky	Definições: editar atalhos de teclado
+Nastavenia: časové pásmo	Definições: fuso horário
+Nastavenia: používateľ a heslo	Definições: utilizador e palavra-passe
+Nastavenia: reset konfigov tucniaK.	Definições: repor configurações do tucniaK.
+Inštaluj: nainštalovať balík	Instalar: instalar um pacote
+Inštaluj: TUI aplikácie	Instalar: aplicações TUI
+Inštaluj: Docker a služby	Instalar: Docker e serviços
+Inštaluj: vývojárske nástroje	Instalar: ferramentas de desenvolvimento
+Inštaluj: hry (Steam)	Instalar: jogos
+Nauč sa: zdroje balíkov (Debian)	Aprender: fontes de pacotes (Debian)
+Nauč sa: Windows aplikácie a .exe	Aprender: aplicações Windows e .exe
+Nastavenia: napájanie a batéria	Definições: energia e bateria
+Nastavenia: tlačiareň a skener	Definições: impressora e digitalizador
+Inštaluj: Windows aplikácie (Bottles)	Instalar: aplicações Windows (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Instalar: multimédia (vídeo, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Instalar: escritório (documentos Office)
+Inštaluj: prehliadač	Instalar: navegador
+Inštaluj: editor a terminál	Instalar: editor e terminal
+Inštaluj: pridať webovú appku	Instalar: adicionar uma aplicação web
+Inštaluj: Tor Browser (voliteľné)	Instalar: Tor Browser (opcional)
+AI: Claude Code	Instalar AI: Claude Code
+AI: Codex	Instalar AI: Codex
+AI: Gemini CLI	Instalar AI: Gemini CLI
+AI: webová appka ChatGPT	Instalar AI: aplicação web ChatGPT
+AI: webová appka Claude	Instalar AI: aplicação web Claude
+Odinštaluj: odinštalovať balík	Remover: desinstalar um pacote
+Odinštaluj: odstrániť webovú appku	Remover: remover uma aplicação web
+Odinštaluj: odinštalovať prehliadač	Remover: desinstalar um navegador
+Odinštaluj: vyčistiť systém	Remover: limpar o sistema (autoremove e cache)
+Aktualizuj: aktualizovať systém	Atualizar: atualizar o sistema
+Aktualizuj: firmware (fwupd)	Atualizar: firmware (fwupd)
+Aktualizuj: synchronizovať čas	Atualizar: sincronizar a hora
+Aktualizuj: zmeniť heslo	Atualizar: alterar palavra-passe
+Aktualizuj: reštartovať služby a lištu	Atualizar: reiniciar serviços e barra
+Aktualizuj: migrácia a záloha konfigov	Atualizar: migração e cópia de segurança das configurações
+Systém: zamknúť	Sistema: bloquear
+Systém: šetrič obrazovky	Sistema: proteção de ecrã
+Systém: uspanie	Sistema: suspender
+Systém: hibernácia	Sistema: hibernar
+Systém: odhlásiť	Sistema: terminar sessão
+Systém: reštartovať	Sistema: reiniciar
+Systém: vypnúť	Sistema: desligar
+Nahrávanie uložené do ~/Videos	Gravação guardada em ~/Videos
+Nahrávam obrazovku, stop cez menu Akcie	A gravar o ecrã, parar no menu Ações
+OCR text skopírovaný do schránky	Texto OCR copiado para a área de transferência
+LocalSend nie je nainštalovaný	O LocalSend não está instalado
+Nerušiť prepnuté	Não incomodar alternado
+Idle zámok vypnutý	Bloqueio por inatividade desligado
+Idle zámok zapnutý	Bloqueio por inatividade ligado
+Lišta skrytá	Barra oculta
+Lišta zobrazená	Barra visível
+Priehľadnosť vypnutá	Transparência desligada
+Priehľadnosť zapnutá	Transparência ligada
+Medzery zapnuté	Espaços ligados
+Medzery vypnuté	Espaços desligados
+Zaoblenie zapnuté	Arredondamento ligado
+Zaoblenie vypnuté	Arredondamento desligado
+Blur zapnutý	Desfocagem ligada
+Blur vypnutý	Desfocagem desligada
+Lišta a dock reštartované	Barra e dock reiniciadas
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Definições: hardware (NVIDIA, codecs, impressão digital)
+Akcie: screenshot a anotácia (swappy)	Ações: captura de ecrã e anotação (swappy)
+Nastavenia: všetko	Definições: todas as definições
+Nastavenia: prístupnosť	Definições: acessibilidade
+Nastavenia: informácie o systéme	Definições: informações do sistema
+Nastavenia: disky a USB	Definições: discos e USB
+Inštaluj: IRC klient Halloy (#tucniak)	Instalar: cliente IRC Halloy (#tucniak)
+Balíčky: kancelária LibreOffice	Instalar pacote: escritório LibreOffice
+Balíčky: kancelária OnlyOffice	Instalar pacote: escritório OnlyOffice
+Balíčky: tvorba	Instalar pacote: criação
+Balíčky: hry rozšírené	Instalar pacote: jogos extra
+Balíčky: vývoj	Instalar pacote: desenvolvimento
+Balíčky: komunikácia	Instalar pacote: comunicação
+Balíčky: virtualizácia	Instalar pacote: virtualização
+Balíčky: vybrať balíčky	Instalar pacote: escolher pacotes (boas-vindas)
+Balíčky: európske služby	Instalar pacote: Serviços europeus
+Aplikácie ›	Aplicações ›
+Nauč sa ›	Aprender ›
+Akcie ›	Ações ›
+Prepínače ›	Alternar ›
+Vzhľad ›	Estilo ›
+Nastavenia ›	Definições ›
+Inštaluj ›	Instalar ›
+Odinštaluj ›	Remover ›
+Aktualizuj ›	Atualizar ›
+Systém ›	Sistema ›

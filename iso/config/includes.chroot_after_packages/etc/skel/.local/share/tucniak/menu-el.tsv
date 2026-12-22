@@ -1,0 +1,150 @@
+# tucniaK. menu preklad SK -> EL, formát: slovenský text<TAB>preklad
+Aplikácie: všetky aplikácie	Εφαρμογές: όλες οι εφαρμογές
+Nauč sa: klávesové skratky (Super+K)	Μάθε: συντομεύσεις πληκτρολογίου (Super+K)
+Nauč sa: o tucniaK.	Μάθε: σχετικά με το tucniaK.
+Nauč sa: čo je nové	Μάθε: τι νέο υπάρχει
+Nauč sa: privítanie	Μάθε: καλωσόρισμα
+Nauč sa: manuál tucniaK. (web)	Μάθε: εγχειρίδιο tucniaK. (web)
+Nauč sa: Hyprland wiki	Μάθε: wiki Hyprland
+Nauč sa: Debian wiki	Μάθε: wiki Debian
+Nauč sa: neovim ťahák	Μάθε: σκονάκι neovim
+Nauč sa: Bash ťahák	Μάθε: σκονάκι Bash
+Nauč sa: Tmux ťahák	Μάθε: σκονάκι Tmux
+Nauč sa: komunita (Bluesky)	Μάθε: κοινότητα (Bluesky)
+Nauč sa: režim bez stôp	Μάθε: λειτουργία χωρίς ίχνη
+Akcie: screenshot celej obrazovky	Ενέργειες: στιγμιότυπο ολόκληρης οθόνης
+Akcie: screenshot výberu	Ενέργειες: στιγμιότυπο περιοχής
+Akcie: nahrávanie obrazovky štart/stop	Ενέργειες: εγγραφή οθόνης έναρξη/διακοπή
+Akcie: OCR text zo screenshotu	Ενέργειες: κείμενο OCR από στιγμιότυπο
+Akcie: história schránky	Ενέργειες: ιστορικό προχείρου
+Akcie: výber emoji	Ενέργειες: επιλογέας emoji
+Akcie: pripomienka	Ενέργειες: υπενθύμιση
+Akcie: pomodoro 25 minút	Ενέργειες: pomodoro 25 λεπτά
+Akcie: zdieľanie súborov (LocalSend)	Ενέργειες: κοινή χρήση αρχείων (LocalSend)
+Akcie: transkódovať video	Ενέργειες: μετακωδικοποίηση βίντεο
+Akcie: transkódovať obrázok	Ενέργειες: μετακωδικοποίηση εικόνας
+Akcie: test rýchlosti	Ενέργειες: δοκιμή ταχύτητας
+Prepínače: nerušiť (notifikácie)	Διακόπτες: μην ενοχλείτε (ειδοποιήσεις)
+Prepínače: zámok pri nečinnosti	Διακόπτες: κλείδωμα οθόνης σε αδράνεια
+Prepínače: skryť/zobraziť lištu	Διακόπτες: απόκρυψη/εμφάνιση μπάρας
+Prepínače: priehľadnosť okien	Διακόπτες: διαφάνεια παραθύρων
+Prepínače: medzery medzi oknami	Διακόπτες: κενά μεταξύ παραθύρων
+Prepínače: nočné svetlo	Διακόπτες: νυχτερινό φως
+Vzhľad: téma Navy a mint	Εμφάνιση: θέμα Σκούρο μπλε και μέντα
+Vzhľad: téma Svetlá	Εμφάνιση: θέμα Ανοιχτόχρωμο
+Vzhľad: téma Tokyo Night	Εμφάνιση: θέμα Tokyo Night
+Vzhľad: téma Teplá	Εμφάνιση: θέμα Ζεστό
+Vzhľad: téma Gruvbox	Εμφάνιση: θέμα Gruvbox
+Vzhľad: téma Catppuccin	Εμφάνιση: θέμα Catppuccin
+Vzhľad: téma Nord	Εμφάνιση: θέμα Nord
+Vzhľad: téma Dracula	Εμφάνιση: θέμα Dracula
+Vzhľad: pozadie Mint bodky	Εμφάνιση: ταπετσαρία Τελείες μέντας
+Vzhľad: pozadie Vlny	Εμφάνιση: ταπετσαρία Κύματα
+Vzhľad: pozadie Horizont	Εμφάνιση: ταπετσαρία Ορίζοντας
+Vzhľad: pozadie Kruhy	Εμφάνιση: ταπετσαρία Κύκλοι
+Vzhľad: pozadie Šachovnica	Εμφάνιση: ταπετσαρία Σκακιέρα
+Vzhľad: pozadie Hory	Εμφάνιση: ταπετσαρία Βουνά
+Vzhľad: pozadie Konfety	Εμφάνιση: ταπετσαρία Κομφετί
+Vzhľad: pozadie Dážď	Εμφάνιση: ταπετσαρία Βροχή
+Vzhľad: pozadie Nápis	Εμφάνιση: ταπετσαρία Επιγραφή
+Vzhľad: pozadie Schody	Εμφάνιση: ταπετσαρία Σκάλες
+Vzhľad: font terminálu	Εμφάνιση: γραμματοσειρά τερματικού
+Vzhľad: lišta hore/dole	Εμφάνιση: μπάρα πάνω/κάτω
+Vzhľad: zaoblenie okien	Εμφάνιση: στρογγύλεμα παραθύρων
+Vzhľad: rozmazanie	Εμφάνιση: θόλωμα
+Vzhľad: šetrič obrazovky	Εμφάνιση: προφύλαξη οθόνης
+Nastavenia: sieť	Ρυθμίσεις: δίκτυο
+Nastavenia: zvuk	Ρυθμίσεις: ήχος
+Nastavenia: Bluetooth	Ρυθμίσεις: Bluetooth
+Nastavenia: displej a monitory	Ρυθμίσεις: οθόνη και μόνιτορ
+Nastavenia: klávesnica, myš a touchpad	Ρυθμίσεις: πληκτρολόγιο, ποντίκι και επιφάνεια αφής
+Nastavenia: predvolené aplikácie	Ρυθμίσεις: προεπιλεγμένες εφαρμογές
+Nastavenia: jazyk (slovenčina / English)	Ρυθμίσεις: γλώσσα (slovenčina / English)
+Nastavenia: firewall	Ρυθμίσεις: τείχος προστασίας
+Nastavenia: upraviť konfigy	Ρυθμίσεις: επεξεργασία αρχείων ρυθμίσεων
+Nastavenia: editovať klávesové skratky	Ρυθμίσεις: επεξεργασία συντομεύσεων πληκτρολογίου
+Nastavenia: časové pásmo	Ρυθμίσεις: ζώνη ώρας
+Nastavenia: používateľ a heslo	Ρυθμίσεις: χρήστης και κωδικός πρόσβασης
+Nastavenia: reset konfigov tucniaK.	Ρυθμίσεις: επαναφορά ρυθμίσεων tucniaK.
+Inštaluj: nainštalovať balík	Εγκατέστησε: εγκατάσταση πακέτου
+Inštaluj: TUI aplikácie	Εγκατέστησε: εφαρμογές TUI
+Inštaluj: Docker a služby	Εγκατέστησε: Docker και υπηρεσίες
+Inštaluj: vývojárske nástroje	Εγκατέστησε: εργαλεία προγραμματιστών
+Inštaluj: hry (Steam)	Εγκατέστησε: παιχνίδια
+Nauč sa: zdroje balíkov (Debian)	Μάθε: πηγές πακέτων (Debian)
+Nauč sa: Windows aplikácie a .exe	Μάθε: εφαρμογές Windows και .exe
+Nastavenia: napájanie a batéria	Ρυθμίσεις: ενέργεια και μπαταρία
+Nastavenia: tlačiareň a skener	Ρυθμίσεις: εκτυπωτής και σαρωτής
+Inštaluj: Windows aplikácie (Bottles)	Εγκατέστησε: εφαρμογές Windows (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Εγκατέστησε: πολυμέσα (βίντεο, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Εγκατέστησε: γραφείο (έγγραφα Office)
+Inštaluj: prehliadač	Εγκατέστησε: πρόγραμμα περιήγησης
+Inštaluj: editor a terminál	Εγκατέστησε: επεξεργαστής και τερματικό
+Inštaluj: pridať webovú appku	Εγκατέστησε: προσθήκη εφαρμογής web
+Inštaluj: Tor Browser (voliteľné)	Εγκατέστησε: Tor Browser (προαιρετικό)
+AI: Claude Code	ΤΝ: Claude Code
+AI: Codex	ΤΝ: Codex
+AI: Gemini CLI	ΤΝ: Gemini CLI
+AI: webová appka ChatGPT	ΤΝ: εφαρμογή web ChatGPT
+AI: webová appka Claude	ΤΝ: εφαρμογή web Claude
+Odinštaluj: odinštalovať balík	Αφαίρεσε: απεγκατάσταση πακέτου
+Odinštaluj: odstrániť webovú appku	Αφαίρεσε: αφαίρεση εφαρμογής web
+Odinštaluj: odinštalovať prehliadač	Αφαίρεσε: απεγκατάσταση προγράμματος περιήγησης
+Odinštaluj: vyčistiť systém	Αφαίρεσε: καθαρισμός συστήματος (autoremove και cache)
+Aktualizuj: aktualizovať systém	Ενημέρωσε: ενημέρωση συστήματος
+Aktualizuj: firmware (fwupd)	Ενημέρωσε: υλικολογισμικό (fwupd)
+Aktualizuj: synchronizovať čas	Ενημέρωσε: συγχρονισμός ώρας
+Aktualizuj: zmeniť heslo	Ενημέρωσε: αλλαγή κωδικού πρόσβασης
+Aktualizuj: reštartovať služby a lištu	Ενημέρωσε: επανεκκίνηση υπηρεσιών και μπάρας
+Aktualizuj: migrácia a záloha konfigov	Ενημέρωσε: μετεγκατάσταση και αντίγραφο ασφαλείας ρυθμίσεων
+Systém: zamknúť	Σύστημα: κλείδωμα
+Systém: šetrič obrazovky	Σύστημα: προφύλαξη οθόνης
+Systém: uspanie	Σύστημα: αναστολή
+Systém: hibernácia	Σύστημα: αδρανοποίηση
+Systém: odhlásiť	Σύστημα: αποσύνδεση
+Systém: reštartovať	Σύστημα: επανεκκίνηση
+Systém: vypnúť	Σύστημα: τερματισμός
+Nahrávanie uložené do ~/Videos	Η εγγραφή αποθηκεύτηκε στο ~/Videos
+Nahrávam obrazovku, stop cez menu Akcie	Γίνεται εγγραφή οθόνης, διακοπή από το μενού Ενέργειες
+OCR text skopírovaný do schránky	Το κείμενο OCR αντιγράφηκε στο πρόχειρο
+LocalSend nie je nainštalovaný	Το LocalSend δεν είναι εγκατεστημένο
+Nerušiť prepnuté	Η λειτουργία μην ενοχλείτε άλλαξε
+Idle zámok vypnutý	Κλείδωμα αδράνειας απενεργοποιημένο
+Idle zámok zapnutý	Κλείδωμα αδράνειας ενεργοποιημένο
+Lišta skrytá	Η μπάρα αποκρύφτηκε
+Lišta zobrazená	Η μπάρα εμφανίστηκε
+Priehľadnosť vypnutá	Διαφάνεια απενεργοποιημένη
+Priehľadnosť zapnutá	Διαφάνεια ενεργοποιημένη
+Medzery zapnuté	Κενά ενεργοποιημένα
+Medzery vypnuté	Κενά απενεργοποιημένα
+Zaoblenie zapnuté	Στρογγύλεμα ενεργοποιημένο
+Zaoblenie vypnuté	Στρογγύλεμα απενεργοποιημένο
+Blur zapnutý	Θόλωμα ενεργοποιημένο
+Blur vypnutý	Θόλωμα απενεργοποιημένο
+Lišta a dock reštartované	Η μπάρα και το dock επανεκκινήθηκαν
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Ρυθμίσεις: υλικό (NVIDIA, κωδικοποιητές, δακτυλικό αποτύπωμα)
+Akcie: screenshot a anotácia (swappy)	Ενέργειες: στιγμιότυπο και σχολιασμός (swappy)
+Nastavenia: všetko	Ρυθμίσεις: όλες οι ρυθμίσεις
+Nastavenia: prístupnosť	Ρυθμίσεις: προσβασιμότητα
+Nastavenia: informácie o systéme	Ρυθμίσεις: πληροφορίες συστήματος
+Nastavenia: disky a USB	Ρυθμίσεις: δίσκοι και USB
+Inštaluj: IRC klient Halloy (#tucniak)	Εγκατέστησε: πελάτης IRC Halloy (#tucniak)
+Balíčky: kancelária LibreOffice	Πακέτα: γραφείο LibreOffice
+Balíčky: kancelária OnlyOffice	Πακέτα: γραφείο OnlyOffice
+Balíčky: tvorba	Πακέτα: δημιουργία
+Balíčky: hry rozšírené	Πακέτα: εκτεταμένα παιχνίδια
+Balíčky: vývoj	Πακέτα: ανάπτυξη
+Balíčky: komunikácia	Πακέτα: επικοινωνία
+Balíčky: virtualizácia	Πακέτα: εικονικοποίηση
+Balíčky: vybrať balíčky	Πακέτα: επιλογή πακέτων (καλωσόρισμα)
+Balíčky: európske služby	Πακέτα: Ευρωπαϊκές υπηρεσίες
+Aplikácie ›	Εφαρμογές ›
+Nauč sa ›	Μάθε ›
+Akcie ›	Ενέργειες ›
+Prepínače ›	Διακόπτες ›
+Vzhľad ›	Εμφάνιση ›
+Nastavenia ›	Ρυθμίσεις ›
+Inštaluj ›	Εγκατέστησε ›
+Odinštaluj ›	Αφαίρεσε ›
+Aktualizuj ›	Ενημέρωσε ›
+Systém ›	Σύστημα ›

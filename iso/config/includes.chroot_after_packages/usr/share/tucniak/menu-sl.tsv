@@ -1,0 +1,150 @@
+# tucniaK. menu preklad SK -> SL, formát: slovenský text<TAB>preklad
+Aplikácie: všetky aplikácie	Aplikacije: vse aplikacije
+Nauč sa: klávesové skratky (Super+K)	Nauči se: bližnjice na tipkovnici (Super+K)
+Nauč sa: o tucniaK.	Nauči se: o tucniaK.
+Nauč sa: čo je nové	Nauči se: kaj je novega
+Nauč sa: privítanie	Nauči se: dobrodošlica
+Nauč sa: manuál tucniaK. (web)	Nauči se: priročnik za tucniaK. (splet)
+Nauč sa: Hyprland wiki	Nauči se: Hyprland wiki
+Nauč sa: Debian wiki	Nauči se: Debian wiki
+Nauč sa: neovim ťahák	Nauči se: plonkec za neovim
+Nauč sa: Bash ťahák	Nauči se: plonkec za Bash
+Nauč sa: Tmux ťahák	Nauči se: plonkec za Tmux
+Nauč sa: komunita (Bluesky)	Nauči se: skupnost (Bluesky)
+Nauč sa: režim bez stôp	Nauči se: način brez sledi
+Akcie: screenshot celej obrazovky	Sproži: posnetek celotnega zaslona
+Akcie: screenshot výberu	Sproži: posnetek območja
+Akcie: nahrávanie obrazovky štart/stop	Sproži: snemanje zaslona začetek/konec
+Akcie: OCR text zo screenshotu	Sproži: OCR besedilo s posnetka zaslona
+Akcie: história schránky	Sproži: zgodovina odložišča
+Akcie: výber emoji	Sproži: izbirnik emojijev
+Akcie: pripomienka	Sproži: opomnik
+Akcie: pomodoro 25 minút	Sproži: pomodoro 25 minut
+Akcie: zdieľanie súborov (LocalSend)	Sproži: deljenje datotek (LocalSend)
+Akcie: transkódovať video	Sproži: pretvori video
+Akcie: transkódovať obrázok	Sproži: pretvori sliko
+Akcie: test rýchlosti	Sproži: test hitrosti
+Prepínače: nerušiť (notifikácie)	Preklopi: ne moti (obvestila)
+Prepínače: zámok pri nečinnosti	Preklopi: zaklep zaslona ob nedejavnosti
+Prepínače: skryť/zobraziť lištu	Preklopi: skrij/prikaži vrstico
+Prepínače: priehľadnosť okien	Preklopi: prosojnost oken
+Prepínače: medzery medzi oknami	Preklopi: razmiki med okni
+Prepínače: nočné svetlo	Preklopi: nočna svetloba
+Vzhľad: téma Navy a mint	Videz: tema Navy in mint
+Vzhľad: téma Svetlá	Videz: tema Svetla
+Vzhľad: téma Tokyo Night	Videz: tema Tokyo Night
+Vzhľad: téma Teplá	Videz: tema Topla
+Vzhľad: téma Gruvbox	Videz: tema Gruvbox
+Vzhľad: téma Catppuccin	Videz: tema Catppuccin
+Vzhľad: téma Nord	Videz: tema Nord
+Vzhľad: téma Dracula	Videz: tema Dracula
+Vzhľad: pozadie Mint bodky	Videz: ozadje Mint pike
+Vzhľad: pozadie Vlny	Videz: ozadje Valovi
+Vzhľad: pozadie Horizont	Videz: ozadje Obzorje
+Vzhľad: pozadie Kruhy	Videz: ozadje Krogi
+Vzhľad: pozadie Šachovnica	Videz: ozadje Šahovnica
+Vzhľad: pozadie Hory	Videz: ozadje Gore
+Vzhľad: pozadie Konfety	Videz: ozadje Konfeti
+Vzhľad: pozadie Dážď	Videz: ozadje Dež
+Vzhľad: pozadie Nápis	Videz: ozadje Napis
+Vzhľad: pozadie Schody	Videz: ozadje Stopnice
+Vzhľad: font terminálu	Videz: pisava terminala
+Vzhľad: lišta hore/dole	Videz: vrstica zgoraj/spodaj
+Vzhľad: zaoblenie okien	Videz: zaobljenost oken
+Vzhľad: rozmazanie	Videz: zameglitev
+Vzhľad: šetrič obrazovky	Videz: ohranjevalnik zaslona
+Nastavenia: sieť	Nastavitve: omrežje
+Nastavenia: zvuk	Nastavitve: zvok
+Nastavenia: Bluetooth	Nastavitve: Bluetooth
+Nastavenia: displej a monitory	Nastavitve: zaslon in monitorji
+Nastavenia: klávesnica, myš a touchpad	Nastavitve: tipkovnica, miška in sledilna ploščica
+Nastavenia: predvolené aplikácie	Nastavitve: privzete aplikacije
+Nastavenia: jazyk (slovenčina / English)	Nastavitve: jezik (slovenčina / English)
+Nastavenia: firewall	Nastavitve: požarni zid
+Nastavenia: upraviť konfigy	Nastavitve: uredi konfiguracije
+Nastavenia: editovať klávesové skratky	Nastavitve: uredi bližnjice na tipkovnici
+Nastavenia: časové pásmo	Nastavitve: časovni pas
+Nastavenia: používateľ a heslo	Nastavitve: uporabnik in geslo
+Nastavenia: reset konfigov tucniaK.	Nastavitve: ponastavi konfiguracije tucniaK.
+Inštaluj: nainštalovať balík	Namesti: namesti paket
+Inštaluj: TUI aplikácie	Namesti: aplikacije TUI
+Inštaluj: Docker a služby	Namesti: Docker in storitve
+Inštaluj: vývojárske nástroje	Namesti: razvijalska orodja
+Inštaluj: hry (Steam)	Namesti: igre
+Nauč sa: zdroje balíkov (Debian)	Nauči se: viri paketov (Debian)
+Nauč sa: Windows aplikácie a .exe	Nauči se: aplikacije za Windows in .exe
+Nastavenia: napájanie a batéria	Nastavitve: napajanje in baterija
+Nastavenia: tlačiareň a skener	Nastavitve: tiskalnik in optični bralnik
+Inštaluj: Windows aplikácie (Bottles)	Namesti: aplikacije za Windows (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Namesti: večpredstavnost (video, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Namesti: pisarna (dokumenti Office)
+Inštaluj: prehliadač	Namesti: brskalnik
+Inštaluj: editor a terminál	Namesti: urejevalnik in terminal
+Inštaluj: pridať webovú appku	Namesti: dodaj spletno aplikacijo
+Inštaluj: Tor Browser (voliteľné)	Namesti: Tor Browser (izbirno)
+AI: Claude Code	Namesti UI: Claude Code
+AI: Codex	Namesti UI: Codex
+AI: Gemini CLI	Namesti UI: Gemini CLI
+AI: webová appka ChatGPT	Namesti UI: spletna aplikacija ChatGPT
+AI: webová appka Claude	Namesti UI: spletna aplikacija Claude
+Odinštaluj: odinštalovať balík	Odstrani: odstrani paket
+Odinštaluj: odstrániť webovú appku	Odstrani: odstrani spletno aplikacijo
+Odinštaluj: odinštalovať prehliadač	Odstrani: odstrani brskalnik
+Odinštaluj: vyčistiť systém	Odstrani: počisti sistem (samodejna odstranitev in predpomnilnik)
+Aktualizuj: aktualizovať systém	Posodobi: posodobi sistem
+Aktualizuj: firmware (fwupd)	Posodobi: vdelana programska oprema (fwupd)
+Aktualizuj: synchronizovať čas	Posodobi: sinhroniziraj čas
+Aktualizuj: zmeniť heslo	Posodobi: spremeni geslo
+Aktualizuj: reštartovať služby a lištu	Posodobi: znova zaženi storitve in vrstico
+Aktualizuj: migrácia a záloha konfigov	Posodobi: selitev in varnostna kopija konfiguracij
+Systém: zamknúť	Sistem: zakleni
+Systém: šetrič obrazovky	Sistem: ohranjevalnik zaslona
+Systém: uspanie	Sistem: spanje
+Systém: hibernácia	Sistem: mirovanje
+Systém: odhlásiť	Sistem: odjava
+Systém: reštartovať	Sistem: ponovni zagon
+Systém: vypnúť	Sistem: izklop
+Nahrávanie uložené do ~/Videos	Snemanje shranjeno v ~/Videos
+Nahrávam obrazovku, stop cez menu Akcie	Snemam zaslon, ustavi prek menija Sproži
+OCR text skopírovaný do schránky	Besedilo OCR kopirano v odložišče
+LocalSend nie je nainštalovaný	LocalSend ni nameščen
+Nerušiť prepnuté	Preklopljeno: ne moti
+Idle zámok vypnutý	Zaklep ob nedejavnosti izklopljen
+Idle zámok zapnutý	Zaklep ob nedejavnosti vklopljen
+Lišta skrytá	Vrstica skrita
+Lišta zobrazená	Vrstica prikazana
+Priehľadnosť vypnutá	Prosojnost izklopljena
+Priehľadnosť zapnutá	Prosojnost vklopljena
+Medzery zapnuté	Razmiki vklopljeni
+Medzery vypnuté	Razmiki izklopljeni
+Zaoblenie zapnuté	Zaobljenost vklopljena
+Zaoblenie vypnuté	Zaobljenost izklopljena
+Blur zapnutý	Zameglitev vklopljena
+Blur vypnutý	Zameglitev izklopljena
+Lišta a dock reštartované	Vrstica in dock znova zagnana
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Nastavitve: strojna oprema (NVIDIA, kodeki, prstni odtis)
+Akcie: screenshot a anotácia (swappy)	Sproži: posnetek zaslona in opombe (swappy)
+Nastavenia: všetko	Nastavitve: nastavitve (vse)
+Nastavenia: prístupnosť	Nastavitve: dostopnost
+Nastavenia: informácie o systéme	Nastavitve: podatki o sistemu
+Nastavenia: disky a USB	Nastavitve: diski in USB
+Inštaluj: IRC klient Halloy (#tucniak)	Namesti: odjemalec IRC Halloy (#tucniak)
+Balíčky: kancelária LibreOffice	Namesti sveženj: pisarna LibreOffice
+Balíčky: kancelária OnlyOffice	Namesti sveženj: pisarna OnlyOffice
+Balíčky: tvorba	Namesti sveženj: ustvarjanje
+Balíčky: hry rozšírené	Namesti sveženj: razširjene igre
+Balíčky: vývoj	Namesti sveženj: razvoj
+Balíčky: komunikácia	Namesti sveženj: komunikacija
+Balíčky: virtualizácia	Namesti sveženj: virtualizacija
+Balíčky: vybrať balíčky	Namesti sveženj: izberi svežnje (dobrodošlica)
+Balíčky: európske služby	Namesti sveženj: Evropske storitve
+Aplikácie ›	Aplikacije ›
+Nauč sa ›	Nauči se ›
+Akcie ›	Sproži ›
+Prepínače ›	Preklopi ›
+Vzhľad ›	Videz ›
+Nastavenia ›	Nastavitve ›
+Inštaluj ›	Namesti ›
+Odinštaluj ›	Odstrani ›
+Aktualizuj ›	Posodobi ›
+Systém ›	Sistem ›

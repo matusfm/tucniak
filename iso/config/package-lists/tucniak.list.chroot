@@ -237,6 +237,14 @@ hunspell-uk
 hunspell-fr
 hunspell-es
 hunspell-it
+hunspell-nl
+hunspell-pt-pt
+hunspell-ro
+hunspell-hr
+hunspell-sl
+hunspell-bg
+hunspell-sr
+hunspell-el
 ripgrep
 fd-find
 bat

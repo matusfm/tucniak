@@ -194,6 +194,198 @@ Super+Shift+E  esci
 Super+clic sinistro  sposta finestra
 Super+clic destro  ridimensiona finestra
 EOF
+nl) PROMPT="Sneltoetsen"; cat <<'EOF' ;;
+Super+Enter  terminal (foot)
+Super+Space  applicatiestarter
+Super  tucniaK.-menu
+Super+K  dit spiekbriefje
+Super+B  Brave Origin
+Super+E  bestanden (Thunar)
+Super+C  VSCodium
+Super+Q  venster sluiten
+Super+F  volledig scherm
+Super+V  zwevend venster
+Super+Shift+V  klembordgeschiedenis
+Super+Ctrl+E  emoji-kiezer
+Super+Shift+N  nachtlicht
+Super+L  scherm vergrendelen
+Super+1..5  werkruimten
+Super+Shift+1..5  venster naar werkruimte verplaatsen
+Super+pijltjestoetsen  focus verplaatsen
+Print  schermafbeelding van heel scherm
+Super+Shift+S  schermafbeelding van gebied
+Super+Shift+E  afmelden
+Super+linkermuisknop  venster verplaatsen
+Super+rechtermuisknop  vensterformaat aanpassen
+EOF
+pt) PROMPT="Atalhos"; cat <<'EOF' ;;
+Super+Enter  terminal (foot)
+Super+Space  lançador de aplicações
+Super  menu do tucniaK.
+Super+K  este guia rápido
+Super+B  Brave Origin
+Super+E  ficheiros (Thunar)
+Super+C  VSCodium
+Super+Q  fechar janela
+Super+F  ecrã inteiro
+Super+V  janela flutuante
+Super+Shift+V  histórico da área de transferência
+Super+Ctrl+E  seletor de emoji
+Super+Shift+N  luz noturna
+Super+L  bloquear ecrã
+Super+1..5  espaços de trabalho
+Super+Shift+1..5  mover janela para espaço de trabalho
+Super+setas  mover o foco
+Print  captura de ecrã inteiro
+Super+Shift+S  captura de uma área
+Super+Shift+E  terminar sessão
+Super+botão esquerdo do rato  mover janela
+Super+botão direito do rato  redimensionar janela
+EOF
+ro) PROMPT="Scurtături"; cat <<'EOF' ;;
+Super+Enter  terminal (foot)
+Super+Space  lansator de aplicații
+Super  meniul tucniaK.
+Super+K  acest ghid rapid
+Super+B  Brave Origin
+Super+E  fișiere (Thunar)
+Super+C  VSCodium
+Super+Q  închide fereastra
+Super+F  ecran complet
+Super+V  fereastră flotantă
+Super+Shift+V  istoric clipboard
+Super+Ctrl+E  selector de emoji
+Super+Shift+N  lumină de noapte
+Super+L  blochează ecranul
+Super+1..5  spații de lucru
+Super+Shift+1..5  mută fereastra în spațiul de lucru
+Super+săgeți  mută focalizarea
+Print  captură de ecran întreagă
+Super+Shift+S  captură de ecran a zonei
+Super+Shift+E  deconectare
+Super+buton stânga mouse  mută fereastra
+Super+buton dreapta mouse  redimensionează fereastra
+EOF
+hr) PROMPT="Prečaci"; cat <<'EOF' ;;
+Super+Enter  terminal (foot)
+Super+Space  pokretač aplikacija
+Super  izbornik tucniaK.
+Super+K  ovaj brzi vodič
+Super+B  Brave Origin
+Super+E  datoteke (Thunar)
+Super+C  VSCodium
+Super+Q  zatvori prozor
+Super+F  cijeli zaslon
+Super+V  plutajući prozor
+Super+Shift+V  povijest međuspremnika
+Super+Ctrl+E  odabir emojija
+Super+Shift+N  noćno svjetlo
+Super+L  zaključaj zaslon
+Super+1..5  radni prostori
+Super+Shift+1..5  premjesti prozor na radni prostor
+Super+strelice  premjesti fokus
+Print  snimka cijelog zaslona
+Super+Shift+S  snimka područja zaslona
+Super+Shift+E  odjava
+Super+lijeva tipka miša  premjesti prozor
+Super+desna tipka miša  promijeni veličinu prozora
+EOF
+sl) PROMPT="Bližnjice"; cat <<'EOF' ;;
+Super+Enter  terminal (foot)
+Super+Space  zaganjalnik aplikacij
+Super  meni tucniaK.
+Super+K  ta plonkec
+Super+B  Brave Origin
+Super+E  datoteke (Thunar)
+Super+C  VSCodium
+Super+Q  zapri okno
+Super+F  celozaslonski način
+Super+V  plavajoče okno
+Super+Shift+V  zgodovina odložišča
+Super+Ctrl+E  izbirnik emojijev
+Super+Shift+N  nočna svetloba
+Super+L  zakleni zaslon
+Super+1..5  delovne površine
+Super+Shift+1..5  premakni okno na delovno površino
+Super+puščice  premakni fokus
+Print  posnetek celotnega zaslona
+Super+Shift+S  posnetek območja
+Super+Shift+E  odjava
+Super+levi klik miške  premakni okno
+Super+desni klik miške  spremeni velikost okna
+EOF
+bg) PROMPT="Клавишни комбинации"; cat <<'EOF' ;;
+Super+Enter  терминал (foot)
+Super+Space  стартер на приложения
+Super  меню tucniaK.
+Super+K  този пищов
+Super+B  Brave Origin
+Super+E  файлове (Thunar)
+Super+C  VSCodium
+Super+Q  затвори прозореца
+Super+F  цял екран
+Super+V  плаващ прозорец
+Super+Shift+V  история на клипборда
+Super+Ctrl+E  избор на емоджи
+Super+Shift+N  нощна светлина
+Super+L  заключи екрана
+Super+1..5  работни пространства
+Super+Shift+1..5  премести прозореца в работно пространство
+Super+стрелки  премести фокуса
+Print  снимка на целия екран
+Super+Shift+S  снимка на област
+Super+Shift+E  изход
+Super+ляв бутон на мишката  премести прозореца
+Super+десен бутон на мишката  промени размера на прозореца
+EOF
+sr) PROMPT="Prečice"; cat <<'EOF' ;;
+Super+Enter  terminal (foot)
+Super+Space  pokretač aplikacija
+Super  meni tucniaK.
+Super+K  ovaj podsetnik
+Super+B  Brave Origin
+Super+E  datoteke (Thunar)
+Super+C  VSCodium
+Super+Q  zatvori prozor
+Super+F  ceo ekran
+Super+V  plutajući prozor
+Super+Shift+V  istorija ostave
+Super+Ctrl+E  birač emodžija
+Super+Shift+N  noćno svetlo
+Super+L  zaključaj ekran
+Super+1..5  radni prostori
+Super+Shift+1..5  premesti prozor na radni prostor
+Super+strelice  premesti fokus
+Print  snimak celog ekrana
+Super+Shift+S  snimak područja
+Super+Shift+E  odjavi se
+Super+levi miš  premesti prozor
+Super+desni miš  promeni veličinu prozora
+EOF
+el) PROMPT="Συντομεύσεις"; cat <<'EOF' ;;
+Super+Enter  τερματικό (foot)
+Super+Space  εκκινητής εφαρμογών
+Super  μενού tucniaK.
+Super+K  αυτό το σκονάκι
+Super+B  Brave Origin
+Super+E  αρχεία (Thunar)
+Super+C  VSCodium
+Super+Q  κλείσιμο παραθύρου
+Super+F  πλήρης οθόνη
+Super+V  αιωρούμενο παράθυρο
+Super+Shift+V  ιστορικό προχείρου
+Super+Ctrl+E  επιλογέας emoji
+Super+Shift+N  νυχτερινό φως
+Super+L  κλείδωμα οθόνης
+Super+1..5  χώροι εργασίας
+Super+Shift+1..5  μετακίνηση παραθύρου σε χώρο εργασίας
+Super+βέλη  μετακίνηση εστίασης
+Print  στιγμιότυπο ολόκληρης οθόνης
+Super+Shift+S  στιγμιότυπο περιοχής
+Super+Shift+E  αποσύνδεση
+Super+αριστερό ποντίκι  μετακίνηση παραθύρου
+Super+δεξί ποντίκι  αλλαγή μεγέθους παραθύρου
+EOF
 en) PROMPT="Shortcuts"; cat <<'EOF' ;;
 Super+Enter  terminal (foot)
 Super+Space  application launcher

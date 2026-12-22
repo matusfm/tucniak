@@ -1,0 +1,150 @@
+# tucniaK. menu preklad SK -> BG, formát: slovenský text<TAB>preklad
+Aplikácie: všetky aplikácie	Приложения: всички приложения
+Nauč sa: klávesové skratky (Super+K)	Научи се: клавишни комбинации (Super+K)
+Nauč sa: o tucniaK.	Научи се: за tucniaK.
+Nauč sa: čo je nové	Научи се: какво е новото
+Nauč sa: privítanie	Научи се: добре дошли
+Nauč sa: manuál tucniaK. (web)	Научи се: ръководство за tucniaK. (уеб)
+Nauč sa: Hyprland wiki	Научи се: Hyprland wiki
+Nauč sa: Debian wiki	Научи се: Debian wiki
+Nauč sa: neovim ťahák	Научи се: пищов за neovim
+Nauč sa: Bash ťahák	Научи се: пищов за Bash
+Nauč sa: Tmux ťahák	Научи се: пищов за Tmux
+Nauč sa: komunita (Bluesky)	Научи се: общност (Bluesky)
+Nauč sa: režim bez stôp	Научи се: режим без следи
+Akcie: screenshot celej obrazovky	Действия: снимка на целия екран
+Akcie: screenshot výberu	Действия: снимка на област
+Akcie: nahrávanie obrazovky štart/stop	Действия: запис на екрана старт/стоп
+Akcie: OCR text zo screenshotu	Действия: OCR текст от снимка на екрана
+Akcie: história schránky	Действия: история на клипборда
+Akcie: výber emoji	Действия: избор на емоджи
+Akcie: pripomienka	Действия: напомняне
+Akcie: pomodoro 25 minút	Действия: помодоро 25 минути
+Akcie: zdieľanie súborov (LocalSend)	Действия: споделяне на файлове (LocalSend)
+Akcie: transkódovať video	Действия: прекодирай видео
+Akcie: transkódovať obrázok	Действия: прекодирай изображение
+Akcie: test rýchlosti	Действия: тест на скоростта
+Prepínače: nerušiť (notifikácie)	Превключи: не безпокой (известия)
+Prepínače: zámok pri nečinnosti	Превключи: заключване при бездействие
+Prepínače: skryť/zobraziť lištu	Превключи: скрий/покажи лентата
+Prepínače: priehľadnosť okien	Превключи: прозрачност на прозорците
+Prepínače: medzery medzi oknami	Превключи: разстояния между прозорците
+Prepínače: nočné svetlo	Превключи: нощна светлина
+Vzhľad: téma Navy a mint	Изглед: тема Navy и мента
+Vzhľad: téma Svetlá	Изглед: тема Светла
+Vzhľad: téma Tokyo Night	Изглед: тема Tokyo Night
+Vzhľad: téma Teplá	Изглед: тема Топла
+Vzhľad: téma Gruvbox	Изглед: тема Gruvbox
+Vzhľad: téma Catppuccin	Изглед: тема Catppuccin
+Vzhľad: téma Nord	Изглед: тема Nord
+Vzhľad: téma Dracula	Изглед: тема Dracula
+Vzhľad: pozadie Mint bodky	Изглед: тапет Mint точки
+Vzhľad: pozadie Vlny	Изглед: тапет Вълни
+Vzhľad: pozadie Horizont	Изглед: тапет Хоризонт
+Vzhľad: pozadie Kruhy	Изглед: тапет Кръгове
+Vzhľad: pozadie Šachovnica	Изглед: тапет Шахматна дъска
+Vzhľad: pozadie Hory	Изглед: тапет Планини
+Vzhľad: pozadie Konfety	Изглед: тапет Конфети
+Vzhľad: pozadie Dážď	Изглед: тапет Дъжд
+Vzhľad: pozadie Nápis	Изглед: тапет Надпис
+Vzhľad: pozadie Schody	Изглед: тапет Стълби
+Vzhľad: font terminálu	Изглед: шрифт на терминала
+Vzhľad: lišta hore/dole	Изглед: лента горе/долу
+Vzhľad: zaoblenie okien	Изглед: заобляне на прозорците
+Vzhľad: rozmazanie	Изглед: размазване
+Vzhľad: šetrič obrazovky	Изглед: скрийнсейвър
+Nastavenia: sieť	Настройки: мрежа
+Nastavenia: zvuk	Настройки: звук
+Nastavenia: Bluetooth	Настройки: Bluetooth
+Nastavenia: displej a monitory	Настройки: дисплей и монитори
+Nastavenia: klávesnica, myš a touchpad	Настройки: клавиатура, мишка и тъчпад
+Nastavenia: predvolené aplikácie	Настройки: приложения по подразбиране
+Nastavenia: jazyk (slovenčina / English)	Настройки: език (slovenčina / English)
+Nastavenia: firewall	Настройки: защитна стена
+Nastavenia: upraviť konfigy	Настройки: редактирай конфигурациите
+Nastavenia: editovať klávesové skratky	Настройки: редактирай клавишните комбинации
+Nastavenia: časové pásmo	Настройки: часова зона
+Nastavenia: používateľ a heslo	Настройки: потребител и парола
+Nastavenia: reset konfigov tucniaK.	Настройки: нулирай конфигурациите на tucniaK.
+Inštaluj: nainštalovať balík	Инсталирай: инсталирай пакет
+Inštaluj: TUI aplikácie	Инсталирай: TUI приложения
+Inštaluj: Docker a služby	Инсталирай: Docker и услуги
+Inštaluj: vývojárske nástroje	Инсталирай: инструменти за разработка
+Inštaluj: hry (Steam)	Инсталирай: игри
+Nauč sa: zdroje balíkov (Debian)	Научи се: източници на пакети (Debian)
+Nauč sa: Windows aplikácie a .exe	Научи се: приложения за Windows и .exe
+Nastavenia: napájanie a batéria	Настройки: захранване и батерия
+Nastavenia: tlačiareň a skener	Настройки: принтер и скенер
+Inštaluj: Windows aplikácie (Bottles)	Инсталирай: приложения за Windows (Bottles)
+Inštaluj: multimédiá (video, Spotify, Netflix)	Инсталирай: мултимедия (видео, Spotify, Netflix)
+Inštaluj: kancelária (dokumenty)	Инсталирай: офис (документи Office)
+Inštaluj: prehliadač	Инсталирай: браузър
+Inštaluj: editor a terminál	Инсталирай: редактор и терминал
+Inštaluj: pridať webovú appku	Инсталирай: добави уеб приложение
+Inštaluj: Tor Browser (voliteľné)	Инсталирай: Tor Browser (по избор)
+AI: Claude Code	Инсталирай ИИ: Claude Code
+AI: Codex	Инсталирай ИИ: Codex
+AI: Gemini CLI	Инсталирай ИИ: Gemini CLI
+AI: webová appka ChatGPT	Инсталирай ИИ: уеб приложение ChatGPT
+AI: webová appka Claude	Инсталирай ИИ: уеб приложение Claude
+Odinštaluj: odinštalovať balík	Премахни: деинсталирай пакет
+Odinštaluj: odstrániť webovú appku	Премахни: премахни уеб приложение
+Odinštaluj: odinštalovať prehliadač	Премахни: деинсталирай браузър
+Odinštaluj: vyčistiť systém	Премахни: почисти системата (автоматично премахване и кеш)
+Aktualizuj: aktualizovať systém	Актуализирай: актуализирай системата
+Aktualizuj: firmware (fwupd)	Актуализирай: фърмуер (fwupd)
+Aktualizuj: synchronizovať čas	Актуализирай: синхронизирай времето
+Aktualizuj: zmeniť heslo	Актуализирай: смени паролата
+Aktualizuj: reštartovať služby a lištu	Актуализирай: рестартирай услугите и лентата
+Aktualizuj: migrácia a záloha konfigov	Актуализирай: миграция и резервно копие на конфигурациите
+Systém: zamknúť	Система: заключи
+Systém: šetrič obrazovky	Система: скрийнсейвър
+Systém: uspanie	Система: заспиване
+Systém: hibernácia	Система: хибернация
+Systém: odhlásiť	Система: изход
+Systém: reštartovať	Система: рестартиране
+Systém: vypnúť	Система: изключване
+Nahrávanie uložené do ~/Videos	Записът е запазен в ~/Videos
+Nahrávam obrazovku, stop cez menu Akcie	Записвам екрана, спри от менюто Действия
+OCR text skopírovaný do schránky	OCR текстът е копиран в клипборда
+LocalSend nie je nainštalovaný	LocalSend не е инсталиран
+Nerušiť prepnuté	Не безпокой е превключено
+Idle zámok vypnutý	Заключването при бездействие е изключено
+Idle zámok zapnutý	Заключването при бездействие е включено
+Lišta skrytá	Лентата е скрита
+Lišta zobrazená	Лентата е показана
+Priehľadnosť vypnutá	Прозрачността е изключена
+Priehľadnosť zapnutá	Прозрачността е включена
+Medzery zapnuté	Разстоянията са включени
+Medzery vypnuté	Разстоянията са изключени
+Zaoblenie zapnuté	Заоблянето е включено
+Zaoblenie vypnuté	Заоблянето е изключено
+Blur zapnutý	Размазването е включено
+Blur vypnutý	Размазването е изключено
+Lišta a dock reštartované	Лентата и докът са рестартирани
+Nastavenia: hardvér (NVIDIA, kodeky, fingerprint)	Настройки: хардуер (NVIDIA, кодеци, пръстов отпечатък)
+Akcie: screenshot a anotácia (swappy)	Действия: снимка на екрана и анотация (swappy)
+Nastavenia: všetko	Настройки: настройки (всички)
+Nastavenia: prístupnosť	Настройки: достъпност
+Nastavenia: informácie o systéme	Настройки: информация за системата
+Nastavenia: disky a USB	Настройки: дискове и USB
+Inštaluj: IRC klient Halloy (#tucniak)	Инсталирай: IRC клиент Halloy (#tucniak)
+Balíčky: kancelária LibreOffice	Инсталирай комплект: офис LibreOffice
+Balíčky: kancelária OnlyOffice	Инсталирай комплект: офис OnlyOffice
+Balíčky: tvorba	Инсталирай комплект: творчество
+Balíčky: hry rozšírené	Инсталирай комплект: разширени игри
+Balíčky: vývoj	Инсталирай комплект: разработка
+Balíčky: komunikácia	Инсталирай комплект: комуникация
+Balíčky: virtualizácia	Инсталирай комплект: виртуализация
+Balíčky: vybrať balíčky	Инсталирай комплект: избери комплекти (добре дошли)
+Balíčky: európske služby	Инсталирай комплект: Европейски услуги
+Aplikácie ›	Приложения ›
+Nauč sa ›	Научи се ›
+Akcie ›	Действия ›
+Prepínače ›	Превключи ›
+Vzhľad ›	Изглед ›
+Nastavenia ›	Настройки ›
+Inštaluj ›	Инсталирай ›
+Odinštaluj ›	Премахни ›
+Aktualizuj ›	Актуализирай ›
+Systém ›	Система ›

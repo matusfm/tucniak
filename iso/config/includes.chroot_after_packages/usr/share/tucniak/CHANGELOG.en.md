@@ -1,5 +1,10 @@
 # tucniaK. changes
 
+## 1.3 (in preparation)
+
+- New languages: Czech, German, Polish, Hungarian, Ukrainian, French, Spanish, Italian, Dutch, Portuguese, Romanian, Croatian, Slovenian, Bulgarian, Serbian and Greek. Menu, welcome, cheat sheet, first boot wizard, locale and keyboard.
+- Optional European services bundle in the Bundles menu: Vivaldi, Proton Mail, Proton Drive, Tuta, Collabora Office, Organic Maps, OsmAnd, Element, Threema, Joplin, Proton Pass, Proton VPN, Mullvad VPN, DeepL, Le Chat, Qobuz, Deezer, Mastodon and PeerTube. Nothing installs on its own, you pick service by service.
+
 ## 1.2 (21 December 2026)
 
 - The Super menu was redesigned after Omarchy and Armbian: the first screen shows ten categories with icons, typing still searches every item. Larger type, a narrower panel and a softer selection. Pressing Super alone opens the menu, Super+M still works.

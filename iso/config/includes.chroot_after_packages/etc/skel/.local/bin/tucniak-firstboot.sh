@@ -9,11 +9,12 @@ LANGSEL=$(cat "$HOME/.config/tucniak/lang" 2>/dev/null || echo sk)
 
 if command -v zenity >/dev/null 2>&1; then
   # jazyk ako prvá voľba, zvyšok sprievodcu už v ňom
-  choice=$(printf 'Slovenčina\nEnglish\nČeština\nDeutsch\nPolski\nMagyar\nУкраїнська\nFrançais\nEspañol\nItaliano\n' | zenity --width=560 --height=420 --list --title="tucniaK." --column="Jazyk / Language" 2>/dev/null)
+  choice=$(printf 'Slovenčina\nEnglish\nČeština\nDeutsch\nPolski\nMagyar\nУкраїнська\nFrançais\nEspañol\nItaliano\nNederlands\nPortuguês\nRomână\nHrvatski\nSlovenščina\nБългарски\nSrpski\nΕλληνικά\n' | zenity --width=560 --height=560 --list --title="tucniaK." --column="Jazyk / Language" 2>/dev/null)
   case "$choice" in
     English) LANGSEL=en ;; Čeština) LANGSEL=cs ;; Deutsch) LANGSEL=de ;;
     Polski) LANGSEL=pl ;; Magyar) LANGSEL=hu ;; Українська) LANGSEL=uk ;;
     Français) LANGSEL=fr ;; Español) LANGSEL=es ;; Italiano) LANGSEL=it ;;
+    Nederlands) LANGSEL=nl ;; Português) LANGSEL=pt ;; Română) LANGSEL=ro ;; Hrvatski) LANGSEL=hr ;; Slovenščina) LANGSEL=sl ;; Български) LANGSEL=bg ;; Srpski) LANGSEL=sr ;; Ελληνικά) LANGSEL=el ;;
     Slovenčina) LANGSEL=sk ;;
   esac
   "$HOME/.local/bin/tucniak-lang.sh" set "$LANGSEL" >/dev/null 2>&1 || echo "$LANGSEL" > "$HOME/.config/tucniak/lang"
@@ -45,6 +46,30 @@ if command -v zenity >/dev/null 2>&1; then
     it) WELCOME="Benvenuto in tucniaK.!\n\nPasseremo in rassegna wifi, tastiera e fuso orario.\nSuper apre il menu, Super+K le scorciatoie."
         T_NET="Rete"; T_KB="Tastiera"; T_LAYOUT="Layout"; T_TZ="Fuso orario"; T_ZONE="Fuso"
         T_DONE="Fatto. Il menu è Super, scorciatoie Super+K.\nBuona giornata con il pinguino."; KBDEF="it" ;;
+    nl) WELCOME="Welkom bij tucniaK.!\n\nWe gaan wifi, toetsenbord en tijdzone instellen.\nSuper opent het menu, Super+K sneltoetsen."
+        T_NET="Netwerk"; T_KB="Toetsenbord"; T_LAYOUT="Indeling"; T_TZ="Tijdzone"; T_ZONE="Zone"
+        T_DONE="Klaar. Het menu is Super, sneltoetsen Super+K.\nFijne dag met de pinguïn."; KBDEF="nl" ;;
+    pt) WELCOME="Bem-vindo ao tucniaK.!\n\nVamos configurar wifi, teclado e fuso horário.\nSuper abre o menu, Super+K atalhos."
+        T_NET="Rede"; T_KB="Teclado"; T_LAYOUT="Disposição"; T_TZ="Fuso horário"; T_ZONE="Zona"
+        T_DONE="Pronto. O menu é Super, atalhos Super+K.\nTenha um bom dia com o pinguim."; KBDEF="pt" ;;
+    ro) WELCOME="Bun venit în tucniaK.!\n\nVom parcurge wifi, tastatura și fusul orar.\nSuper deschide meniul, Super+K scurtăturile."
+        T_NET="Rețea"; T_KB="Tastatură"; T_LAYOUT="Aranjament"; T_TZ="Fus orar"; T_ZONE="Zonă"
+        T_DONE="Gata. Meniul este Super, scurtăturile Super+K.\nO zi frumoasă cu pinguinul."; KBDEF="ro" ;;
+    hr) WELCOME="Dobrodošli u tucniaK.!\n\nProći ćemo wifi, tipkovnicu i vremensku zonu.\nSuper otvara izbornik, Super+K prečace."
+        T_NET="Mreža"; T_KB="Tipkovnica"; T_LAYOUT="Raspored"; T_TZ="Vremenska zona"; T_ZONE="Zona"
+        T_DONE="Gotovo. Izbornik je Super, prečaci Super+K.\nUgodan dan s pingvinom."; KBDEF="hr" ;;
+    sl) WELCOME="Dobrodošli v tucniaK.!\n\nŠli bomo skozi wifi, tipkovnico in časovni pas.\nSuper odpre meni, Super+K bližnjice."
+        T_NET="Omrežje"; T_KB="Tipkovnica"; T_LAYOUT="Postavitev"; T_TZ="Časovni pas"; T_ZONE="Območje"
+        T_DONE="Končano. Meni je Super, bližnjice Super+K.\nLep dan s pingvinom."; KBDEF="si" ;;
+    bg) WELCOME="Добре дошли в tucniaK.!\n\nЩе преминем през wifi, клавиатура и часова зона.\nSuper отваря менюто, Super+K клавишните комбинации."
+        T_NET="Мрежа"; T_KB="Клавиатура"; T_LAYOUT="Подредба"; T_TZ="Часова зона"; T_ZONE="Зона"
+        T_DONE="Готово. Менюто е Super, комбинациите Super+K.\nПриятен ден с пингвина."; KBDEF="bg" ;;
+    sr) WELCOME="Dobrodošli u tucniaK.!\n\nProći ćemo kroz wifi, tastaturu i vremensku zonu.\nSuper otvara meni, Super+K prečice."
+        T_NET="Mreža"; T_KB="Tastatura"; T_LAYOUT="Raspored"; T_TZ="Vremenska zona"; T_ZONE="Zona"
+        T_DONE="Gotovo. Meni je Super, prečice Super+K.\nPrijatan dan uz pingvina."; KBDEF="rs" ;;
+    el) WELCOME="Καλώς ήρθατε στο tucniaK.!\n\nΘα περάσουμε από wifi, πληκτρολόγιο και ζώνη ώρας.\nΤο Super ανοίγει το μενού, το Super+K τις συντομεύσεις."
+        T_NET="Δίκτυο"; T_KB="Πληκτρολόγιο"; T_LAYOUT="Διάταξη"; T_TZ="Ζώνη ώρας"; T_ZONE="Ζώνη"
+        T_DONE="Έτοιμο. Το μενού είναι Super, οι συντομεύσεις Super+K.\nΚαλή μέρα με τον πιγκουίνο."; KBDEF="gr" ;;
     *)  WELCOME="Vitaj v tucniaK.!\n\nPrejdeme wifi, klávesnicu a časové pásmo.\nSuper otvorí menu, Super+K skratky."
         T_NET="Sieť"; T_KB="Klávesnica"; T_LAYOUT="Rozloženie"; T_TZ="Časové pásmo"; T_ZONE="Pásmo"
         T_DONE="Hotovo. Menu je Super, skratky Super+K.\nPekný deň s tučniakom."; KBDEF="sk" ;;
@@ -58,10 +83,10 @@ if command -v zenity >/dev/null 2>&1; then
       nmcli dev wifi connect "$ssid" password "$pass" >/dev/null 2>&1 || true
     fi
   fi
-  kb=$(printf '%s\nsk\ncz\nus\nde\npl\nhu\nua\nfr\nes\nit\n' "$KBDEF" | awk '!seen[$0]++' | zenity --width=560 --height=420 --list --title="$T_KB" --column="$T_LAYOUT" 2>/dev/null)
+  kb=$(printf '%s\nsk\ncz\nus\nde\npl\nhu\nua\nfr\nes\nit\nnl\npt\nro\nhr\nsi\nbg\nrs\ngr\n' "$KBDEF" | awk '!seen[$0]++' | zenity --width=560 --height=420 --list --title="$T_KB" --column="$T_LAYOUT" 2>/dev/null)
   [ -n "$kb" ] && hyprctl keyword input:kb_layout "$kb" >/dev/null 2>&1 && \
     sed -i "s|kb_layout = .*|kb_layout = $kb|" "$HOME/.config/hypr/hyprland.conf" 2>/dev/null
-  tz=$(printf 'Europe/Bratislava\nEurope/Prague\nEurope/Vienna\nEurope/Berlin\nEurope/Warsaw\nEurope/Budapest\nEurope/Kyiv\nEurope/Paris\nEurope/Madrid\nEurope/Rome\nUTC\n' | zenity --width=560 --height=420 --list --title="$T_TZ" --column="$T_ZONE" 2>/dev/null)
+  tz=$(printf 'Europe/Bratislava\nEurope/Prague\nEurope/Vienna\nEurope/Berlin\nEurope/Warsaw\nEurope/Budapest\nEurope/Kyiv\nEurope/Paris\nEurope/Madrid\nEurope/Rome\nEurope/Amsterdam\nEurope/Lisbon\nEurope/Bucharest\nEurope/Zagreb\nEurope/Ljubljana\nEurope/Sofia\nEurope/Belgrade\nEurope/Athens\nUTC\n' | zenity --width=560 --height=420 --list --title="$T_TZ" --column="$T_ZONE" 2>/dev/null)
   [ -n "$tz" ] && timedatectl set-timezone "$tz" 2>/dev/null || true
   zenity --width=560 --height=300 --info --title="tucniaK." --text="$T_DONE" 2>/dev/null
 else
