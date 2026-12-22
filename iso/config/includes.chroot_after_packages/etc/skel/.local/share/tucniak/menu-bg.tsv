@@ -1,5 +1,10 @@
 # tucniaK. menu preklad SK -> BG, formát: slovenský text<TAB>preklad
 Aplikácie: všetky aplikácie	Приложения: всички приложения
+Aplikácie: kalkulačka	Приложения: калкулатор
+Aplikácie: hodiny a kalendár	Приложения: часовник и календар
+Aplikácie: počasie	Приложения: време
+Aplikácie: archívy a kompresia	Приложения: архиви и компресия
+Aplikácie: torrent klient	Приложения: торент клиент
 Nauč sa: klávesové skratky (Super+K)	Научи се: клавишни комбинации (Super+K)
 Nauč sa: o tucniaK.	Научи се: за tucniaK.
 Nauč sa: čo je nové	Научи се: какво е новото
@@ -30,7 +35,7 @@ Prepínače: skryť/zobraziť lištu	Превключи: скрий/покажи
 Prepínače: priehľadnosť okien	Превключи: прозрачност на прозорците
 Prepínače: medzery medzi oknami	Превключи: разстояния между прозорците
 Prepínače: nočné svetlo	Превключи: нощна светлина
-Vzhľad: téma Navy a mint	Изглед: тема Navy и мента
+Vzhľad: téma Námornícka modrá a mätová	Изглед: тема Тъмносиньо и мента
 Vzhľad: téma Svetlá	Изглед: тема Светла
 Vzhľad: téma Tokyo Night	Изглед: тема Tokyo Night
 Vzhľad: téma Teplá	Изглед: тема Топла
@@ -38,7 +43,7 @@ Vzhľad: téma Gruvbox	Изглед: тема Gruvbox
 Vzhľad: téma Catppuccin	Изглед: тема Catppuccin
 Vzhľad: téma Nord	Изглед: тема Nord
 Vzhľad: téma Dracula	Изглед: тема Dracula
-Vzhľad: pozadie Mint bodky	Изглед: тапет Mint точки
+Vzhľad: pozadie Mätové bodky	Изглед: тапет Точки от мента
 Vzhľad: pozadie Vlny	Изглед: тапет Вълни
 Vzhľad: pozadie Horizont	Изглед: тапет Хоризонт
 Vzhľad: pozadie Kruhy	Изглед: тапет Кръгове

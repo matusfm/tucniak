@@ -1,5 +1,10 @@
 # tucniaK. menu preklad SK -> FR, formát: slovenský text<TAB>preklad
 Aplikácie: všetky aplikácie	Applications: toutes les applications
+Aplikácie: kalkulačka	Applications : calculatrice
+Aplikácie: hodiny a kalendár	Applications : horloge et calendrier
+Aplikácie: počasie	Applications : météo
+Aplikácie: archívy a kompresia	Applications : archives et compression
+Aplikácie: torrent klient	Applications : client torrent
 Nauč sa: klávesové skratky (Super+K)	Apprendre: raccourcis clavier (Super+K)
 Nauč sa: o tucniaK.	Apprendre: à propos de tucniaK.
 Nauč sa: čo je nové	Apprendre: nouveautés
@@ -30,7 +35,7 @@ Prepínače: skryť/zobraziť lištu	Interrupteurs: masquer/afficher la barre
 Prepínače: priehľadnosť okien	Interrupteurs: transparence des fenêtres
 Prepínače: medzery medzi oknami	Interrupteurs: espaces entre les fenêtres
 Prepínače: nočné svetlo	Interrupteurs: lumière nocturne
-Vzhľad: téma Navy a mint	Apparence: thème Bleu marine et menthe
+Vzhľad: téma Námornícka modrá a mätová	Apparence : thème Bleu marine et menthe
 Vzhľad: téma Svetlá	Apparence: thème Clair
 Vzhľad: téma Tokyo Night	Apparence: thème Tokyo Night
 Vzhľad: téma Teplá	Apparence: thème Chaud
@@ -38,7 +43,7 @@ Vzhľad: téma Gruvbox	Apparence: thème Gruvbox
 Vzhľad: téma Catppuccin	Apparence: thème Catppuccin
 Vzhľad: téma Nord	Apparence: thème Nord
 Vzhľad: téma Dracula	Apparence: thème Dracula
-Vzhľad: pozadie Mint bodky	Apparence: fond Points menthe
+Vzhľad: pozadie Mätové bodky	Apparence : fond Points menthe
 Vzhľad: pozadie Vlny	Apparence: fond Vagues
 Vzhľad: pozadie Horizont	Apparence: fond Horizon
 Vzhľad: pozadie Kruhy	Apparence: fond Cercles

@@ -6,36 +6,36 @@
 LANGFILE="$HOME/.config/tucniak/lang"
 mkdir -p "$HOME/.config/tucniak"
 
-# kód|natívny názov|locale|klávesnica|LANGUAGE
+# kód|natívny názov|locale|klávesnica|LANGUAGE|časové pásmo
 lang_table() {
   cat <<'EOF'
-sk|Slovenčina|sk_SK.UTF-8|sk|sk_SK:sk
-en|English|en_US.UTF-8|us|en_US:en
-cs|Čeština|cs_CZ.UTF-8|cz|cs_CZ:cs
-de|Deutsch|de_DE.UTF-8|de|de_DE:de
-pl|Polski|pl_PL.UTF-8|pl|pl_PL:pl
-hu|Magyar|hu_HU.UTF-8|hu|hu_HU:hu
-uk|Українська|uk_UA.UTF-8|ua|uk_UA:uk
-fr|Français|fr_FR.UTF-8|fr|fr_FR:fr
-es|Español|es_ES.UTF-8|es|es_ES:es
-it|Italiano|it_IT.UTF-8|it|it_IT:it
-nl|Nederlands|nl_NL.UTF-8|nl|nl_NL:nl
-pt|Português|pt_PT.UTF-8|pt|pt_PT:pt
-ro|Română|ro_RO.UTF-8|ro|ro_RO:ro
-hr|Hrvatski|hr_HR.UTF-8|hr|hr_HR:hr
-sl|Slovenščina|sl_SI.UTF-8|si|sl_SI:sl
-bg|Български|bg_BG.UTF-8|bg|bg_BG:bg
-sr|Srpski|sr_RS.UTF-8@latin|rs|sr_RS:sr
-el|Ελληνικά|el_GR.UTF-8|gr|el_GR:el
-sv|Svenska|sv_SE.UTF-8|se|sv_SE:sv
-da|Dansk|da_DK.UTF-8|dk|da_DK:da
-fi|Suomi|fi_FI.UTF-8|fi|fi_FI:fi
-nb|Norsk bokmål|nb_NO.UTF-8|no|nb_NO:nb
-lt|Lietuvių|lt_LT.UTF-8|lt|lt_LT:lt
-lv|Latviešu|lv_LV.UTF-8|lv|lv_LV:lv
-et|Eesti|et_EE.UTF-8|ee|et_EE:et
-ga|Gaeilge|ga_IE.UTF-8|ie|ga_IE:ga
-mt|Malti|mt_MT.UTF-8|mt|mt_MT:mt
+sk|Slovenčina|sk_SK.UTF-8|sk|sk_SK:sk|Europe/Bratislava
+en|English|en_US.UTF-8|us|en_US:en|Europe/London
+cs|Čeština|cs_CZ.UTF-8|cz|cs_CZ:cs|Europe/Prague
+de|Deutsch|de_DE.UTF-8|de|de_DE:de|Europe/Berlin
+pl|Polski|pl_PL.UTF-8|pl|pl_PL:pl|Europe/Warsaw
+hu|Magyar|hu_HU.UTF-8|hu|hu_HU:hu|Europe/Budapest
+uk|Українська|uk_UA.UTF-8|ua|uk_UA:uk|Europe/Kyiv
+fr|Français|fr_FR.UTF-8|fr|fr_FR:fr|Europe/Paris
+es|Español|es_ES.UTF-8|es|es_ES:es|Europe/Madrid
+it|Italiano|it_IT.UTF-8|it|it_IT:it|Europe/Rome
+nl|Nederlands|nl_NL.UTF-8|nl|nl_NL:nl|Europe/Amsterdam
+pt|Português|pt_PT.UTF-8|pt|pt_PT:pt|Europe/Lisbon
+ro|Română|ro_RO.UTF-8|ro|ro_RO:ro|Europe/Bucharest
+hr|Hrvatski|hr_HR.UTF-8|hr|hr_HR:hr|Europe/Zagreb
+sl|Slovenščina|sl_SI.UTF-8|si|sl_SI:sl|Europe/Ljubljana
+bg|Български|bg_BG.UTF-8|bg|bg_BG:bg|Europe/Sofia
+sr|Srpski|sr_RS.UTF-8@latin|rs|sr_RS:sr|Europe/Belgrade
+el|Ελληνικά|el_GR.UTF-8|gr|el_GR:el|Europe/Athens
+sv|Svenska|sv_SE.UTF-8|se|sv_SE:sv|Europe/Stockholm
+da|Dansk|da_DK.UTF-8|dk|da_DK:da|Europe/Copenhagen
+fi|Suomi|fi_FI.UTF-8|fi|fi_FI:fi|Europe/Helsinki
+nb|Norsk bokmål|nb_NO.UTF-8|no|nb_NO:nb|Europe/Oslo
+lt|Lietuvių|lt_LT.UTF-8|lt|lt_LT:lt|Europe/Vilnius
+lv|Latviešu|lv_LV.UTF-8|lv|lv_LV:lv|Europe/Riga
+et|Eesti|et_EE.UTF-8|ee|et_EE:et|Europe/Tallinn
+ga|Gaeilge|ga_IE.UTF-8|ie|ga_IE:ga|Europe/Dublin
+mt|Malti|mt_MT.UTF-8|mt|mt_MT:mt|Europe/Malta
 EOF
 }
 

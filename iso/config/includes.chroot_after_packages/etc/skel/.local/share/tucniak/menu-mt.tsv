@@ -1,5 +1,10 @@
 # tucniaK. menu preklad SK -> MT, formát: slovenský text<TAB>preklad
 Aplikácie: všetky aplikácie	Applikazzjonijiet: l-applikazzjonijiet kollha
+Aplikácie: kalkulačka	Apps: kalkulatur
+Aplikácie: hodiny a kalendár	Apps: arloġġ u kalendarju
+Aplikácie: počasie	Apps: temp
+Aplikácie: archívy a kompresia	Apps: arkivji u kompressjoni
+Aplikácie: torrent klient	Apps: klijent torrent
 Nauč sa: klávesové skratky (Super+K)	Tgħallem: shortcuts tat-tastiera (Super+K)
 Nauč sa: o tucniaK.	Tgħallem: dwar tucniaK.
 Nauč sa: čo je nové	Tgħallem: x'hemm ġdid
@@ -30,7 +35,7 @@ Prepínače: skryť/zobraziť lištu	Swiċċijiet: aħbi/uri l-barra
 Prepínače: priehľadnosť okien	Swiċċijiet: trasparenza tat-twieqi
 Prepínače: medzery medzi oknami	Swiċċijiet: spazji bejn it-twieqi
 Prepínače: nočné svetlo	Swiċċijiet: dawl ta' billejl
-Vzhľad: téma Navy a mint	Dehra: tema Navy u mint
+Vzhľad: téma Námornícka modrá a mätová	Dehra: tema Blu navy u menta
 Vzhľad: téma Svetlá	Dehra: tema Ċara
 Vzhľad: téma Tokyo Night	Dehra: tema Tokyo Night
 Vzhľad: téma Teplá	Dehra: tema Sħuna
@@ -38,7 +43,7 @@ Vzhľad: téma Gruvbox	Dehra: tema Gruvbox
 Vzhľad: téma Catppuccin	Dehra: tema Catppuccin
 Vzhľad: téma Nord	Dehra: tema Nord
 Vzhľad: téma Dracula	Dehra: tema Dracula
-Vzhľad: pozadie Mint bodky	Dehra: sfond Tikek Mint
+Vzhľad: pozadie Mätové bodky	Dehra: sfond Tikek tal-menta
 Vzhľad: pozadie Vlny	Dehra: sfond Mewġ
 Vzhľad: pozadie Horizont	Dehra: sfond Orizzont
 Vzhľad: pozadie Kruhy	Dehra: sfond Ċrieki

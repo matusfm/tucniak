@@ -1,5 +1,10 @@
 # tucniaK. menu preklad SK -> PT, formát: slovenský text<TAB>preklad
 Aplikácie: všetky aplikácie	Aplicações: todas as aplicações
+Aplikácie: kalkulačka	Aplicações: calculadora
+Aplikácie: hodiny a kalendár	Aplicações: relógio e calendário
+Aplikácie: počasie	Aplicações: tempo
+Aplikácie: archívy a kompresia	Aplicações: arquivos e compressão
+Aplikácie: torrent klient	Aplicações: cliente torrent
 Nauč sa: klávesové skratky (Super+K)	Aprender: atalhos de teclado (Super+K)
 Nauč sa: o tucniaK.	Aprender: sobre o tucniaK.
 Nauč sa: čo je nové	Aprender: o que há de novo
@@ -30,7 +35,7 @@ Prepínače: skryť/zobraziť lištu	Alternar: ocultar/mostrar barra
 Prepínače: priehľadnosť okien	Alternar: transparência das janelas
 Prepínače: medzery medzi oknami	Alternar: espaços entre janelas
 Prepínače: nočné svetlo	Alternar: luz noturna
-Vzhľad: téma Navy a mint	Estilo: tema Navy e menta
+Vzhľad: téma Námornícka modrá a mätová	Aspeto: tema Azul-marinho e menta
 Vzhľad: téma Svetlá	Estilo: tema Claro
 Vzhľad: téma Tokyo Night	Estilo: tema Tokyo Night
 Vzhľad: téma Teplá	Estilo: tema Quente
@@ -38,7 +43,7 @@ Vzhľad: téma Gruvbox	Estilo: tema Gruvbox
 Vzhľad: téma Catppuccin	Estilo: tema Catppuccin
 Vzhľad: téma Nord	Estilo: tema Nord
 Vzhľad: téma Dracula	Estilo: tema Dracula
-Vzhľad: pozadie Mint bodky	Estilo: papel de parede Pontos menta
+Vzhľad: pozadie Mätové bodky	Aspeto: fundo Pontos de menta
 Vzhľad: pozadie Vlny	Estilo: papel de parede Ondas
 Vzhľad: pozadie Horizont	Estilo: papel de parede Horizonte
 Vzhľad: pozadie Kruhy	Estilo: papel de parede Círculos

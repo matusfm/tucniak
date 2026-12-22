@@ -10,7 +10,8 @@
     "hyprland/window"
   ],
   "modules-center": [
-    "clock"
+    "clock",
+    "custom/weather"
   ],
   "modules-right": [
     "tray",
@@ -29,7 +30,15 @@
   },
   "clock": {
     "format": "{:%a %d.%m. %H:%M}",
-    "tooltip-format": "{:%A %d. %B %Y}"
+    "tooltip-format": "{:%A %d. %B %Y}",
+    "on-click": "gnome-clocks"
+  },
+  "custom/weather": {
+    "exec": "$HOME/.local/bin/tucniak-weather.sh",
+    "return-type": "json",
+    "interval": 1800,
+    "tooltip": true,
+    "on-click": "foot -e $HOME/.local/bin/tucniak-weather.sh full"
   },
   "network": {
     "format-ethernet": "",

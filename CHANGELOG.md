@@ -5,6 +5,11 @@
 - New languages: Czech, German, Polish, Hungarian, Ukrainian, French, Spanish, Italian, Dutch, Portuguese, Romanian, Croatian, Slovenian, Bulgarian, Serbian, Greek, Swedish, Danish, Finnish, Norwegian, Lithuanian, Latvian, Estonian, Irish and Maltese. That is every language on the European list, 27 in total with Slovak and English. Menu, welcome, cheat sheet, first boot wizard, locale and keyboard.
 - Optional European services bundle in the Bundles menu: Vivaldi, Proton Mail, Proton Drive, Tuta, Collabora Office, Organic Maps, OsmAnd, Element, Threema, Joplin, Proton Pass, Proton VPN, Mullvad VPN, DeepL, Le Chat, Qobuz, Deezer, Mastodon and PeerTube. Nothing installs on its own, you pick service by service.
 
+- The installer now defaults to the time zone of the chosen language instead of America/New_York, and the first boot wizard lists it first.
+- Small extras: calculator, clock and calendar, weather in the top bar without an account or key, archives and compression, and a torrent client, all in the Apps menu in every language.
+- The default theme and wallpaper have Slovak names in the system: Námornícka modrá a mätová and Mätové bodky.
+- The installer window floats, so the Summary buttons are never hidden outside tiling, and the Hyprland guiutils warning is gone.
+
 ## 1.2 (21 December 2026)
 
 - The Super menu was redesigned after Omarchy and Armbian: the first screen shows ten categories with icons, typing still searches every item. Larger type, a narrower panel and a softer selection. Pressing Super alone opens the menu, Super+M still works.

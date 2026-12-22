@@ -263,3 +263,5 @@ btop
 ncdu
 jq
 httpie
+gnome-clocks
+transmission-gtk

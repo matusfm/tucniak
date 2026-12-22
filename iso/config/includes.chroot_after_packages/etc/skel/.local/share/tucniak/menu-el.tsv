@@ -1,5 +1,10 @@
 # tucniaK. menu preklad SK -> EL, formát: slovenský text<TAB>preklad
 Aplikácie: všetky aplikácie	Εφαρμογές: όλες οι εφαρμογές
+Aplikácie: kalkulačka	Εφαρμογές: αριθμομηχανή
+Aplikácie: hodiny a kalendár	Εφαρμογές: ρολόι και ημερολόγιο
+Aplikácie: počasie	Εφαρμογές: καιρός
+Aplikácie: archívy a kompresia	Εφαρμογές: αρχεία και συμπίεση
+Aplikácie: torrent klient	Εφαρμογές: πελάτης torrent
 Nauč sa: klávesové skratky (Super+K)	Μάθε: συντομεύσεις πληκτρολογίου (Super+K)
 Nauč sa: o tucniaK.	Μάθε: σχετικά με το tucniaK.
 Nauč sa: čo je nové	Μάθε: τι νέο υπάρχει
@@ -30,7 +35,7 @@ Prepínače: skryť/zobraziť lištu	Διακόπτες: απόκρυψη/εμφ
 Prepínače: priehľadnosť okien	Διακόπτες: διαφάνεια παραθύρων
 Prepínače: medzery medzi oknami	Διακόπτες: κενά μεταξύ παραθύρων
 Prepínače: nočné svetlo	Διακόπτες: νυχτερινό φως
-Vzhľad: téma Navy a mint	Εμφάνιση: θέμα Σκούρο μπλε και μέντα
+Vzhľad: téma Námornícka modrá a mätová	Εμφάνιση: θέμα Σκούρο μπλε και μέντα
 Vzhľad: téma Svetlá	Εμφάνιση: θέμα Ανοιχτόχρωμο
 Vzhľad: téma Tokyo Night	Εμφάνιση: θέμα Tokyo Night
 Vzhľad: téma Teplá	Εμφάνιση: θέμα Ζεστό
@@ -38,7 +43,7 @@ Vzhľad: téma Gruvbox	Εμφάνιση: θέμα Gruvbox
 Vzhľad: téma Catppuccin	Εμφάνιση: θέμα Catppuccin
 Vzhľad: téma Nord	Εμφάνιση: θέμα Nord
 Vzhľad: téma Dracula	Εμφάνιση: θέμα Dracula
-Vzhľad: pozadie Mint bodky	Εμφάνιση: ταπετσαρία Τελείες μέντας
+Vzhľad: pozadie Mätové bodky	Εμφάνιση: ταπετσαρία Τελείες μέντας
 Vzhľad: pozadie Vlny	Εμφάνιση: ταπετσαρία Κύματα
 Vzhľad: pozadie Horizont	Εμφάνιση: ταπετσαρία Ορίζοντας
 Vzhľad: pozadie Kruhy	Εμφάνιση: ταπετσαρία Κύκλοι

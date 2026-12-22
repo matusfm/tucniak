@@ -5,6 +5,11 @@
 - Nové jazyky: čeština, nemčina, poľština, maďarčina, ukrajinčina, francúzština, španielčina, taliančina, holandčina, portugalčina, rumunčina, chorvátčina, slovinčina, bulharčina, srbčina, gréčtina, švédčina, dánčina, fínčina, nórčina, litovčina, lotyština, estónčina, írčina a maltčina. To sú všetky jazyky z európskeho zoznamu, spolu so slovenčinou a angličtinou 27. Menu, privítanie, ťahák, sprievodca prvým bootom, locale aj klávesnica.
 - Voliteľný balíček Európske služby v menu Balíčky: Vivaldi, Proton Mail, Proton Drive, Tuta, Collabora Office, Organic Maps, OsmAnd, Element, Threema, Joplin, Proton Pass, Proton VPN, Mullvad VPN, DeepL, Le Chat, Qobuz, Deezer, Mastodon a PeerTube. Nič sa neinštaluje samo, vyberáš si po jednej službe.
 
+- Inštalátor predvolene ponúka časové pásmo podľa zvoleného jazyka, nie America/New_York, a sprievodca prvým bootom ho dáva na prvé miesto.
+- Malé extras: kalkulačka, hodiny a kalendár, počasie v hornej lište bez účtu a kľúča, archívy a kompresia a torrent klient, všetko v menu Aplikácie vo všetkých jazykoch.
+- Predvolená téma a pozadie majú v systéme slovenské názvy: Námornícka modrá a mätová a Mätové bodky.
+- Okno inštalátora pláva, tlačidlá Summary už nie sú skryté mimo tiling, a Hyprland guiutils varovanie je preč.
+
 ## 1.2 (21. december 2026)
 
 - Menu po stlačení Super je prepracované podľa Omarchy a Armbianu: prvá obrazovka ukazuje desať kategórií s ikonami, písanie stále hľadá vo všetkých položkách. Väčšie písmo, užší panel a jemnejší výber. Menu otvára aj samotný Super, Super+M funguje ďalej.

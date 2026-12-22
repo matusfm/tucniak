@@ -1,5 +1,10 @@
 # tucniaK. menu preklad SK -> ET, formát: slovenský text<TAB>preklad
 Aplikácie: všetky aplikácie	Rakendused: kõik rakendused
+Aplikácie: kalkulačka	Rakendused: kalkulaator
+Aplikácie: hodiny a kalendár	Rakendused: kell ja kalender
+Aplikácie: počasie	Rakendused: ilm
+Aplikácie: archívy a kompresia	Rakendused: arhiivid ja tihendamine
+Aplikácie: torrent klient	Rakendused: torrentiklient
 Nauč sa: klávesové skratky (Super+K)	Õpi: kiirklahvid (Super+K)
 Nauč sa: o tucniaK.	Õpi: teave tucniaK. kohta
 Nauč sa: čo je nové	Õpi: mis on uut
@@ -30,7 +35,7 @@ Prepínače: skryť/zobraziť lištu	Lülitid: riba peitmine/näitamine
 Prepínače: priehľadnosť okien	Lülitid: akende läbipaistvus
 Prepínače: medzery medzi oknami	Lülitid: akende vahed
 Prepínače: nočné svetlo	Lülitid: öövalgus
-Vzhľad: téma Navy a mint	Välimus: teema Navy ja mint
+Vzhľad: téma Námornícka modrá a mätová	Välimus: teema Meresinine ja münt
 Vzhľad: téma Svetlá	Välimus: teema Hele
 Vzhľad: téma Tokyo Night	Välimus: teema Tokyo Night
 Vzhľad: téma Teplá	Välimus: teema Soe
@@ -38,7 +43,7 @@ Vzhľad: téma Gruvbox	Välimus: teema Gruvbox
 Vzhľad: téma Catppuccin	Välimus: teema Catppuccin
 Vzhľad: téma Nord	Välimus: teema Nord
 Vzhľad: téma Dracula	Välimus: teema Dracula
-Vzhľad: pozadie Mint bodky	Välimus: taustapilt Mint täpid
+Vzhľad: pozadie Mätové bodky	Välimus: taustapilt Münditäpid
 Vzhľad: pozadie Vlny	Välimus: taustapilt Lained
 Vzhľad: pozadie Horizont	Välimus: taustapilt Horisont
 Vzhľad: pozadie Kruhy	Välimus: taustapilt Ringid

@@ -143,6 +143,11 @@ toggle_file() { # $1 názov, vráti 0 ak bolo zapnuté (a vypne), 1 ak bolo vypn
 items() {
   cat <<'EOF'
 Aplikácie: všetky aplikácie
+Aplikácie: kalkulačka
+Aplikácie: hodiny a kalendár
+Aplikácie: počasie
+Aplikácie: archívy a kompresia
+Aplikácie: torrent klient
 Nauč sa: klávesové skratky (Super+K)
 Nauč sa: o tucniaK.
 Nauč sa: čo je nové
@@ -174,7 +179,7 @@ Prepínače: skryť/zobraziť lištu
 Prepínače: priehľadnosť okien
 Prepínače: medzery medzi oknami
 Prepínače: nočné svetlo
-Vzhľad: téma Navy a mint
+Vzhľad: téma Námornícka modrá a mätová
 Vzhľad: téma Svetlá
 Vzhľad: téma Tokyo Night
 Vzhľad: téma Teplá
@@ -182,7 +187,7 @@ Vzhľad: téma Gruvbox
 Vzhľad: téma Catppuccin
 Vzhľad: téma Nord
 Vzhľad: téma Dracula
-Vzhľad: pozadie Mint bodky
+Vzhľad: pozadie Mätové bodky
 Vzhľad: pozadie Vlny
 Vzhľad: pozadie Horizont
 Vzhľad: pozadie Kruhy
@@ -303,6 +308,11 @@ case "$choice" in
 esac
 
 case "$choice" in
+  "Aplikácie: kalkulačka") gnome-calculator >/dev/null 2>&1 & ;;
+  "Aplikácie: hodiny a kalendár") gnome-clocks >/dev/null 2>&1 & ;;
+  "Aplikácie: počasie") term_hold '"$HOME/.local/bin/tucniak-weather.sh" full' ;;
+  "Aplikácie: archívy a kompresia") file-roller >/dev/null 2>&1 & ;;
+  "Aplikácie: torrent klient") transmission-gtk >/dev/null 2>&1 & ;;
   "Aplikácie:"*) if command -v fuzzel >/dev/null 2>&1; then fuzzel; else fuzzel; fi ;;
   # Nauč sa
   "Nauč sa: klávesové"*) "$HOME/.local/bin/tucniak-cheatsheet.sh" ;;
@@ -375,7 +385,7 @@ case "$choice" in
     else hyprctl keyword general:gaps_in 0 >/dev/null; hyprctl keyword general:gaps_out 0 >/dev/null; notify "Medzery vypnuté"; fi ;;
   "Prepínače: nočné svetlo") "$HOME/.local/bin/tucniak-nightlight.sh" ;;
   # Vzhľad
-  "Vzhľad: téma Navy a mint") "$HOME/.local/bin/tucniak-theme.sh" navy-mint ;;
+  "Vzhľad: téma Námornícka modrá a mätová") "$HOME/.local/bin/tucniak-theme.sh" navy-mint ;;
   "Vzhľad: téma Svetlá") "$HOME/.local/bin/tucniak-theme.sh" svetla ;;
   "Vzhľad: téma Tokyo Night") "$HOME/.local/bin/tucniak-theme.sh" tokyo-night ;;
   "Vzhľad: téma Teplá") "$HOME/.local/bin/tucniak-theme.sh" tepla ;;
@@ -383,7 +393,7 @@ case "$choice" in
   "Vzhľad: téma Catppuccin") "$HOME/.local/bin/tucniak-theme.sh" catppuccin ;;
   "Vzhľad: téma Nord") "$HOME/.local/bin/tucniak-theme.sh" nord ;;
   "Vzhľad: téma Dracula") "$HOME/.local/bin/tucniak-theme.sh" dracula ;;
-  "Vzhľad: pozadie Mint"*) set_wall "$WALLDIR/wallpaper-2-bodky.png" ;;
+  "Vzhľad: pozadie Mätové bodky") set_wall "$WALLDIR/wallpaper-2-bodky.png" ;;
   "Vzhľad: pozadie Vlny") set_wall "$WALLDIR/wallpaper-5-vlny.png" ;;
   "Vzhľad: pozadie Horizont") set_wall "$WALLDIR/wallpaper-7-horizont.png" ;;
   "Vzhľad: pozadie Kruhy") set_wall "$WALLDIR/wallpaper-8-kruhy.png" ;;

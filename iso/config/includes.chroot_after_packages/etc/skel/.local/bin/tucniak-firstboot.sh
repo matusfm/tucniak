@@ -114,7 +114,36 @@ if command -v zenity >/dev/null 2>&1; then
   kb=$(printf '%s\nsk\ncz\nus\nde\npl\nhu\nua\nfr\nes\nit\nnl\npt\nro\nhr\nsi\nbg\nrs\ngr\nse\ndk\nfi\nno\nlt\nlv\nee\nie\nmt\n' "$KBDEF" | awk '!seen[$0]++' | zenity --width=560 --height=420 --list --title="$T_KB" --column="$T_LAYOUT" 2>/dev/null)
   [ -n "$kb" ] && hyprctl keyword input:kb_layout "$kb" >/dev/null 2>&1 && \
     sed -i "s|kb_layout = .*|kb_layout = $kb|" "$HOME/.config/hypr/hyprland.conf" 2>/dev/null
-  tz=$(printf 'Europe/Bratislava\nEurope/Prague\nEurope/Vienna\nEurope/Berlin\nEurope/Warsaw\nEurope/Budapest\nEurope/Kyiv\nEurope/Paris\nEurope/Madrid\nEurope/Rome\nEurope/Amsterdam\nEurope/Lisbon\nEurope/Bucharest\nEurope/Zagreb\nEurope/Ljubljana\nEurope/Sofia\nEurope/Belgrade\nEurope/Athens\nEurope/Stockholm\nEurope/Copenhagen\nEurope/Helsinki\nEurope/Oslo\nEurope/Vilnius\nEurope/Riga\nEurope/Tallinn\nEurope/Dublin\nEurope/Malta\nUTC\n' | zenity --width=560 --height=420 --list --title="$T_TZ" --column="$T_ZONE" 2>/dev/null)
+  case "$LANGSEL" in
+    en) TZDEF="Europe/London" ;;
+    cs) TZDEF="Europe/Prague" ;;
+    de) TZDEF="Europe/Berlin" ;;
+    pl) TZDEF="Europe/Warsaw" ;;
+    hu) TZDEF="Europe/Budapest" ;;
+    uk) TZDEF="Europe/Kyiv" ;;
+    fr) TZDEF="Europe/Paris" ;;
+    es) TZDEF="Europe/Madrid" ;;
+    it) TZDEF="Europe/Rome" ;;
+    nl) TZDEF="Europe/Amsterdam" ;;
+    pt) TZDEF="Europe/Lisbon" ;;
+    ro) TZDEF="Europe/Bucharest" ;;
+    hr) TZDEF="Europe/Zagreb" ;;
+    sl) TZDEF="Europe/Ljubljana" ;;
+    bg) TZDEF="Europe/Sofia" ;;
+    sr) TZDEF="Europe/Belgrade" ;;
+    el) TZDEF="Europe/Athens" ;;
+    sv) TZDEF="Europe/Stockholm" ;;
+    da) TZDEF="Europe/Copenhagen" ;;
+    fi) TZDEF="Europe/Helsinki" ;;
+    nb) TZDEF="Europe/Oslo" ;;
+    lt) TZDEF="Europe/Vilnius" ;;
+    lv) TZDEF="Europe/Riga" ;;
+    et) TZDEF="Europe/Tallinn" ;;
+    ga) TZDEF="Europe/Dublin" ;;
+    mt) TZDEF="Europe/Malta" ;;
+    *) TZDEF="Europe/Bratislava" ;;
+  esac
+  tz=$(printf '%s\nEurope/Bratislava\nEurope/Prague\nEurope/Vienna\nEurope/Berlin\nEurope/Warsaw\nEurope/Budapest\nEurope/Kyiv\nEurope/Paris\nEurope/Madrid\nEurope/Rome\nEurope/Amsterdam\nEurope/Lisbon\nEurope/Bucharest\nEurope/Zagreb\nEurope/Ljubljana\nEurope/Sofia\nEurope/Belgrade\nEurope/Athens\nEurope/Stockholm\nEurope/Copenhagen\nEurope/Helsinki\nEurope/Oslo\nEurope/Vilnius\nEurope/Riga\nEurope/Tallinn\nEurope/Dublin\nEurope/Malta\nUTC\n' "$TZDEF" | awk '!seen[$0]++' | zenity --width=560 --height=420 --list --title="$T_TZ" --column="$T_ZONE" 2>/dev/null)
   [ -n "$tz" ] && timedatectl set-timezone "$tz" 2>/dev/null || true
   zenity --width=560 --height=300 --info --title="tucniaK." --text="$T_DONE" 2>/dev/null
 else

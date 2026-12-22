@@ -1,5 +1,10 @@
 # tucniaK. menu preklad SK -> NB, formát: slovenský text<TAB>norsk bokmål text
 Aplikácie: všetky aplikácie	Apper: alle apper
+Aplikácie: kalkulačka	Apper: kalkulator
+Aplikácie: hodiny a kalendár	Apper: klokke og kalender
+Aplikácie: počasie	Apper: vær
+Aplikácie: archívy a kompresia	Apper: arkiver og komprimering
+Aplikácie: torrent klient	Apper: torrentklient
 Nauč sa: klávesové skratky (Super+K)	Lær: hurtigtaster (Super+K)
 Nauč sa: o tucniaK.	Lær: om tucniaK.
 Nauč sa: čo je nové	Lær: hva er nytt
@@ -30,7 +35,7 @@ Prepínače: skryť/zobraziť lištu	Brytere: skjul/vis linje
 Prepínače: priehľadnosť okien	Brytere: vindusgjennomsiktighet
 Prepínače: medzery medzi oknami	Brytere: mellomrom mellom vinduer
 Prepínače: nočné svetlo	Brytere: nattlys
-Vzhľad: téma Navy a mint	Utseende: tema Navy og mint
+Vzhľad: téma Námornícka modrá a mätová	Utseende: tema Marineblå og mint
 Vzhľad: téma Svetlá	Utseende: tema Lys
 Vzhľad: téma Tokyo Night	Utseende: tema Tokyo Night
 Vzhľad: téma Teplá	Utseende: tema Varm
@@ -38,7 +43,7 @@ Vzhľad: téma Gruvbox	Utseende: tema Gruvbox
 Vzhľad: téma Catppuccin	Utseende: tema Catppuccin
 Vzhľad: téma Nord	Utseende: tema Nord
 Vzhľad: téma Dracula	Utseende: tema Dracula
-Vzhľad: pozadie Mint bodky	Utseende: bakgrunn Mint-prikker
+Vzhľad: pozadie Mätové bodky	Utseende: bakgrunn Mintprikker
 Vzhľad: pozadie Vlny	Utseende: bakgrunn Bølger
 Vzhľad: pozadie Horizont	Utseende: bakgrunn Horisont
 Vzhľad: pozadie Kruhy	Utseende: bakgrunn Sirkler

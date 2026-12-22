@@ -1,5 +1,10 @@
 # tucniaK. menu preklad SK -> EN, formát: slovenský text<TAB>english text
 Aplikácie: všetky aplikácie	Apps: all applications
+Aplikácie: kalkulačka	Apps: calculator
+Aplikácie: hodiny a kalendár	Apps: clock and calendar
+Aplikácie: počasie	Apps: weather
+Aplikácie: archívy a kompresia	Apps: archives and compression
+Aplikácie: torrent klient	Apps: torrent client
 Nauč sa: klávesové skratky (Super+K)	Learn: keyboard shortcuts (Super+K)
 Nauč sa: o tucniaK.	Learn: about tucniaK.
 Nauč sa: čo je nové	Learn: what's new
@@ -30,7 +35,7 @@ Prepínače: skryť/zobraziť lištu	Toggle: hide/show bar
 Prepínače: priehľadnosť okien	Toggle: window transparency
 Prepínače: medzery medzi oknami	Toggle: window gaps
 Prepínače: nočné svetlo	Toggle: night light
-Vzhľad: téma Navy a mint	Style: theme Navy and mint
+Vzhľad: téma Námornícka modrá a mätová	Style: theme Navy blue and mint
 Vzhľad: téma Svetlá	Style: theme Light
 Vzhľad: téma Tokyo Night	Style: theme Tokyo Night
 Vzhľad: téma Teplá	Style: theme Warm
@@ -38,7 +43,7 @@ Vzhľad: téma Gruvbox	Style: theme Gruvbox
 Vzhľad: téma Catppuccin	Style: theme Catppuccin
 Vzhľad: téma Nord	Style: theme Nord
 Vzhľad: téma Dracula	Style: theme Dracula
-Vzhľad: pozadie Mint bodky	Style: wallpaper Mint dots
+Vzhľad: pozadie Mätové bodky	Style: wallpaper Mint dots
 Vzhľad: pozadie Vlny	Style: wallpaper Waves
 Vzhľad: pozadie Horizont	Style: wallpaper Horizon
 Vzhľad: pozadie Kruhy	Style: wallpaper Circles
