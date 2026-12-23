@@ -210,6 +210,7 @@ cmatrix
 nwg-displays
 imagemagick
 cryptsetup
+cryptsetup-initramfs
 cups
 system-config-printer
 sane-airscan
