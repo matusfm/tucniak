@@ -1,6 +1,6 @@
 # tucniaK. zmeny
 
-## 1.3 (pripravuje sa)
+## 1.3 (23. december 2026)
 
 - Nové jazyky: čeština, nemčina, poľština, maďarčina, ukrajinčina, francúzština, španielčina, taliančina, holandčina, portugalčina, rumunčina, chorvátčina, slovinčina, bulharčina, srbčina, gréčtina, švédčina, dánčina, fínčina, nórčina, litovčina, lotyština, estónčina, írčina a maltčina. To sú všetky jazyky z európskeho zoznamu, spolu so slovenčinou a angličtinou 27. Menu, privítanie, ťahák, sprievodca prvým bootom, locale aj klávesnica.
 - Voliteľný balíček Európske služby v menu Balíčky: Vivaldi, Proton Mail, Proton Drive, Tuta, Collabora Office, Organic Maps, OsmAnd, Element, Threema, Joplin, Proton Pass, Proton VPN, Mullvad VPN, DeepL, Le Chat, Qobuz, Deezer, Mastodon a PeerTube. Nič sa neinštaluje samo, vyberáš si po jednej službe.
