@@ -6,8 +6,8 @@
 
 Debian 13 stable with Hyprland, put together as a building kit for people
 who know Debian and want a modern tiling desktop without moving to Arch
-or sid. Slovak and English environment from the first boot: you pick the
-language in the wizard, along with locale, keyboard and timezone.
+or sid. 27 European languages from the first boot: you pick the language in
+the wizard, along with locale, keyboard and timezone.
 
 It is a live distribution: try it from a USB stick without installing
 and without writing to your disk, install it with Calamares if you like
@@ -32,13 +32,17 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 - Bottom dock and a full Omarchy and Armbian style category menu
   (Apps, Learn, Trigger, Style, Setup, Install including packages,
   web apps, AI agents, gaming and Docker, Remove, Update, System),
-  searchable by typing, in Slovak and English, Super+M
+  searchable by typing, in 27 European languages, Super+M
 - Brave Origin as the default browser, VSCodium, neovim, foot terminal,
   Thunar file manager, fuzzel launcher, swaync notifications, awww
-  wallpapers, pwvucontrol volume. Deliberately no LibreOffice and no
-  mpv, to keep the system light; both are one menu click away.
-- Slovak and English: language choice at first boot and in Setup,
-  menu, welcome and cheat sheet in both languages
+  wallpapers, pwvucontrol volume. Deliberately no LibreOffice,
+  to keep the system light; it is one menu click away.
+- 27 European languages: language choice at first boot and in Setup,
+  menu, welcome and cheat sheet in the chosen language
+- Optional European services bundle: Vivaldi, Proton, Tuta, Collabora
+  Office, Organic Maps, Element, Joplin, Mullvad VPN, DeepL, Mistral
+  Le Chat, Qobuz, Deezer, Mastodon, PeerTube and more, installed only
+  on click, service by service
 - 8 themes, ufw firewall on from the first boot, encrypted disk by
   default in the installer, no-trace mode in the boot menu, Tor Browser
   as an optional app, clipboard cleared on lock
@@ -47,7 +51,7 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
   (Super+Shift+V), polkit agent, gnome-keyring
 - Bluetooth, GUI network and sound settings, media keys, PDF, images
   and archives, Papirus icons, Bibata cursor, fastfetch
-- Plymouth boot splash with the logo and ten wallpapers, Mint dots
+- Plymouth boot splash with the logo and ten wallpapers, Mätové bodky
   by default
 - Calamares installer with its own branding
 
@@ -74,16 +78,18 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 
 ## Download
 
-The current release is 1.2 (21 December 2026): redesigned Super menu with categories and icons, optional app bundles, Halloy IRC client with preset #tucniak channels, hardware detection and thinkfan. The release page and
+The current release is 1.3 (23 December 2026): 27 European languages,
+an optional European services bundle, installer timezone by chosen
+language, weather in the top bar and small extras. The release page and
 checksum are at https://kacmar.online/tucniak
-ISO: https://files.kacmar.online/tucniak/tucniaK-1.2-amd64.iso
-(3,225,354,240 bytes, about 3.0 GB)
-SHA256: `79e0ab2e67b1676357bae70c8261865c59f4449af58fa8305fb88ebe7c24270b`
+ISO: https://files.kacmar.online/tucniak/tucniaK-1.3-amd64.iso
+(3,275,489,280 bytes, about 3.1 GB)
+SHA256: `31c18981ed042c9aad7dfe09b82f1ef7a88d288a7aaed22f8ce696eb027ab639`
 Checksum file, GPG signature and torrent are next to the ISO:
-`tucniaK-1.2-amd64.iso.sha256`, `tucniaK-1.2-amd64.iso.asc` and
-`tucniaK-1.2-amd64.iso.torrent` in
+`tucniaK-1.3-amd64.iso.sha256`, `tucniaK-1.3-amd64.iso.asc` and
+`tucniaK-1.3-amd64.iso.torrent` in
 https://files.kacmar.online/tucniak/
-Magnet: `magnet:?xt=urn:btih:18d3fdf4073d409c2e43e28f3f79d3b917172602&dn=tucniaK-1.2-amd64.iso`
+Magnet: `magnet:?xt=urn:btih:7ecafe0148ec072f54161a595300773634a17dc5&dn=tucniaK-1.3-amd64.iso`
 Write it to USB with balenaEtcher, Ventoy or `dd`, boot it live without
 installing, and install from the installer icon in the dock (Calamares also starts by itself in the live system; click Exit / Zrušiť to just try it, live lock password is tucniak). Verify the
 ISO signature with the public key `tucniak-public.asc` in this
@@ -127,7 +133,7 @@ Mind the suffix: live-build silently skips local packages without the
 Then:
 
 ```sh
-sudo ./build.sh 1.2
+sudo ./build.sh 1.3
 ```
 
 The script checks the .deb packages, runs `lb build` in `iso/` and
@@ -136,6 +142,10 @@ checksum.
 
 ## Versions
 
+- 1.3 was released on 23 December 2026: 27 European languages,
+  optional European services bundle, installer timezone by language,
+  weather in the top bar, calculator, clock, archives and torrent
+  client, LUKS install and boot verified in a virtual machine.
 - 1.2 was released on 21 December 2026: Super menu with
   categories and icons, Super alone opens the menu, fastfetch logo,
   hardware detection, thinkfan, mpv and imv, low battery warnings,

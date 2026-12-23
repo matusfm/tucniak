@@ -4,7 +4,7 @@ Instructions for AI agents (and humans) asked to install tucniaK. from
 https://github.com/matusfm/tucniak or https://kacmar.online/tucniak
 
 tucniaK. is a live Linux distribution: Debian 13 stable + Hyprland,
-Slovak and English. It can be tried live from USB without installing,
+27 European languages. It can be tried live from USB without installing,
 installed to disk with the Calamares installer, run in a virtual machine,
 built from this repository, or applied as configs on an existing Debian.
 
@@ -20,28 +20,28 @@ built from this repository, or applied as configs on an existing Debian.
 
 ## Option A: Download the ISO and install (recommended)
 
-Current release: 1.1.1 (21 December 2026), a fix release for the Calamares install crash in 1.1. Only the newest version stays downloadable. Always check
+Current release: 1.3 (23 December 2026), with 27 European languages and an optional European services bundle. Always check
 https://kacmar.online/tucniak for the current version, size and SHA256
 before downloading.
 
 ```sh
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.1.1-amd64.iso
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.1.1-amd64.iso.sha256
-sha256sum -c tucniaK-1.1.1-amd64.iso.sha256
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.3-amd64.iso
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.3-amd64.iso.sha256
+sha256sum -c tucniaK-1.3-amd64.iso.sha256
 ```
 
-Expected SHA256 for 1.1.1:
-`a6612ec220f192c41975f2cc07f3851dd639edfbc5e6a7049f4a453d81a0ee39`
-ISO size: 3 155 410 944 bytes (about 3.0 GB).
+Expected SHA256 for 1.3:
+`31c18981ed042c9aad7dfe09b82f1ef7a88d288a7aaed22f8ce696eb027ab639`
+ISO size: 3 275 489 280 bytes (about 3.1 GB).
 
 GPG signature (the `.asc` file is published next to the ISO):
 
 ```sh
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.1.1-amd64.iso.asc
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.3-amd64.iso.asc
 curl -LO https://files.kacmar.online/tucniak/tucniak-public.asc
 gpg --import tucniak-public.asc
 gpg --fingerprint tucniak@kacmar.online
-gpg --verify tucniaK-1.1.1-amd64.iso.asc tucniaK-1.1.1-amd64.iso
+gpg --verify tucniaK-1.3-amd64.iso.asc tucniaK-1.3-amd64.iso
 ```
 
 The fingerprint must be
@@ -52,9 +52,9 @@ certified with a trusted signature is normal on first import; the
 fingerprint match is what matters. The signature must say Good signature.
 
 A torrent with a web seed is published next to the ISO as
-`tucniaK-1.1.1-amd64.iso.torrent`:
-https://files.kacmar.online/tucniak/tucniaK-1.1.1-amd64.iso.torrent
-Magnet: `magnet:?xt=urn:btih:66df247b318bd3d82e3b82e1fe4392c7b571e7f5&dn=tucniaK-1.1.1-amd64.iso`
+`tucniaK-1.3-amd64.iso.torrent`:
+https://files.kacmar.online/tucniak/tucniaK-1.3-amd64.iso.torrent
+Magnet: `magnet:?xt=urn:btih:7ecafe0148ec072f54161a595300773634a17dc5&dn=tucniaK-1.3-amd64.iso`
 
 ### Write to USB
 
@@ -63,7 +63,7 @@ Writing destroys everything on that device.
 
 ```sh
 lsblk
-sudo dd if=tucniaK-1.1.1-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
+sudo dd if=tucniaK-1.3-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
 sync
 ```
 
@@ -80,7 +80,7 @@ Ventoy (copy the ISO file onto the Ventoy drive).
    (password `tucniak` if a lock screen asks).
 4. To install, click "Inštalovať tucniaK." / "Install tucniaK." on the
    desktop. This starts Calamares.
-5. In Calamares choose language (Slovenčina / English), keyboard,
+5. In Calamares choose one of 27 European languages, keyboard,
    timezone, disk and user account. Encrypted disk (LUKS) is offered
    and recommended. Confirm the target disk with the user before the
    final install step; Calamares erases the chosen partition/disk.
@@ -94,7 +94,7 @@ The ISO boots in VirtualBox and QEMU/KVM. Give it at least 2 vCPU,
 
 ```sh
 qemu-system-x86_64 -enable-kvm -m 4096 -smp 4 \
-  -cdrom tucniaK-1.1.1-amd64.iso -boot d
+  -cdrom tucniaK-1.3-amd64.iso -boot d
 ```
 
 ## Option B: Build the ISO from this repository
@@ -142,11 +142,11 @@ for the exact package set.
 Then build:
 
 ```sh
-sudo ./build.sh 1.1.1
+sudo ./build.sh 1.3
 ```
 
 This runs `lb build` in `iso/` and produces
-`tucniaK-1.1.1-amd64.iso` plus a `.sha256` file in the repository root.
+`tucniaK-1.3-amd64.iso` plus a `.sha256` file in the repository root.
 Boot-test the ISO in a VM before writing it to USB.
 
 ## Option C: Configs on an existing Debian / update 1.0 to 1.1
@@ -173,7 +173,7 @@ packages (Hyprland from trixie-backports, waybar, foot, fuzzel,
 swaync, Thunar, Brave Origin, VSCodium and the rest of
 `iso/config/package-lists/`) must be installed first.
 
-## What is inside (1.1.1)
+## What is inside (1.3)
 
 - Debian 13 stable, Hyprland from trixie-backports, greetd + tuigreet
 - Brave Origin browser, Thunar file manager, foot terminal, VSCodium,
@@ -183,16 +183,18 @@ swaync, Thunar, Brave Origin, VSCodium and the rest of
   volume, CPU, RAM, updates, bluetooth, battery, brightness), bottom dock
 - Omarchy/Armbian-style menu (Super+M): Apps, Learn, Trigger, Style,
   Setup, Install (packages, web apps, AI agents, gaming, Docker),
-  Remove, Update, System; searchable, Slovak and English
+  Remove, Update, System; searchable, 27 European languages
 - 8 themes, 10 wallpapers, Plymouth splash, hyprlock/hypridle,
   screenshots, clipboard history (cleared on lock), night light
-- Slovak and English: language choice in the first-boot wizard and in
-  Setup, locale, keyboard and menu switch together
+- 27 European languages: language choice in the first-boot wizard and
+  in Setup, locale, keyboard, timezone and menu switch together
+- Optional European services bundle, installed only on click, service
+  by service; weather in the top bar without an account or key
 - Security: ufw firewall on by default, encrypted disk offered by
   default in the installer, no-trace live boot option, Tor Browser as
   an optional install from the menu
-- Deliberately no LibreOffice and no mpv, to stay light; both are one
-  menu install away
+- Deliberately no LibreOffice, to stay light; it is one menu install
+  away
 
 Key shortcuts: Super+Return terminal, Super+Space launcher, Super+M
 menu, Super+K shortcut cheat sheet, Super+B browser, Super+E files,
