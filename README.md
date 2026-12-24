@@ -27,8 +27,9 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 - Debian 13 (trixie) including contrib, non-free and non-free-firmware,
   wifi and microcode firmware, Hyprland from trixie-backports
 - Top bar (waybar) with the penguin as the menu button, workspaces,
-  clock and icon modules: wifi, volume, CPU, RAM, updates, bluetooth,
-  battery, brightness and power
+  a caffeine toggle before the date showing on or off, clock and icon
+  modules: wifi, volume, CPU, RAM, updates, bluetooth, battery,
+  brightness and power
 - Bottom dock and a full Omarchy and Armbian style category menu
   (Apps, Learn, Trigger, Style, Setup, Install including packages,
   web apps, AI agents, gaming and Docker, Remove, Update, System),

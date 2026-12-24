@@ -10,6 +10,7 @@
     "hyprland/window"
   ],
   "modules-center": [
+    "custom/caffeine",
     "clock",
     "custom/weather"
   ],
@@ -27,6 +28,13 @@
   ],
   "hyprland/workspaces": {
     "format": "{id}"
+  },
+  "custom/caffeine": {
+    "exec": "$HOME/.local/bin/tucniak-caffeine.sh status",
+    "return-type": "json",
+    "interval": 5,
+    "tooltip": true,
+    "on-click": "$HOME/.local/bin/tucniak-caffeine.sh toggle"
   },
   "clock": {
     "locale": "sk_SK.UTF-8",
