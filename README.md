@@ -66,7 +66,7 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 | --- | --- |
 | Super+Return | terminal (foot) |
 | Super+Space | app launcher (fuzzel) |
-| Super | tucniaK. menu (Super+M also works) |
+| Super+M | tucniaK. menu |
 | Super+K | shortcut cheat sheet |
 | Super+B | browser (Brave Origin) |
 | Super+E | file manager (Thunar) |

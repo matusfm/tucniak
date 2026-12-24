@@ -1,5 +1,9 @@
 # tucniaK. changes
 
+## Unreleased
+
+- The menu opens with Super+M only. Pressing Super alone no longer opens it.
+
 ## 1.4 (24 December 2026)
 
 - apK.y shop integrated: curated catalogue with individual app choice (a category never installs as a whole), European services, all APT packages, installed state and updates in one place, simulation and confirmation before every install. System tools: graphical updates, printer and scanner, fwupd firmware, restic home backup with scheduling and restore, migration from Windows including NTFS and BitLocker, codecs and fonts, fingerprint. Signed catalogue shared with the menu and the text apK.y. voxtype local dictation as an optional item.

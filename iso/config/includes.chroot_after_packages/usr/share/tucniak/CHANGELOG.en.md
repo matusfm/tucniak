@@ -1,5 +1,9 @@
 # tucniaK. changes
 
+## Unreleased
+
+- The menu opens with Super+M only. Pressing Super alone no longer opens it.
+
 ## 1.4 (24 December 2026)
 
 - apK.y shop integrated: curated catalogue with individual app choice, updates and system tools, simulation and confirmation before every install.
