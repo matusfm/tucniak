@@ -77,6 +77,7 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 | Super+L | lock screen |
 | Super+1 to 5 | workspace |
 | Super+Shift+1 to 5 | move window to workspace |
+| Double-click desktop | wallpaper picker, like Omarchy |
 | Print | screenshot of the whole screen |
 | Super+Shift+S | screenshot of a selection |
 | Super+Shift+V | clipboard history |

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Double-clicking the empty desktop opens the wallpaper picker, like Omarchy. The same ten wallpapers as in the Style menu, with previews, and the choice is saved across restarts. Clicks in windows, the top bar and the dock behave as before.
 - Plasma System Settings no longer shows in the menu or the launcher. It arrived as a dependency, has no modules in tucniaK. and opened empty with "no items match the search". The menu now respects OnlyShowIn/NotShowIn and hides the Plasma settings entries; real setup stays in the Setup menu.
 - The menu opens with Super+M only. Pressing Super alone no longer opens it.
 - Top bar clock: the date is mint, the time is white like the weather. The weekday now follows the chosen language, the Waybar clock locale is set explicitly and updated by the language switcher, it no longer stays in English.
