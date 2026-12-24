@@ -1,4 +1,4 @@
-* { font-family: Inter, "Noto Sans", sans-serif; font-size: 13px; border: none; border-radius: 0; }
+* { font-family: Inter, "Noto Sans", sans-serif; font-size: 14px; border: none; border-radius: 0; }
 window#waybar { background: rgba(7,26,43,0.94); color: #eef5f7; border-bottom: 1px solid rgba(127,224,176,0.35); }
 #workspaces button { padding: 0 10px; color: #7fe0b0; background: transparent; }
 #workspaces button.active { background: #7fe0b0; color: #071a2b; border-radius: 8px; }
@@ -6,5 +6,5 @@ window#waybar { background: rgba(7,26,43,0.94); color: #eef5f7; border-bottom: 1
 #clock { color: #eef5f7; font-weight: bold; }
 #image { padding: 0 1px 0 8px; }
 #custom-menu { color: #7fe0b0; font-weight: bold; padding: 0 10px 0 2px; }
-#custom-power { color: #ff8a8a; font-size: 16px; padding: 0 14px 0 10px; }
+#custom-power { color: #ff8a8a; font-size: 17px; padding: 0 14px 0 10px; }
 #custom-menu:hover, #custom-power:hover, #network:hover, #pulseaudio:hover { background: rgba(127,224,176,0.18); border-radius: 8px; }
