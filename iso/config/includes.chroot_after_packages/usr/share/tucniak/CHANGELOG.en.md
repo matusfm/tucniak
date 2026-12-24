@@ -1,5 +1,9 @@
 # tucniaK. changes
 
+## 1.4 (24 December 2026)
+
+- apK.y shop integrated: curated catalogue with individual app choice, updates and system tools, simulation and confirmation before every install.
+
 ## 1.3 (23 December 2026)
 
 - New languages: Czech, German, Polish, Hungarian, Ukrainian, French, Spanish, Italian, Dutch, Portuguese, Romanian, Croatian, Slovenian, Bulgarian, Serbian, Greek, Swedish, Danish, Finnish, Norwegian, Lithuanian, Latvian, Estonian, Irish and Maltese. That is every language on the European list, 27 in total with Slovak and English. Menu, welcome, cheat sheet, first boot wizard, locale and keyboard.

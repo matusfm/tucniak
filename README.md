@@ -37,6 +37,11 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
   Thunar file manager, fuzzel launcher, swaync notifications, awww
   wallpapers, pwvucontrol volume. Deliberately no LibreOffice,
   to keep the system light; it is one menu click away.
+- apK.y shop: curated catalogue, individual app choice, a category
+  never installs as a whole, European services and all APT packages,
+  simulation and confirmation before install, system tools for updates,
+  printer and scanner, firmware, backup, Windows migration, codecs,
+  fonts and fingerprint
 - 27 European languages: language choice at first boot and in Setup,
   menu, welcome and cheat sheet in the chosen language
 - Optional European services bundle: Vivaldi, Proton, Tuta, Collabora
@@ -78,18 +83,18 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 
 ## Download
 
-The current release is 1.3 (23 December 2026): 27 European languages,
-an optional European services bundle, installer timezone by chosen
-language, weather in the top bar and small extras. The release page and
+The current release is 1.4 (24 December 2026): the apK.y shop with
+individual app choice, system tools, 27 European languages and an
+optional European services bundle. The release page and
 checksum are at https://kacmar.online/tucniak
-ISO: https://files.kacmar.online/tucniak/tucniaK-1.3-amd64.iso
-(3,275,489,280 bytes, about 3.1 GB)
-SHA256: `31c18981ed042c9aad7dfe09b82f1ef7a88d288a7aaed22f8ce696eb027ab639`
+ISO: https://files.kacmar.online/tucniak/tucniaK-1.4-amd64.iso
+(3,312,156,672 bytes, about 3.1 GB)
+SHA256: `cf9b83cb8dd1ba81cbc6d6a993dc75647a6ca5ba201c7ee5cf2b7a366589947f`
 Checksum file, GPG signature and torrent are next to the ISO:
-`tucniaK-1.3-amd64.iso.sha256`, `tucniaK-1.3-amd64.iso.asc` and
-`tucniaK-1.3-amd64.iso.torrent` in
+`tucniaK-1.4-amd64.iso.sha256`, `tucniaK-1.4-amd64.iso.asc` and
+`tucniaK-1.4-amd64.iso.torrent` in
 https://files.kacmar.online/tucniak/
-Magnet: `magnet:?xt=urn:btih:7ecafe0148ec072f54161a595300773634a17dc5&dn=tucniaK-1.3-amd64.iso`
+Magnet: `magnet:?xt=urn:btih:bd2d4bc6c5beb31b804f61d4e1ed379c20032da7&dn=tucniaK-1.4-amd64.iso`
 Write it to USB with balenaEtcher, Ventoy or `dd`, boot it live without
 installing, and install from the installer icon in the dock (Calamares also starts by itself in the live system; click Exit / Zrušiť to just try it, live lock password is tucniak). Verify the
 ISO signature with the public key `tucniak-public.asc` in this
@@ -133,7 +138,7 @@ Mind the suffix: live-build silently skips local packages without the
 Then:
 
 ```sh
-sudo ./build.sh 1.3
+sudo ./build.sh 1.4
 ```
 
 The script checks the .deb packages, runs `lb build` in `iso/` and
@@ -142,6 +147,9 @@ checksum.
 
 ## Versions
 
+- 1.4 was released on 24 December 2026: apK.y shop and system tools,
+  signed catalogue shared with the menu and the text apK.y, voxtype
+  local dictation as an optional item.
 - 1.3 was released on 23 December 2026: 27 European languages,
   optional European services bundle, installer timezone by language,
   weather in the top bar, calculator, clock, archives and torrent

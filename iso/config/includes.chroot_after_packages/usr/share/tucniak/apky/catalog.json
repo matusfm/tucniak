@@ -1,0 +1,737 @@
+{
+ "items": [
+  {
+   "added": "2026-12-23",
+   "category": "Kancelária",
+   "curated": true,
+   "desc": "Kancelársky balík, dokumenty, tabuľky a prezentácie.",
+   "icon": "libreoffice-startcenter",
+   "id": "kancelaria-libreoffice",
+   "name": "LibreOffice",
+   "packages": [
+    "libreoffice"
+   ],
+   "ram_mb": 350,
+   "size": "~800 MB",
+   "source": "apt",
+   "staff_pick": true
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Tvorba",
+   "curated": true,
+   "desc": "Úprava fotiek a obrázkov.",
+   "icon": "gimp",
+   "id": "tvorba-gimp",
+   "name": "GIMP",
+   "packages": [
+    "gimp"
+   ],
+   "ram_mb": 500,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": true
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Tvorba",
+   "curated": true,
+   "desc": "Kreslenie a maľovanie.",
+   "icon": "krita",
+   "id": "tvorba-krita",
+   "name": "Krita",
+   "packages": [
+    "krita"
+   ],
+   "ram_mb": 500,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Tvorba",
+   "curated": true,
+   "desc": "Vektorová grafika.",
+   "icon": "inkscape",
+   "id": "tvorba-inkscape",
+   "name": "Inkscape",
+   "packages": [
+    "inkscape"
+   ],
+   "ram_mb": 400,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Tvorba",
+   "curated": true,
+   "desc": "3D modelovanie a animácia.",
+   "icon": "blender",
+   "id": "tvorba-blender",
+   "name": "Blender",
+   "packages": [
+    "blender"
+   ],
+   "ram_mb": 800,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Tvorba",
+   "curated": true,
+   "desc": "Strih videa.",
+   "icon": "kdenlive",
+   "id": "tvorba-kdenlive",
+   "name": "Kdenlive",
+   "packages": [
+    "kdenlive"
+   ],
+   "ram_mb": 600,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Tvorba",
+   "curated": true,
+   "desc": "Nahrávanie a streamovanie obrazovky.",
+   "icon": "obs-studio",
+   "id": "tvorba-obs-studio",
+   "name": "OBS Studio",
+   "packages": [
+    "obs-studio"
+   ],
+   "ram_mb": 500,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Tvorba",
+   "curated": true,
+   "desc": "Úprava zvuku.",
+   "icon": "audacity",
+   "id": "tvorba-audacity",
+   "name": "Audacity",
+   "packages": [
+    "audacity"
+   ],
+   "ram_mb": 300,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Hry",
+   "curated": true,
+   "desc": "Správca hier z rôznych zdrojov.",
+   "icon": "lutris",
+   "id": "hry-lutris",
+   "name": "Lutris",
+   "packages": [
+    "lutris"
+   ],
+   "ram_mb": 400,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": true
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Hry",
+   "curated": true,
+   "desc": "Emulátory retro konzol a počítačov.",
+   "icon": "retroarch",
+   "id": "hry-retroarch",
+   "name": "RetroArch",
+   "packages": [
+    "retroarch"
+   ],
+   "ram_mb": 400,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Hry",
+   "curated": true,
+   "desc": "Mikrokompozitor pre hry, škálovanie a limity FPS.",
+   "icon": "input-gaming",
+   "id": "hry-gamescope",
+   "name": "Gamescope",
+   "packages": [
+    "gamescope"
+   ],
+   "ram_mb": 200,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Hry",
+   "curated": true,
+   "desc": "Streamovanie hier z iného počítača.",
+   "icon": "moonlight",
+   "id": "hry-moonlight-qt",
+   "name": "Moonlight",
+   "packages": [
+    "moonlight-qt"
+   ],
+   "ram_mb": 300,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Vývoj",
+   "curated": true,
+   "desc": "Verziovanie kódu.",
+   "icon": "git",
+   "id": "vyvoj-git",
+   "name": "Git",
+   "packages": [
+    "git"
+   ],
+   "ram_mb": 100,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": true
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Vývoj",
+   "curated": true,
+   "desc": "Základné nástroje na kompiláciu programov.",
+   "icon": "applications-development",
+   "id": "vyvoj-build-essential",
+   "name": "Kompilátory (build-essential)",
+   "packages": [
+    "build-essential"
+   ],
+   "ram_mb": 200,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Vývoj",
+   "curated": true,
+   "desc": "Textový editor v termináli.",
+   "icon": "nvim",
+   "id": "vyvoj-neovim",
+   "name": "Neovim",
+   "packages": [
+    "neovim"
+   ],
+   "ram_mb": 100,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Vývoj",
+   "curated": true,
+   "desc": "Viac terminálov v jednom okne.",
+   "icon": "utilities-terminal",
+   "id": "vyvoj-tmux",
+   "name": "Tmux",
+   "packages": [
+    "tmux"
+   ],
+   "ram_mb": 50,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Vývoj",
+   "curated": true,
+   "desc": "Kontajnery iných distribúcií v termináli.",
+   "icon": "distrobox",
+   "id": "vyvoj-distrobox",
+   "name": "Distrobox",
+   "packages": [
+    "distrobox"
+   ],
+   "ram_mb": 200,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Vývoj",
+   "curated": true,
+   "desc": "Kontajnery bez démona.",
+   "icon": "podman",
+   "id": "vyvoj-podman",
+   "name": "Podman",
+   "packages": [
+    "podman"
+   ],
+   "ram_mb": 200,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Komunikácia",
+   "curated": true,
+   "desc": "Poštový klient.",
+   "icon": "thunderbird",
+   "id": "komunikacia",
+   "name": "Thunderbird",
+   "packages": [
+    "thunderbird"
+   ],
+   "ram_mb": 350,
+   "size": "~300 MB",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Komunikácia",
+   "curated": true,
+   "desc": "Signal, Flatpak.",
+   "icon": "org.signal.Signal",
+   "id": "komunikacia-signal",
+   "name": "Signal",
+   "packages": [
+    "org.signal.Signal"
+   ],
+   "ram_mb": 300,
+   "size": "Flatpak",
+   "source": "flatpak",
+   "staff_pick": true
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Komunikácia",
+   "curated": true,
+   "desc": "Obsidian, Flatpak.",
+   "icon": "md.obsidian.Obsidian",
+   "id": "komunikacia-obsidian",
+   "name": "Obsidian",
+   "packages": [
+    "md.obsidian.Obsidian"
+   ],
+   "ram_mb": 350,
+   "size": "Flatpak",
+   "source": "flatpak",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Systém",
+   "curated": true,
+   "desc": "Grafická správa virtuálnych strojov. Samostatná appka, QEMU a libvirt si vieš pridať zvlášť.",
+   "icon": "virt-manager",
+   "id": "virtualizacia-virt-manager",
+   "name": "virt-manager",
+   "packages": [
+    "virt-manager"
+   ],
+   "ram_mb": 500,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Systém",
+   "curated": true,
+   "desc": "Emulátor a virtualizácia počítačov. Samostatná položka, virt-manager si vieš pridať zvlášť.",
+   "icon": "virt-manager",
+   "id": "virtualizacia-qemu",
+   "name": "QEMU",
+   "packages": [
+    "qemu-system-x86"
+   ],
+   "ram_mb": 500,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Systém",
+   "curated": true,
+   "desc": "Služba na správu virtuálnych strojov. Samostatná položka, virt-manager a QEMU si vieš pridať zvlášť.",
+   "icon": "virt-manager",
+   "id": "virtualizacia-libvirt",
+   "name": "libvirt",
+   "packages": [
+    "libvirt-daemon-system"
+   ],
+   "ram_mb": 500,
+   "size": "jedna appka",
+   "source": "apt",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Nórsko, oficiálny APT repozitár.",
+   "european": true,
+   "icon": "vivaldi",
+   "id": "vivaldi",
+   "name": "Vivaldi",
+   "packages": [
+    "vivaldi-stable"
+   ],
+   "ram_mb": 500,
+   "size": "prehliadač",
+   "source": "apt-repo",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Švajčiarsko, oficiálny .deb (beta).",
+   "european": true,
+   "icon": "proton-mail",
+   "id": "proton-mail",
+   "name": "Proton Mail",
+   "packages": [
+    "proton-mail"
+   ],
+   "ram_mb": 300,
+   "size": "pošta",
+   "source": "deb",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Švajčiarsko, web appka.",
+   "european": true,
+   "icon": "folder-remote",
+   "id": "proton-drive",
+   "name": "Proton Drive",
+   "packages": [
+    "Proton Drive"
+   ],
+   "ram_mb": 250,
+   "size": "web",
+   "source": "webapp",
+   "staff_pick": false,
+   "url": "https://drive.proton.me"
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Nemecko, Flatpak.",
+   "european": true,
+   "icon": "com.tutanota.Tutanota",
+   "id": "tuta",
+   "name": "Tuta Mail",
+   "packages": [
+    "com.tutanota.Tutanota"
+   ],
+   "ram_mb": 250,
+   "size": "Flatpak",
+   "source": "flatpak",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Spojené kráľovstvo, Flatpak.",
+   "european": true,
+   "icon": "com.collaboraoffice.Office",
+   "id": "collabora",
+   "name": "Collabora Office",
+   "packages": [
+    "com.collaboraoffice.Office"
+   ],
+   "ram_mb": 350,
+   "size": "Flatpak",
+   "source": "flatpak",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Estónsko, Flatpak.",
+   "european": true,
+   "icon": "app.organicmaps.desktop",
+   "id": "organic-maps",
+   "name": "Organic Maps",
+   "packages": [
+    "app.organicmaps.desktop"
+   ],
+   "ram_mb": 200,
+   "size": "Flatpak",
+   "source": "flatpak",
+   "staff_pick": true
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Holandsko, web appka, mapa.",
+   "european": true,
+   "icon": "map-globe",
+   "id": "osmand",
+   "name": "OsmAnd",
+   "packages": [
+    "OsmAnd"
+   ],
+   "ram_mb": 250,
+   "size": "web",
+   "source": "webapp",
+   "staff_pick": false,
+   "url": "https://osmand.net/map"
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Spojené kráľovstvo, oficiálny APT repozitár.",
+   "european": true,
+   "icon": "element-desktop",
+   "id": "element",
+   "name": "Element",
+   "packages": [
+    "element-desktop"
+   ],
+   "ram_mb": 350,
+   "size": "chat",
+   "source": "apt-repo",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Švajčiarsko, Flatpak (beta).",
+   "european": true,
+   "icon": "ch.threema.threema-desktop",
+   "id": "threema",
+   "name": "Threema",
+   "packages": [
+    "ch.threema.threema-desktop"
+   ],
+   "ram_mb": 250,
+   "size": "Flatpak",
+   "source": "flatpak",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Francúzsko, Flatpak.",
+   "european": true,
+   "icon": "net.cozic.joplin_desktop",
+   "id": "joplin",
+   "name": "Joplin",
+   "packages": [
+    "net.cozic.joplin_desktop"
+   ],
+   "ram_mb": 300,
+   "size": "Flatpak",
+   "source": "flatpak",
+   "staff_pick": true
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Švajčiarsko, oficiálny .deb.",
+   "european": true,
+   "icon": "proton-pass",
+   "id": "proton-pass",
+   "name": "Proton Pass",
+   "packages": [
+    "proton-pass"
+   ],
+   "ram_mb": 200,
+   "size": "heslá",
+   "source": "deb",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Švajčiarsko, oficiálny APT repozitár.",
+   "european": true,
+   "icon": "proton-vpn-gnome-desktop",
+   "id": "proton-vpn",
+   "name": "Proton VPN",
+   "packages": [
+    "proton-vpn-gnome-desktop"
+   ],
+   "ram_mb": 150,
+   "size": "VPN",
+   "source": "apt-repo",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Švédsko, oficiálny APT repozitár.",
+   "european": true,
+   "icon": "mullvad-vpn",
+   "id": "mullvad",
+   "name": "Mullvad VPN",
+   "packages": [
+    "mullvad-vpn"
+   ],
+   "ram_mb": 100,
+   "size": "VPN",
+   "source": "apt-repo",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Nemecko, web appka.",
+   "european": true,
+   "icon": "accessories-dictionary",
+   "id": "deepl",
+   "name": "DeepL",
+   "packages": [
+    "DeepL"
+   ],
+   "ram_mb": 250,
+   "size": "web",
+   "source": "webapp",
+   "staff_pick": false,
+   "url": "https://www.deepl.com/translator"
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Francúzsko, web appka.",
+   "european": true,
+   "icon": "dialog-messages",
+   "id": "le-chat",
+   "name": "Le Chat (Mistral)",
+   "packages": [
+    "Le Chat"
+   ],
+   "ram_mb": 250,
+   "size": "web",
+   "source": "webapp",
+   "staff_pick": false,
+   "url": "https://chat.mistral.ai"
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Francúzsko, web appka.",
+   "european": true,
+   "icon": "multimedia-audio-player",
+   "id": "qobuz",
+   "name": "Qobuz",
+   "packages": [
+    "Qobuz"
+   ],
+   "ram_mb": 250,
+   "size": "web",
+   "source": "webapp",
+   "staff_pick": false,
+   "url": "https://play.qobuz.com"
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Francúzsko, web appka.",
+   "european": true,
+   "icon": "multimedia-audio-player",
+   "id": "deezer",
+   "name": "Deezer",
+   "packages": [
+    "Deezer"
+   ],
+   "ram_mb": 250,
+   "size": "web",
+   "source": "webapp",
+   "staff_pick": false,
+   "url": "https://www.deezer.com"
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Nemecko, Flatpak klient.",
+   "european": true,
+   "icon": "dev.geopjr.Tuba",
+   "id": "mastodon",
+   "name": "Mastodon (Tuba)",
+   "packages": [
+    "dev.geopjr.Tuba"
+   ],
+   "ram_mb": 250,
+   "size": "Flatpak",
+   "source": "flatpak",
+   "staff_pick": false
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Európske služby",
+   "curated": true,
+   "desc": "Francúzsko, web appka.",
+   "european": true,
+   "icon": "multimedia-video-player",
+   "id": "peertube",
+   "name": "PeerTube",
+   "packages": [
+    "PeerTube"
+   ],
+   "ram_mb": 250,
+   "size": "web",
+   "source": "webapp",
+   "staff_pick": false,
+   "url": "https://joinpeertube.org"
+  },
+  {
+   "added": "2026-12-23",
+   "category": "Systém",
+   "curated": true,
+   "desc": "Lokálne diktovanie reči do textu bez cloudu, stavané na Hyprland a Wayland keybindingy. Modely Whisper a Parakeet. Pred zaradením do releasu otestovať na Debian a Hyprland a slovenčinu cez Whisper. Myna od Canonicalu zostáva bokom, kým nedozreje, je to technology preview cielené najmä na GNOME.",
+   "icon": "audio-input-microphone",
+   "id": "voxtype",
+   "name": "voxtype (lokálne diktovanie)",
+   "optional": true,
+   "packages": [
+    "voxtype"
+   ],
+   "ram_mb": 800,
+   "size": "model podľa výberu",
+   "source": "apt-repo",
+   "staff_pick": true,
+   "status": "test Hyprland a slovenčina"
+  }
+ ],
+ "version": 5
+}

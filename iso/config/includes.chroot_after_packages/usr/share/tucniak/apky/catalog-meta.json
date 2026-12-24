@@ -1,0 +1,11 @@
+{
+ "catalog": "catalog.json",
+ "sha256": "5782151a2e7fb1b8e7589eb29749ad3918270eac279fbac2882fa4a57fe81baa",
+ "signature": "catalog.json.asc",
+ "public_key": "apky-catalog.pub.asc",
+ "consumers": [
+  "apky.py (graficke)",
+  "menu tucniaK.",
+  "apky-text.py (pinK.vin)"
+ ]
+}

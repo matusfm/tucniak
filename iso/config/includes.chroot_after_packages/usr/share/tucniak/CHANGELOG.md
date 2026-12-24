@@ -1,5 +1,9 @@
 # tucniaK. zmeny
 
+## 1.4 (24. decembra 2026)
+
+- apK.y obchod integrovaný: kurátorovaný katalóg s výberom jednotlivých appiek (kategória sa nikdy neinštaluje celá), európske služby, všetky APT balíčky, nainštalovaný stav a aktualizácie na jednom mieste, simulácia a potvrdenie pred každou inštaláciou. Systémové nástroje: grafické aktualizácie, tlačiareň a skener, fwupd firmware, restic záloha domovského priečinka s plánovaním a obnovou, prechod z Windows vrátane NTFS a BitLockeru, kodeky a fonty, odtlačok prsta. Podpísaný katalóg zdieľaný s menu a textovým apK.y. voxtype lokálne diktovanie ako voliteľná položka.
+
 ## 1.3 (23. december 2026)
 
 - Nové jazyky: čeština, nemčina, poľština, maďarčina, ukrajinčina, francúzština, španielčina, taliančina, holandčina, portugalčina, rumunčina, chorvátčina, slovinčina, bulharčina, srbčina, gréčtina, švédčina, dánčina, fínčina, nórčina, litovčina, lotyština, estónčina, írčina a maltčina. To sú všetky jazyky z európskeho zoznamu, spolu so slovenčinou a angličtinou 27. Menu, privítanie, ťahák, sprievodca prvým bootom, locale aj klávesnica.

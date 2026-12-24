@@ -215,6 +215,7 @@ Nastavenia: editovať klávesové skratky
 Nastavenia: časové pásmo
 Nastavenia: používateľ a heslo
 Nastavenia: reset konfigov tucniaK.
+Inštaluj: apK.y obchod
 Inštaluj: nainštalovať balík
 Inštaluj: TUI aplikácie
 Inštaluj: Docker a služby
@@ -442,6 +443,7 @@ case "$choice" in
   "Nastavenia: používateľ a heslo") term_hold 'id; echo; passwd' ;;
   "Nastavenia: reset configov"*) term_hold 'read -p "Zálohovať a resetnúť configy tucniaK. zo skel? Napíš RESET: " x; [ "$x" = RESET ] && { cp -a "$HOME/.config" "$HOME/config-backups/reset-$(date +%Y%m%d-%H%M%S)"; cp -a /etc/skel/.config/. "$HOME/.config/"; echo Hotovo, odhlás sa a prihlás znova; }' ;;
   # Inštaluj
+  "Inštaluj: apK.y obchod") /usr/local/bin/apky >/dev/null 2>&1 & ;;
   "Inštaluj: nainštalovať balík") "$HOME/.local/bin/tucniak-install.sh" ;;
   "Inštaluj: TUI aplikácie") pick_pkg "btop lazygit ranger ncdu mc nnn lf vifm calcurse newsboat" ;;
   "Inštaluj: Docker a služby") term_hold 'sudo apt update && sudo apt install -y docker.io docker-compose && sudo usermod -aG docker "$USER" && echo "Odhlás sa a prihlás znova pre skupinu docker"' ;;

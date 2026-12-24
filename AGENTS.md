@@ -20,28 +20,28 @@ built from this repository, or applied as configs on an existing Debian.
 
 ## Option A: Download the ISO and install (recommended)
 
-Current release: 1.3 (23 December 2026), with 27 European languages and an optional European services bundle. Always check
+Current release: 1.4 (24 December 2026), with the apK.y shop and system tools. Always check
 https://kacmar.online/tucniak for the current version, size and SHA256
 before downloading.
 
 ```sh
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.3-amd64.iso
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.3-amd64.iso.sha256
-sha256sum -c tucniaK-1.3-amd64.iso.sha256
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.4-amd64.iso
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.4-amd64.iso.sha256
+sha256sum -c tucniaK-1.4-amd64.iso.sha256
 ```
 
-Expected SHA256 for 1.3:
-`31c18981ed042c9aad7dfe09b82f1ef7a88d288a7aaed22f8ce696eb027ab639`
-ISO size: 3 275 489 280 bytes (about 3.1 GB).
+Expected SHA256 for 1.4:
+`cf9b83cb8dd1ba81cbc6d6a993dc75647a6ca5ba201c7ee5cf2b7a366589947f`
+ISO size: 3 312 156 672 bytes (about 3.1 GB).
 
 GPG signature (the `.asc` file is published next to the ISO):
 
 ```sh
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.3-amd64.iso.asc
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.4-amd64.iso.asc
 curl -LO https://files.kacmar.online/tucniak/tucniak-public.asc
 gpg --import tucniak-public.asc
 gpg --fingerprint tucniak@kacmar.online
-gpg --verify tucniaK-1.3-amd64.iso.asc tucniaK-1.3-amd64.iso
+gpg --verify tucniaK-1.4-amd64.iso.asc tucniaK-1.4-amd64.iso
 ```
 
 The fingerprint must be
@@ -52,9 +52,9 @@ certified with a trusted signature is normal on first import; the
 fingerprint match is what matters. The signature must say Good signature.
 
 A torrent with a web seed is published next to the ISO as
-`tucniaK-1.3-amd64.iso.torrent`:
-https://files.kacmar.online/tucniak/tucniaK-1.3-amd64.iso.torrent
-Magnet: `magnet:?xt=urn:btih:7ecafe0148ec072f54161a595300773634a17dc5&dn=tucniaK-1.3-amd64.iso`
+`tucniaK-1.4-amd64.iso.torrent`:
+https://files.kacmar.online/tucniak/tucniaK-1.4-amd64.iso.torrent
+Magnet: `magnet:?xt=urn:btih:bd2d4bc6c5beb31b804f61d4e1ed379c20032da7&dn=tucniaK-1.4-amd64.iso`
 
 ### Write to USB
 
@@ -63,7 +63,7 @@ Writing destroys everything on that device.
 
 ```sh
 lsblk
-sudo dd if=tucniaK-1.3-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
+sudo dd if=tucniaK-1.4-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
 sync
 ```
 
@@ -94,7 +94,7 @@ The ISO boots in VirtualBox and QEMU/KVM. Give it at least 2 vCPU,
 
 ```sh
 qemu-system-x86_64 -enable-kvm -m 4096 -smp 4 \
-  -cdrom tucniaK-1.3-amd64.iso -boot d
+  -cdrom tucniaK-1.4-amd64.iso -boot d
 ```
 
 ## Option B: Build the ISO from this repository
@@ -142,11 +142,11 @@ for the exact package set.
 Then build:
 
 ```sh
-sudo ./build.sh 1.3
+sudo ./build.sh 1.4
 ```
 
 This runs `lb build` in `iso/` and produces
-`tucniaK-1.3-amd64.iso` plus a `.sha256` file in the repository root.
+`tucniaK-1.4-amd64.iso` plus a `.sha256` file in the repository root.
 Boot-test the ISO in a VM before writing it to USB.
 
 ## Option C: Configs on an existing Debian / update 1.0 to 1.1
@@ -173,7 +173,7 @@ packages (Hyprland from trixie-backports, waybar, foot, fuzzel,
 swaync, Thunar, Brave Origin, VSCodium and the rest of
 `iso/config/package-lists/`) must be installed first.
 
-## What is inside (1.3)
+## What is inside (1.4)
 
 - Debian 13 stable, Hyprland from trixie-backports, greetd + tuigreet
 - Brave Origin browser, Thunar file manager, foot terminal, VSCodium,

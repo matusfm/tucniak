@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=apK.y
+GenericName=Obchod s aplikáciami
+GenericName[en]=Application shop
+Comment=Kurátorovaný obchod tucniaK., výber jednotlivých appiek, aktualizácie a systémové nástroje
+Comment[en]=Curated tucniaK. shop, pick individual apps, updates and system tools
+Exec=/usr/local/bin/apky
+Icon=/usr/share/tucniak/logo.png
+Terminal=false
+Categories=System;PackageManager;
+StartupWMClass=apky
