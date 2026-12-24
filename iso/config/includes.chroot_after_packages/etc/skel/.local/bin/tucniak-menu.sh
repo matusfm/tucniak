@@ -278,6 +278,15 @@ EOF
     [ -d "$d" ] || continue
     grep -l '^Type=Application' "$d"/*.desktop 2>/dev/null | while read -r f; do
       grep -q '^NoDisplay=true' "$f" && continue
+      # Plasma System Settings has no modules in tucniaK., it opens empty.
+      # Setup lives in the Nastavenia menu instead.
+      case "$(basename "$f")" in systemsettings.desktop|kdesystemsettings.desktop) continue ;; esac
+      # Respect OnlyShowIn/NotShowIn for the running desktop (Hyprland).
+      desktop=":${XDG_CURRENT_DESKTOP:-Hyprland}:"
+      only=$(grep -m1 '^OnlyShowIn=' "$f" | cut -d= -f2-)
+      [ -n "$only" ] && case ":$only" in *"$desktop"*) ;; *) continue ;; esac
+      not=$(grep -m1 '^NotShowIn=' "$f" | cut -d= -f2-)
+      [ -n "$not" ] && case ":$not" in *"$desktop"*) continue ;; esac
       name=$(grep -m1 '^Name=' "$f" | cut -d= -f2-)
       [ -n "$name" ] && printf 'Aplikácia: %s\n' "$name"
     done
