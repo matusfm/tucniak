@@ -10,6 +10,7 @@
     "hyprland/window"
   ],
   "modules-center": [
+    "image#caffeine",
     "custom/caffeine",
     "clock",
     "custom/weather"
@@ -28,6 +29,12 @@
   ],
   "hyprland/workspaces": {
     "format": "{id}"
+  },
+  "image#caffeine": {
+    "path": ".config/waybar/caffeine.png",
+    "size": 20,
+    "tooltip": false,
+    "on-click": "$HOME/.local/bin/tucniak-caffeine.sh toggle"
   },
   "custom/caffeine": {
     "exec": "$HOME/.local/bin/tucniak-caffeine.sh status",
