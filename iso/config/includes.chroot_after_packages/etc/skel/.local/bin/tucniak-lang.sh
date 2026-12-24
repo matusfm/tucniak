@@ -64,6 +64,16 @@ set_lang() {
     sed -i "s|kb_layout = .*|kb_layout = $kb|" "$conf"
   fi
   hyprctl keyword input:kb_layout "$kb" >/dev/null 2>&1 || true
+  # Waybar clock si locale z LANG neberie, deň v týždni by zostal po anglicky.
+  # Locale hodín preto prepíšeme priamo v konfigurácii hornej lišty.
+  wconf="$HOME/.config/waybar/config"
+  if [ -f "$wconf" ]; then
+    if grep -q '"locale":' "$wconf"; then
+      sed -i "s|\"locale\": \"[^\"]*\"|\"locale\": \"$loc\"|" "$wconf"
+    else
+      sed -i "s|\"clock\": {|\"clock\": {\n    \"locale\": \"$loc\",|" "$wconf"
+    fi
+  fi
   # swaync popisky podľa jazyka
   case "$code" in
     sk) n_title="Notifikácie"; n_clear="Vymazať všetko"; n_dnd="Nerušiť" ;;

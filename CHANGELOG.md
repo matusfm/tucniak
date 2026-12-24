@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The menu opens with Super+M only. Pressing Super alone no longer opens it.
+- Top bar clock: the date is mint, the time is white like the weather. The weekday now follows the chosen language, the Waybar clock locale is set explicitly and updated by the language switcher, it no longer stays in English.
 
 ## 1.4 (24 December 2026)
 
