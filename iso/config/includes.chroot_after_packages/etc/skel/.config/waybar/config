@@ -115,7 +115,7 @@
   },
   "custom/updates": {
     "exec": "$HOME/.local/bin/tucniak-bar-extra.sh updates",
-    "return-type": "json", "interval": 3600, "format": "{}", "tooltip": true,
+    "return-type": "json", "interval": 60, "signal": 8, "format": "{}", "tooltip": true,
     "on-click": "apky"
   },
   "custom/media": {

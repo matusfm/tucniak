@@ -1,0 +1,5 @@
+// Refresh the top bar updates badge right after apt changes anything,
+// instead of waiting for its 60 second interval. Signal 8 is RTMIN+8,
+// the custom/updates module in the Waybar config listens for it.
+DPkg::Post-Invoke { "pkill -RTMIN+8 -x waybar || true"; };
+APT::Update::Post-Invoke-Success { "pkill -RTMIN+8 -x waybar || true"; };
