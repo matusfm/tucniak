@@ -10,6 +10,11 @@ ICON_CAFFEINE='☕︎'
 ICON_DND='◉'
 ICON_NIGHT='☾'
 ICON_RECORD='●'
+ICON_DICTATE='◍'
+ICON_PHONE='▭'
+ICON_BACKUP='⤓'
+ICON_MIC='◐'
+ICON_FIREWALL='⛨'
 
 is_on() {
   case "$1" in
@@ -17,6 +22,11 @@ is_on() {
     dnd) [ "$(swaync-client -D 2>/dev/null)" = "true" ] ;;
     nightlight) [ "$("$HOME/.local/bin/tucniak-nightlight.sh" status 2>/dev/null)" = "on" ] ;;
     record) pgrep -x wf-recorder >/dev/null 2>&1 ;;
+    dictate) pgrep -x voxtype >/dev/null 2>&1 ;;
+    phone) pgrep -f localsend_app >/dev/null 2>&1 || pgrep -x kdeconnectd >/dev/null 2>&1 ;;
+    backup) pgrep -f pika-backup >/dev/null 2>&1 ;;
+    mic) pgrep -x easyeffects >/dev/null 2>&1 ;;
+    firewall) systemctl is-active --quiet opensnitch 2>/dev/null ;;
   esac
 }
 
@@ -26,6 +36,11 @@ icon_of() {
     dnd) printf '%s' "$ICON_DND" ;;
     nightlight) printf '%s' "$ICON_NIGHT" ;;
     record) printf '%s' "$ICON_RECORD" ;;
+    dictate) printf '%s' "$ICON_DICTATE" ;;
+    phone) printf '%s' "$ICON_PHONE" ;;
+    backup) printf '%s' "$ICON_BACKUP" ;;
+    mic) printf '%s' "$ICON_MIC" ;;
+    firewall) printf '%s' "$ICON_FIREWALL" ;;
   esac
 }
 
@@ -35,6 +50,11 @@ label_of() {
     dnd) printf 'Nerušiť' ;;
     nightlight) printf 'Nočné svetlo' ;;
     record) printf 'Nahrávanie obrazovky' ;;
+    dictate) printf 'Diktovanie' ;;
+    phone) printf 'Telefón' ;;
+    backup) printf 'Záloha' ;;
+    mic) printf 'Mikrofón EasyEffects' ;;
+    firewall) printf 'Firewall OpenSnitch' ;;
   esac
 }
 
@@ -48,7 +68,7 @@ case "${1:-active}" in
     # Vedúci modul skupiny: len aktívne indikátory, inak stlmená bodka
     # ako cieľ pre myš. Hover skupinu rozbalí.
     text=""; names=""
-    for name in caffeine dnd nightlight record; do
+    for name in caffeine dnd nightlight record dictate phone backup mic firewall; do
       if is_on "$name"; then
         case "$name" in
           record) color="#ff7bac" ;;
@@ -89,6 +109,15 @@ case "${1:-active}" in
           mkdir -p "$HOME/Videá"
           nohup wf-recorder -f "$HOME/Videá/tucniak-$(date +%Y%m%d-%H%M%S).mp4" >/dev/null 2>&1 &
           notify-send "Nahrávam obrazovku, stop kliknutím na indikátor" 2>/dev/null || true
+        fi
+        ;;
+      mic)
+        if pgrep -x easyeffects >/dev/null; then
+          easyeffects --bypass 2 2>/dev/null || pkill -x easyeffects
+          notify-send "EasyEffects mikrofón vypnutý" 2>/dev/null || true
+        else
+          nohup easyeffects --gapplication-service >/dev/null 2>&1 &
+          notify-send "EasyEffects mikrofón zapnutý" 2>/dev/null || true
         fi
         ;;
     esac

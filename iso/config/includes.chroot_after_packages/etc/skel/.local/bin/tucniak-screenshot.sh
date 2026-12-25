@@ -5,7 +5,10 @@ F="$HOME/Obrázky/Snímky/screenshot-$(date +%Y%m%d-%H%M%S).png"
 case "$1" in
   area) grim -g "$(slurp)" "$F" || exit 0 ;;
   annotate)
-    if command -v swappy >/dev/null 2>&1; then
+    if command -v satty >/dev/null 2>&1; then
+      grim -g "$(slurp)" - | satty --filename - --output-filename "$F" || exit 0
+      [ -s "$F" ] || exit 0
+    elif command -v swappy >/dev/null 2>&1; then
       grim -g "$(slurp)" - | swappy -f - -o "$F" || exit 0
       [ -s "$F" ] || exit 0
     else

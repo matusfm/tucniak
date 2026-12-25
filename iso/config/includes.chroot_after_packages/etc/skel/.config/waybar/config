@@ -11,9 +11,12 @@
   "modules-center": [
     "group/indicators",
     "custom/clock",
-    "custom/weather"
+    "custom/weather",
+    "custom/media"
   ],
   "modules-right": [
+    "custom/updates",
+    "custom/keyboard",
     "group/traydrawer",
     "image#wifi",
     "network",
@@ -38,7 +41,12 @@
       "custom/ind-caffeine",
       "custom/ind-dnd",
       "custom/ind-nightlight",
-      "custom/ind-record"
+      "custom/ind-record",
+      "custom/ind-dictate",
+      "custom/ind-phone",
+      "custom/ind-backup",
+      "custom/ind-mic",
+      "custom/ind-firewall"
     ]
   },
   "custom/ind-active": {
@@ -79,6 +87,46 @@
     "format": "{}",
     "tooltip": true,
     "on-click": "$HOME/.local/bin/tucniak-indicators.sh toggle record"
+  },
+  "custom/ind-dictate": {
+    "exec": "$HOME/.local/bin/tucniak-indicators.sh status dictate",
+    "return-type": "json", "interval": 2, "format": "{}", "tooltip": true,
+    "on-click": "$HOME/.local/bin/tucniak-dictate.sh"
+  },
+  "custom/ind-phone": {
+    "exec": "$HOME/.local/bin/tucniak-indicators.sh status phone",
+    "return-type": "json", "interval": 5, "format": "{}", "tooltip": true,
+    "on-click": "$HOME/.local/bin/tucniak-phone.sh"
+  },
+  "custom/ind-backup": {
+    "exec": "$HOME/.local/bin/tucniak-indicators.sh status backup",
+    "return-type": "json", "interval": 30, "format": "{}", "tooltip": true,
+    "on-click": "$HOME/.local/bin/tucniak-backup.sh"
+  },
+  "custom/ind-mic": {
+    "exec": "$HOME/.local/bin/tucniak-indicators.sh status mic",
+    "return-type": "json", "interval": 2, "format": "{}", "tooltip": true,
+    "on-click": "$HOME/.local/bin/tucniak-indicators.sh toggle mic"
+  },
+  "custom/ind-firewall": {
+    "exec": "$HOME/.local/bin/tucniak-indicators.sh status firewall",
+    "return-type": "json", "interval": 5, "format": "{}", "tooltip": true,
+    "on-click": "opensnitch-ui"
+  },
+  "custom/updates": {
+    "exec": "$HOME/.local/bin/tucniak-bar-extra.sh updates",
+    "return-type": "json", "interval": 3600, "format": "{}", "tooltip": true,
+    "on-click": "apky"
+  },
+  "custom/media": {
+    "exec": "$HOME/.local/bin/tucniak-bar-extra.sh media",
+    "return-type": "json", "interval": 2, "format": "{}", "tooltip": true,
+    "on-click": "playerctl play-pause"
+  },
+  "custom/keyboard": {
+    "exec": "$HOME/.local/bin/tucniak-bar-extra.sh keyboard",
+    "return-type": "json", "interval": 5, "format": "{}", "tooltip": true,
+    "on-click": "hyprctl switchxkblayout all next"
   },
   "group/traydrawer": {
     "orientation": "inherit",

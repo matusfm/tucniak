@@ -1,0 +1,5 @@
+# Voxtype offline, cloud vypnuty, model sa stahuje na poziadanie
+[cloud]
+enabled = false
+[engine]
+provider = "local"

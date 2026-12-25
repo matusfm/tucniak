@@ -1,0 +1,16 @@
+{
+  "created": "2026-12-25T00:00:00+01:00",
+  "updated": "2026-12-25T00:00:00+01:00",
+  "name": "tucniak-allow-apt",
+  "enabled": true,
+  "precedence": false,
+  "nolog": false,
+  "action": "allow",
+  "duration": "always",
+  "operator": {
+    "type": "simple",
+    "operand": "process.path",
+    "data": "/usr/bin/apt",
+    "list": []
+  }
+}

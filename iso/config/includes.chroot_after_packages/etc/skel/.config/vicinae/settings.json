@@ -1,0 +1,6 @@
+{
+  "telemetry": { "enabled": false },
+  "store": { "enabled": false },
+  "ai": { "enabled": false },
+  "extensions": { "storeEnabled": false }
+}
