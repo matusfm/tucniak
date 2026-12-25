@@ -2,7 +2,7 @@
 # tucniaK. výber pozadia, otvorí sa dvojklikom
 # na prázdnu plochu. Obrázky, nie text: šípky alebo klik posúvajú carousel,
 # pozadie sa hneď ukazuje naživo, Enter alebo klik na stred voľbu uloží,
-# Esc vráti pôvodné pozadie. Rovnakých 12 pozadí ako v menu Vzhľad.
+# Esc vráti pôvodné pozadie. Rovnakých 16 pozadí ako v menu Vzhľad.
 import math
 import os
 import subprocess
@@ -35,6 +35,10 @@ ENTRIES = [
     ("Schody", "wallpaper-22-schody.png"),
     ("Mätové vlny", "wallpaper-23-matove-vlny.jpg"),
     ("Tučniak na ľade", "wallpaper-24-tucniak-na-lade.jpg"),
+    ("Polárna žiara", "wallpaper-25-polarna-ziara.jpg"),
+    ("Hory a slnko", "wallpaper-26-hory-a-slnko.jpg"),
+    ("Stopy v snehu", "wallpaper-27-stopy-v-snehu.jpg"),
+    ("Signál", "wallpaper-28-signal.jpg"),
 ]
 
 NAVY = (7 / 255, 26 / 255, 43 / 255)

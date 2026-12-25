@@ -199,6 +199,10 @@ Vzhľad: pozadie Nápis
 Vzhľad: pozadie Schody
 Vzhľad: pozadie Mätové vlny
 Vzhľad: pozadie Tučniak na ľade
+Vzhľad: pozadie Polárna žiara
+Vzhľad: pozadie Hory a slnko
+Vzhľad: pozadie Stopy v snehu
+Vzhľad: pozadie Signál
 Vzhľad: font terminálu
 Vzhľad: lišta hore/dole
 Vzhľad: zaoblenie okien
@@ -424,6 +428,10 @@ case "$choice" in
   "Vzhľad: pozadie Schody") set_wall "$WALLDIR/wallpaper-22-schody.png" ;;
   "Vzhľad: pozadie Mätové vlny") set_wall "$WALLDIR/wallpaper-23-matove-vlny.jpg" ;;
   "Vzhľad: pozadie Tučniak na ľade") set_wall "$WALLDIR/wallpaper-24-tucniak-na-lade.jpg" ;;
+  "Vzhľad: pozadie Polárna žiara") set_wall "$WALLDIR/wallpaper-25-polarna-ziara.jpg" ;;
+  "Vzhľad: pozadie Hory a slnko") set_wall "$WALLDIR/wallpaper-26-hory-a-slnko.jpg" ;;
+  "Vzhľad: pozadie Stopy v snehu") set_wall "$WALLDIR/wallpaper-27-stopy-v-snehu.jpg" ;;
+  "Vzhľad: pozadie Signál") set_wall "$WALLDIR/wallpaper-28-signal.jpg" ;;
   "Vzhľad: font terminálu")
     f=$(fc-list : family | tr ',' '\n' | sort -u | menu)
     [ -n "$f" ] && { sed -i "s|^font=.*|font=$f:size=11|" "$HOME/.config/foot/foot.ini" 2>/dev/null; notify "Font terminálu: $f"; } ;;

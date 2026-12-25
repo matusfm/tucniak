@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Four more wallpapers chosen from proposals: Polárna žiara (northern lights), Hory a slnko (mountains and sun), Stopy v snehu (footprints in snow) and Signál (signal), in the double-click carousel and the Style menu. Sixteen wallpapers in total.
 - Two new wallpapers chosen from proposals: Mätové vlny (mint waves) and Tučniak na ľade (penguin on ice), in the double-click carousel and the Style menu. Twelve wallpapers in total.
 
 - Update package and repository: the `tucniak` package (1.4.1) carries the desktop configs, scripts, icons and apK.y and depends on the killer default apps. It is served from the signed apt repository at files.kacmar.online/tucniak/apt, so existing installs get new versions through apt and the top bar updates badge instead of a new ISO. Installing a new version migrates user configs and preserves wallpaper, language, user menu items and display scale. Existing installs before 1.4.1 add the repository once with the bootstrap command on the tucniaK. page.
