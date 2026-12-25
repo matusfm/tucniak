@@ -47,7 +47,7 @@
     "tooltip": true
   },
   "image#localsend": {
-    "exec": "printf '%s\\n%s' '/usr/share/icons/hicolor/256x256/apps/localsend_app.png' 'LocalSend'",
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/localsend.png' 'LocalSend'",
     "size": 44,
     "on-click": "localsend_app",
     "tooltip": true
