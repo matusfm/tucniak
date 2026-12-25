@@ -85,6 +85,7 @@ chmod 0755 "$PKG/DEBIAN/postinst"
 find "$PKG" -type d -exec chmod 0755 {} +
 find "$PKG/etc/skel/.local/bin" "$PKG/usr/local/bin" -type f -exec chmod 0755 {} +
 find "$PKG" -type f -name '*.sh' -exec chmod 0755 {} +
+chmod 0644 "$PKG/usr/share/keyrings/tucniak-archive-keyring.gpg" "$PKG/etc/apt/sources.list.d/tucniak.sources"
 
 dpkg-deb --root-owner-group --build "$PKG" "$OUT/tucniak_${VERSION}_amd64.deb"
 echo "Built $OUT/tucniak_${VERSION}_amd64.deb"
