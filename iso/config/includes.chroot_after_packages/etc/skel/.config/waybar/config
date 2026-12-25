@@ -10,7 +10,7 @@
   ],
   "modules-center": [
     "group/indicators",
-    "clock",
+    "custom/clock",
     "custom/weather"
   ],
   "modules-right": [
@@ -109,10 +109,12 @@
       ]
     }
   },
-  "clock": {
+  "custom/clock": {
     "locale": "sk_SK.UTF-8",
-    "format": "<span color=\"#7fe0b0\">{0:L%a %d.%m.}</span> <span color=\"#eef5f7\">{0:%H:%M}</span>",
-    "tooltip-format": "{:L%A %d. %B %Y}",
+    "exec": "$HOME/.local/bin/tucniak-clock.sh",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": true,
     "on-click": "gnome-clocks"
   },
   "custom/weather": {

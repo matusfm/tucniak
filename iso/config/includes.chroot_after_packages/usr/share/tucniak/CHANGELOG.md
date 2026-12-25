@@ -5,6 +5,7 @@
 - Hover indikátory v hornej lište pred dátumom, ako v Omarchy: caffeine, nerušiť, nočné svetlo a nahrávanie obrazovky. Aktívne svietia stále, neaktívne sa ukážu pri prejdení myšou, klik prepína. Používajú tie isté mechanizmy ako menu Prepínače a Akcie, žiadne duplicity. Nočné svetlo funguje cez Hyprland screen shader, položka v menu predtým volala chýbajúci skript.
 - Tray ikonky vpravo sú schované v hover zásuvke, sieť, zvuk, batéria a napájanie zostávajú viditeľné. Stav batérie je v lište.
 - Naľavo v hornej lište je len logo tučniaka a tri workspaces, bez nápisu tucniaK.
+- Dvojbodka v hodinách hornej lišty bliká pol sekundy viditeľná a pol sekundy neviditeľná, jeden blik za sekundu. Dátum zostáva mätový, čas biely, názov dňa nasleduje zvolený jazyk.
 
 - Dvojklik na prázdnu plochu otvorí výber pozadia, ako v Omarchy: carousel z desiatich obrázkov pozadí, nie textový zoznam. Šípky, koliesko myši alebo klik carousel posúvajú a pozadie sa ukazuje naživo, Enter alebo klik na stredný obrázok voľbu uloží aj po reštarte, Esc vráti pôvodné pozadie.
 - Plasma System Settings sa už neukazuje v menu ani v spúšťači. Prišlo ako závislosť, v tucniaK. nemá žiadne moduly a otváralo sa prázdne. Menu rešpektuje OnlyShowIn/NotShowIn, skutočné nastavenia zostávajú v menu Nastavenia.
