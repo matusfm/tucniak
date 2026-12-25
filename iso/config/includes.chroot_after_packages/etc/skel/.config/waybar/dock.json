@@ -36,7 +36,7 @@
     "tooltip": false
   },
   "image#codium": {
-    "path": "/usr/share/pixmaps/vscodium.png",
+    "path": "/usr/share/tucniak/icons/codium.png",
     "size": 44,
     "on-click": "codium",
     "tooltip": false
