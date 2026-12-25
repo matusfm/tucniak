@@ -70,11 +70,19 @@ case "${1:-active}" in
     text=""; names=""
     for name in caffeine dnd nightlight record dictate phone backup mic firewall; do
       if is_on "$name"; then
-        case "$name" in
-          record) color="#ff7bac" ;;
-          nightlight) color="#ffcf87" ;;
-          *) color="#7fe0b0" ;;
-        esac
+        if [ "$(cat "$HOME/.config/tucniak/theme" 2>/dev/null)" = light ]; then
+          case "$name" in
+            record) color="#c2185b" ;;
+            nightlight) color="#9a6200" ;;
+            *) color="#0b6e4f" ;;
+          esac
+        else
+          case "$name" in
+            record) color="#ff7bac" ;;
+            nightlight) color="#ffcf87" ;;
+            *) color="#7fe0b0" ;;
+          esac
+        fi
         text="$text<span color=\\\"$color\\\">$(icon_of "$name")</span> "
         names="$names$(label_of "$name"), "
       fi

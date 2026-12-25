@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-# tucniaK. dvojklik na prázdnu plochu otvorí výber pozadia.
-# Hyprland toto volá pri každom ľavom kliknutí (bindn, klik sa nepožerie,
+# tucniaK. dvojklik na prázdnu plochu: ľavý otvorí výber pozadia,
+# pravý výber témy dark a light. Argument je left alebo right.
+# Hyprland toto volá pri každom kliknutí (bindn, klik sa nepožerie,
 # okná ho dostanú normálne). Tu sa len sleduje, či išlo o dvojklik
 # na prázdne miesto plochy: nie do okna, nie do lišty ani docku.
 import json
@@ -64,7 +65,7 @@ def is_empty_desktop(x, y):
 
 def picker_running():
     result = subprocess.run(
-        ["pgrep", "-f", "tucniak-wallpaper-picker"], capture_output=True
+        ["pgrep", "-f", "tucniak-(wallpaper|theme)-picker"], capture_output=True
     )
     return result.returncode == 0
 
@@ -76,6 +77,7 @@ def main():
         print("plocha" if is_empty_desktop(x, y) else "nie plocha")
         return
 
+    button = sys.argv[1] if len(sys.argv) > 1 else "left"
     cursor = hyprctl("cursorpos")
     if not cursor:
         return
@@ -84,7 +86,7 @@ def main():
     desktop = is_empty_desktop(x, y)
 
     runtime = os.environ.get("XDG_RUNTIME_DIR") or "/tmp"
-    state_path = os.path.join(runtime, "tucniak-desktop-click.json")
+    state_path = os.path.join(runtime, f"tucniak-desktop-click-{button}.json")
     previous = {}
     try:
         with open(state_path) as handle:
@@ -106,10 +108,12 @@ def main():
         except OSError:
             pass
         if not picker_running():
-            picker = os.path.expanduser("~/.local/bin/tucniak-wallpaper-picker.sh")
+            picker_name = ("tucniak-theme-picker.sh" if button == "right"
+                           else "tucniak-wallpaper-picker.sh")
+            picker = os.path.expanduser(f"~/.local/bin/{picker_name}")
             # chyby pickeru do logu, nie do prázdna, inak neviditeľná
             # vrstva nad plochou vyzerá ako pokazený dvojklik
-            log_path = os.path.join(runtime, "tucniak-wallpaper-picker.log")
+            log_path = os.path.join(runtime, f"{picker_name}.log")
             try:
                 log = open(log_path, "ab")
             except OSError:

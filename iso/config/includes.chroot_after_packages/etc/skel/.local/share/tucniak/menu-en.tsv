@@ -37,12 +37,6 @@ Prepínače: medzery medzi oknami	Toggle: window gaps
 Prepínače: nočné svetlo	Toggle: night light
 Vzhľad: téma Námornícka modrá a mätová	Style: theme Navy blue and mint
 Vzhľad: téma Svetlá	Style: theme Light
-Vzhľad: téma Tokyo Night	Style: theme Tokyo Night
-Vzhľad: téma Teplá	Style: theme Warm
-Vzhľad: téma Gruvbox	Style: theme Gruvbox
-Vzhľad: téma Catppuccin	Style: theme Catppuccin
-Vzhľad: téma Nord	Style: theme Nord
-Vzhľad: téma Dracula	Style: theme Dracula
 Vzhľad: pozadie Mätové bodky	Style: wallpaper Mint dots
 Vzhľad: pozadie Vlny	Style: wallpaper Waves
 Vzhľad: pozadie Horizont	Style: wallpaper Horizon
@@ -64,6 +58,8 @@ Vzhľad: pozadie Les v hmle	Style: wallpaper Forest in fog
 Vzhľad: pozadie Ľadovec a mesiac	Style: wallpaper Glacier and moon
 Vzhľad: pozadie Oblúky	Style: wallpaper Arcs
 Vzhľad: pozadie Lomy	Style: wallpaper Facets
+Vzhľad: pozadie Jazero	Style: wallpaper Lake
+Vzhľad: pozadie Cesta	Style: wallpaper Road
 Vzhľad: font terminálu	Style: terminal font
 Vzhľad: lišta hore/dole	Style: bar top/bottom
 Vzhľad: zaoblenie okien	Style: window rounding

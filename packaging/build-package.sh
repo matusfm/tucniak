@@ -6,7 +6,7 @@
 # configs, preserving wallpaper, language, menu items and display scale.
 set -eu
 
-VERSION="${1:-1.4.1}"
+VERSION="${1:-1.5}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="${2:-$ROOT/dist}"
 INC="$ROOT/iso/config/includes.chroot_after_packages"

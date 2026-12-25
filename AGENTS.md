@@ -184,7 +184,7 @@ swaync, Thunar, Brave Origin, VSCodium and the rest of
 - Omarchy/Armbian-style menu (Super+M): Apps, Learn, Trigger, Style,
   Setup, Install (packages, web apps, AI agents, gaming, Docker),
   Remove, Update, System; searchable, 27 European languages
-- 8 themes, 10 wallpapers, Plymouth splash, hyprlock/hypridle,
+- 2 themes (dark and light only), 23 wallpapers, Plymouth splash, hyprlock/hypridle,
   screenshots, clipboard history (cleared on lock), night light
 - 27 European languages: language choice in the first-boot wizard and
   in Setup, locale, keyboard, timezone and menu switch together

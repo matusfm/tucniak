@@ -2,7 +2,7 @@
 # tucniaK. user config migration, run as the user after a package update.
 # Copies the shipped skel configs into the home directory, backs up every
 # file it overwrites, and preserves the user's own choices: wallpaper,
-# language, user menu items, monitor setup and display scale.
+# language, user menu items, monitor setup, display scale and theme.
 set -eu
 
 SKEL=/etc/skel
@@ -13,7 +13,8 @@ trap 'rm -rf "$PRESERVE_DIR"' EXIT
 
 # Preserve user choices before overwriting.
 for f in .config/tucniak/current-wallpaper .config/tucniak/lang \
-         .config/tucniak/menu-user.txt .config/kanshi/config; do
+         .config/tucniak/menu-user.txt .config/tucniak/theme \
+         .config/kanshi/config; do
     if [ -f "$HOME/$f" ]; then
         mkdir -p "$PRESERVE_DIR/$(dirname "$f")"
         cp -a "$HOME/$f" "$PRESERVE_DIR/$f"
@@ -47,7 +48,8 @@ done
 
 # Restore preserved choices.
 for f in .config/tucniak/current-wallpaper .config/tucniak/lang \
-         .config/tucniak/menu-user.txt .config/kanshi/config; do
+         .config/tucniak/menu-user.txt .config/tucniak/theme \
+         .config/kanshi/config; do
     if [ -f "$PRESERVE_DIR/$f" ]; then
         mkdir -p "$HOME/$(dirname "$f")"
         cp -a "$PRESERVE_DIR/$f" "$HOME/$f"
@@ -63,6 +65,13 @@ if [ -s "$PRESERVE_DIR/clock-locale" ] && [ -f "$HOME/.config/waybar/config" ]; 
     if grep -q '"locale"' "$HOME/.config/waybar/config"; then
         sed -i "s|.*\"locale\".*|$LOCALE_LINE|" "$HOME/.config/waybar/config"
     fi
+fi
+
+# Re-apply the user's theme over the shipped dark configs.
+if [ -f "$HOME/.config/tucniak/theme" ] && \
+   [ -x "$HOME/.local/bin/tucniak-theme.sh" ]; then
+    "$HOME/.local/bin/tucniak-theme.sh" \
+        "$(cat "$HOME/.config/tucniak/theme")" --no-restart || true
 fi
 
 mkdir -p "$HOME/.config/tucniak"

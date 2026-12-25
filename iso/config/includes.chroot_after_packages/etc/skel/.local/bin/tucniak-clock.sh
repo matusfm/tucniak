@@ -21,8 +21,9 @@ while true; do
   else
     dvojbodka="<span alpha='1'>:</span>"
   fi
-  printf '{"text":"<span color='\''#7fe0b0'\''>%s</span> <span color='\''#eef5f7'\''>%s%s%s</span>","tooltip":"%s"}\n' \
-    "$datum" "$hodina" "$dvojbodka" "$minuta" "$tooltip"
+  if [ "$(cat "$HOME/.config/tucniak/theme" 2>/dev/null)" = light ]; then datum_farba='#0b6e4f'; cas_farba='#071a2b'; else datum_farba='#7fe0b0'; cas_farba='#eef5f7'; fi
+  printf '{"text":"<span color='\''%s'\''>%s</span> <span color='\''%s'\''>%s%s%s</span>","tooltip":"%s"}\n' \
+    "$datum_farba" "$datum" "$cas_farba" "$hodina" "$dvojbodka" "$minuta" "$tooltip"
   rem=$(( 500 - ms % 500 ))
   sleep "$(printf '0.%03d' "$rem")"
 done

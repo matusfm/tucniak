@@ -181,12 +181,6 @@ Prepínače: medzery medzi oknami
 Prepínače: nočné svetlo
 Vzhľad: téma Námornícka modrá a mätová
 Vzhľad: téma Svetlá
-Vzhľad: téma Tokyo Night
-Vzhľad: téma Teplá
-Vzhľad: téma Gruvbox
-Vzhľad: téma Catppuccin
-Vzhľad: téma Nord
-Vzhľad: téma Dracula
 Vzhľad: pozadie Mätové bodky
 Vzhľad: pozadie Vlny
 Vzhľad: pozadie Horizont
@@ -208,6 +202,8 @@ Vzhľad: pozadie Les v hmle
 Vzhľad: pozadie Ľadovec a mesiac
 Vzhľad: pozadie Oblúky
 Vzhľad: pozadie Lomy
+Vzhľad: pozadie Jazero
+Vzhľad: pozadie Cesta
 Vzhľad: font terminálu
 Vzhľad: lišta hore/dole
 Vzhľad: zaoblenie okien
@@ -413,14 +409,8 @@ case "$choice" in
     else hyprctl keyword general:gaps_in 0 >/dev/null; hyprctl keyword general:gaps_out 0 >/dev/null; notify "Medzery vypnuté"; fi ;;
   "Prepínače: nočné svetlo") "$HOME/.local/bin/tucniak-nightlight.sh" ;;
   # Vzhľad
-  "Vzhľad: téma Námornícka modrá a mätová") "$HOME/.local/bin/tucniak-theme.sh" navy-mint ;;
-  "Vzhľad: téma Svetlá") "$HOME/.local/bin/tucniak-theme.sh" svetla ;;
-  "Vzhľad: téma Tokyo Night") "$HOME/.local/bin/tucniak-theme.sh" tokyo-night ;;
-  "Vzhľad: téma Teplá") "$HOME/.local/bin/tucniak-theme.sh" tepla ;;
-  "Vzhľad: téma Gruvbox") "$HOME/.local/bin/tucniak-theme.sh" gruvbox ;;
-  "Vzhľad: téma Catppuccin") "$HOME/.local/bin/tucniak-theme.sh" catppuccin ;;
-  "Vzhľad: téma Nord") "$HOME/.local/bin/tucniak-theme.sh" nord ;;
-  "Vzhľad: téma Dracula") "$HOME/.local/bin/tucniak-theme.sh" dracula ;;
+  "Vzhľad: téma Námornícka modrá a mätová") "$HOME/.local/bin/tucniak-theme.sh" dark ;;
+  "Vzhľad: téma Svetlá") "$HOME/.local/bin/tucniak-theme.sh" light ;;
   "Vzhľad: pozadie Mätové bodky") set_wall "$WALLDIR/wallpaper-2-bodky.png" ;;
   "Vzhľad: pozadie Vlny") set_wall "$WALLDIR/wallpaper-5-vlny.png" ;;
   "Vzhľad: pozadie Horizont") set_wall "$WALLDIR/wallpaper-7-horizont.png" ;;
@@ -442,6 +432,8 @@ case "$choice" in
   "Vzhľad: pozadie Ľadovec a mesiac") set_wall "$WALLDIR/wallpaper-31-ladovec-a-mesiac.jpg" ;;
   "Vzhľad: pozadie Oblúky") set_wall "$WALLDIR/wallpaper-32-obluky.jpg" ;;
   "Vzhľad: pozadie Lomy") set_wall "$WALLDIR/wallpaper-33-lomy.jpg" ;;
+  "Vzhľad: pozadie Jazero") set_wall "$WALLDIR/wallpaper-34-jazero.jpg" ;;
+  "Vzhľad: pozadie Cesta") set_wall "$WALLDIR/wallpaper-35-cesta.jpg" ;;
   "Vzhľad: font terminálu")
     f=$(fc-list : family | tr ',' '\n' | sort -u | menu)
     [ -n "$f" ] && { sed -i "s|^font=.*|font=$f:size=11|" "$HOME/.config/foot/foot.ini" 2>/dev/null; notify "Font terminálu: $f"; } ;;

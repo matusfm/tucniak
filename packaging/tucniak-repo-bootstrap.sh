@@ -1,5 +1,5 @@
 #!/bin/sh
-# tucniaK. update repository bootstrap for existing 1.4 and older installs.
+# tucniaK. update repository bootstrap for installs before 1.5.
 # Adds the signed apt repository at files.kacmar.online, then installs the
 # current tucniaK. package. Future versions arrive through apt and the
 # top bar updates badge.
