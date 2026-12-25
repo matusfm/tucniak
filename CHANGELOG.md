@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The foot terminal opens with a larger default font, JetBrains Mono 14 instead of 11.
 - Dock cleanup: the Phone pin is now LocalSend with its normal icon and name, Backup is no longer pinned in the dock (the backup feature stays in the menu and the top bar indicator), the KeePassXC dock icon keeps its shape in tucniaK. colours, navy and mint, and the Brave Origin lion stays the typical lion, recoloured navy and mint.
 - Thunar gets a dock icon in tucniaK. colours, a mint and white folder inside a mint rounded square on navy, matching the foot and VSCodium icons. Every dock icon now shows its app name on hover.
 - VSCodium gets a dock icon in tucniaK. colours, mint and white code brackets inside a mint rounded square on navy, matching the foot icon.
