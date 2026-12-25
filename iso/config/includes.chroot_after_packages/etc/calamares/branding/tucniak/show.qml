@@ -42,7 +42,7 @@ Presentation
         Text {
             anchors.horizontalCenter: background1.horizontalCenter
             anchors.top: background1.bottom
-            text: qsTr("Vitaj v tucniaK. 1.4.<br/>Zvyšok inštalácie je automatický a potrvá pár minút.")
+            text: qsTr("Vitaj v tucniaK. 1.5.<br/>Zvyšok inštalácie je automatický a potrvá pár minút.")
             wrapMode: Text.WordWrap
             width: 600
             horizontalAlignment: Text.Center

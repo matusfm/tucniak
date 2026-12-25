@@ -25,7 +25,7 @@ systemctl set-default graphical.target || true
 # plymouth
 plymouth-set-default-theme -R tucniak || true
 # os-release branding (keep ID=debian for compatibility)
-sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="tucniaK. 1.4 (Debian 13)"/; s/^NAME=.*/NAME="tucniaK."/' /etc/os-release || true
+sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="tucniaK. 1.5 (Debian 13)"/; s/^NAME=.*/NAME="tucniaK."/' /etc/os-release || true
 # skel permissions + executable scripts
 chmod +x /etc/skel/.config/waybar/*.sh /etc/skel/.local/bin/*.sh /usr/local/bin/calamares /usr/local/bin/tucniak-installer /usr/lib/live/config/9991-tucniak-live 2>/dev/null || true
 # predvolene aplikacie su v skel .config/mimeapps.list, neprepisovat

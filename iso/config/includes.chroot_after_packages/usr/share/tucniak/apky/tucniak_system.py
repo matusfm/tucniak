@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Systemove nastroje tucniaK. 1.4 pre apK.y prototyp.
+"""Systemove nastroje tucniaK. 1.5 pre apK.y prototyp.
 
 Detekcia je len na citanie: nic sa neinstaluje, nemaze ani nemeni,
 kym pouzivatel v apK.y nepotvrdi akciu. Texty su zatial slovensky,

@@ -8,10 +8,10 @@ windowPlacement: center
 strings:
     productName: tucniaK.
     shortProductName: tucniaK.
-    version: "1.4"
-    shortVersion: "1.4"
-    versionedName: tucniaK. 1.4
-    shortVersionedName: tucniaK. 1.4
+    version: "1.5"
+    shortVersion: "1.5"
+    versionedName: tucniaK. 1.5
+    shortVersionedName: tucniaK. 1.5
     bootloaderEntryName: tucniaK.
     productUrl: https://kacmar.online/tucniak
     supportUrl: https://kacmar.online/tucniak

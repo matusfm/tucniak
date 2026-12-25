@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""apK.y prototyp pre tucniaK. 1.4. PySide6, namornicka modra a matova,
+"""apK.y prototyp pre tucniaK. 1.5. PySide6, namornicka modra a matova,
 biele K v logu. Cita katalog, nainstalovane APT a Flatpak, aktualizacie,
 jazyk systemu (27 jazykov), ikony z temy, velkost z APT a Flatpak,
 odhad RAM z katalogu. Simulacia a potvrdenie pred instalaciou."""
