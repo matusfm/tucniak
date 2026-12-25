@@ -18,73 +18,63 @@
     "image#installer"
   ],
   "image#launcher": {
-    "path": "/usr/share/tucniak/tucniak.png",
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/tucniak.png' 'Aplikácie'",
     "size": 44,
     "on-click": "$HOME/.local/bin/tucniak-launcher.sh",
-    "tooltip": true,
-    "tooltip-format": "Aplikácie"
+    "tooltip": true
   },
   "image#brave": {
-    "path": "/usr/share/icons/hicolor/128x128/apps/brave-origin.png",
+    "exec": "printf '%s\\n%s' '/usr/share/icons/hicolor/128x128/apps/brave-origin.png' 'Brave Origin, prehliadač'",
     "size": 44,
     "on-click": "brave-origin --ozone-platform=wayland",
-    "tooltip": true,
-    "tooltip-format": "Brave Origin, prehliadač"
+    "tooltip": true
   },
   "image#thunar": {
-    "path": "/usr/share/tucniak/icons/thunar.png",
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/thunar.png' 'Thunar, správca súborov'",
     "size": 44,
     "on-click": "thunar",
-    "tooltip": true,
-    "tooltip-format": "Thunar, správca súborov"
+    "tooltip": true
   },
   "image#codium": {
-    "path": "/usr/share/tucniak/icons/codium.png",
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/codium.png' 'VSCodium, editor kódu'",
     "size": 44,
     "on-click": "codium",
-    "tooltip": true,
-    "tooltip-format": "VSCodium, editor kódu"
+    "tooltip": true
   },
   "image#installer": {
-    "path": "/usr/share/tucniak/logo.png",
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/logo.png' 'Inštalovať tucniaK.'",
     "size": 44,
     "on-click": "/usr/local/bin/tucniak-installer",
-    "tooltip": true,
-    "tooltip-format": "Inštalovať tucniaK."
+    "tooltip": true
   },
   "image#foot": {
-    "path": "/usr/share/tucniak/icons/foot.png",
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/foot.png' 'foot, terminál'",
     "size": 44,
     "on-click": "foot",
-    "tooltip": true,
-    "tooltip-format": "foot, terminál"
+    "tooltip": true
   },
   "image#phone": {
-    "path": "/usr/share/tucniak/icons/phone.png",
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/phone.png' 'Telefón'",
     "size": 44,
     "on-click": "$HOME/.local/bin/tucniak-phone.sh",
-    "tooltip": true,
-    "tooltip-format": "Telefón"
+    "tooltip": true
   },
   "image#keepassxc": {
-    "path": "/usr/share/icons/hicolor/scalable/apps/keepassxc.svg",
+    "exec": "printf '%s\\n%s' '/usr/share/icons/hicolor/scalable/apps/keepassxc.svg' 'KeePassXC, heslá'",
     "size": 44,
     "on-click": "keepassxc",
-    "tooltip": true,
-    "tooltip-format": "KeePassXC, heslá"
+    "tooltip": true
   },
   "image#backup": {
-    "path": "/usr/share/tucniak/icons/backup.png",
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/backup.png' 'Záloha'",
     "size": 44,
     "on-click": "$HOME/.local/bin/tucniak-backup.sh",
-    "tooltip": true,
-    "tooltip-format": "Záloha"
+    "tooltip": true
   },
   "image#dictate": {
-    "path": "/usr/share/tucniak/icons/dictate.png",
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/dictate.png' 'Diktovanie'",
     "size": 44,
     "on-click": "$HOME/.local/bin/tucniak-dictate.sh",
-    "tooltip": true,
-    "tooltip-format": "Diktovanie"
+    "tooltip": true
   }
 }
