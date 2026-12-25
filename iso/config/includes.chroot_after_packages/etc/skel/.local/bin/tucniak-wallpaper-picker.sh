@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# tucniaK. výber pozadia: carousel ako v Omarchy, otvorí sa dvojklikom
+# tucniaK. výber pozadia, otvorí sa dvojklikom
 # na prázdnu plochu. Obrázky, nie text: šípky alebo klik posúvajú carousel,
 # pozadie sa hneď ukazuje naživo, Enter alebo klik na stred voľbu uloží,
 # Esc vráti pôvodné pozadie. Rovnakých 10 pozadí ako v menu Vzhľad.

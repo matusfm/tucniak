@@ -1,7 +1,7 @@
 #!/bin/sh
 # Screenshot: full | area | annotate (vyber + anotacia v swappy)
-mkdir -p "$HOME/Pictures/Screenshots"
-F="$HOME/Pictures/Screenshots/screenshot-$(date +%Y%m%d-%H%M%S).png"
+mkdir -p "$HOME/Obrázky/Snímky"
+F="$HOME/Obrázky/Snímky/screenshot-$(date +%Y%m%d-%H%M%S).png"
 case "$1" in
   area) grim -g "$(slurp)" "$F" || exit 0 ;;
   annotate)

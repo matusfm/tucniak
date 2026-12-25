@@ -1,4 +1,3 @@
-
 [Default Applications]
 text/html=brave-origin.desktop
 x-scheme-handler/http=brave-origin.desktop
@@ -15,3 +14,12 @@ image/png=imv.desktop
 image/jpeg=imv.desktop
 image/gif=imv.desktop
 image/webp=imv.desktop
+image/bmp=imv.desktop
+image/tiff=imv.desktop
+application/pdf=org.gnome.Evince.desktop
+text/plain=org.xfce.mousepad.desktop
+application/zip=org.gnome.FileRoller.desktop
+application/x-tar=org.gnome.FileRoller.desktop
+application/gzip=org.gnome.FileRoller.desktop
+application/x-7z-compressed=org.gnome.FileRoller.desktop
+application/x-rar=org.gnome.FileRoller.desktop

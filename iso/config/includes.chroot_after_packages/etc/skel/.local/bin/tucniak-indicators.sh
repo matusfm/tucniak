@@ -1,15 +1,15 @@
 #!/bin/sh
-# Indikátory v hornej lište pred dátumom, ako v Omarchy.
+# Indikátory v hornej lište pred dátumom.
 # Aktívne svietia stále, neaktívne sa ukážu pri prejdení myšou
 # cez skupinu v lište (Waybar drawer). Klik prepína.
 # Používajú tie isté mechanizmy ako prepínače v menu, žiadne duplicity:
 # caffeine cez hypridle, nerušiť cez swaync, nočné svetlo cez
 # tucniak-nightlight.sh, nahrávanie cez wf-recorder.
 
-ICON_CAFFEINE=$(printf '\357\203\264')
-ICON_DND=$(printf '\357\207\266')
-ICON_NIGHT=$(printf '\357\206\206')
-ICON_RECORD=$(printf '\357\204\221')
+ICON_CAFFEINE='☕︎'
+ICON_DND='◉'
+ICON_NIGHT='☾'
+ICON_RECORD='●'
 
 is_on() {
   case "$1" in
@@ -84,10 +84,10 @@ case "${1:-active}" in
       record)
         if pgrep -x wf-recorder >/dev/null; then
           pkill -INT -x wf-recorder
-          notify-send "Nahrávanie uložené do ~/Videos" 2>/dev/null || true
+          notify-send "Nahrávanie uložené do ~/Videá" 2>/dev/null || true
         else
-          mkdir -p "$HOME/Videos"
-          nohup wf-recorder -f "$HOME/Videos/tucniak-$(date +%Y%m%d-%H%M%S).mp4" >/dev/null 2>&1 &
+          mkdir -p "$HOME/Videá"
+          nohup wf-recorder -f "$HOME/Videá/tucniak-$(date +%Y%m%d-%H%M%S).mp4" >/dev/null 2>&1 &
           notify-send "Nahrávam obrazovku, stop kliknutím na indikátor" 2>/dev/null || true
         fi
         ;;

@@ -1,5 +1,5 @@
 #!/bin/sh
-# tucniaK. menu na spôsob Omarchy/Armbian: jedno menu, písanie hľadá vo všetkom
+# tucniaK. menu: jedno menu, písanie hľadá vo všetkom
 # Použitie: tucniak-menu.sh [kategória]  (napr. Systém, Akcie, Inštaluj; anglické názvy fungujú tiež)
 WALLDIR="$HOME/Pictures/wallpapers"
 STATE="$HOME/.local/state/tucniak"
@@ -92,7 +92,7 @@ Systém ›
 EOF
 }
 term() {
-  if command -v foot >/dev/null 2>&1; then foot sh -c "$1"; else kitty -e sh -c "$1"; fi
+  foot sh -c "$1"
 }
 term_hold() {
   case "$TUCNIAK_LANG" in
@@ -210,6 +210,7 @@ Nastavenia: klávesnica, myš a touchpad
 Nastavenia: predvolené aplikácie
 Nastavenia: jazyk (slovenčina / English)
 Nastavenia: firewall
+Nastavenia: SSH server
 Nastavenia: upraviť konfigy
 Nastavenia: editovať klávesové skratky
 Nastavenia: časové pásmo
@@ -352,8 +353,8 @@ case "$choice" in
   "Akcie: screenshot výberu") "$HOME/.local/bin/tucniak-screenshot.sh" area ;;
   "Akcie: screenshot a anotácia"*) "$HOME/.local/bin/tucniak-screenshot.sh" annotate ;;
   "Akcie: nahrávanie"*)
-    if pgrep -x wf-recorder >/dev/null; then pkill -INT -x wf-recorder; notify "Nahrávanie uložené do ~/Videos"
-    else mkdir -p "$HOME/Videos"; wf-recorder -f "$HOME/Videos/tucniak-$(date +%Y%m%d-%H%M%S).mp4" >/dev/null 2>&1 & notify "Nahrávam obrazovku, stop cez menu Akcie"; fi ;;
+    if pgrep -x wf-recorder >/dev/null; then pkill -INT -x wf-recorder; notify "Nahrávanie uložené do ~/Videá"
+    else mkdir -p "$HOME/Videá"; wf-recorder -f "$HOME/Videá/tucniak-$(date +%Y%m%d-%H%M%S).mp4" >/dev/null 2>&1 & notify "Nahrávam obrazovku, stop cez menu Akcie"; fi ;;
   "Akcie: OCR"*)
     grim -g "$(slurp)" - | tesseract stdin stdout -l slk+eng 2>/dev/null | wl-copy && notify "OCR text skopírovaný do schránky" ;;
   "Akcie: história"*) "$HOME/.local/bin/tucniak-clipboard.sh" ;;
@@ -446,6 +447,7 @@ case "$choice" in
   "Nastavenia: klávesnica"*) term_hold 'hyprctl devices; echo; echo "Nastavenia vstupu sú v ~/.config/hypr/hyprland.conf v sekcii input."; read -p "Otvoriť config? Enter áno, Ctrl+C nie " x; ${EDITOR:-nvim} "$HOME/.config/hypr/hyprland.conf"' ;;
   "Nastavenia: predvolené"*) term_hold 'echo "Prehliadač: $(xdg-settings get default-web-browser)"; echo "Súbory: $(xdg-mime query default inode/directory)"; echo "Text: $(xdg-mime query default text/plain)"; echo; read -p "Nastaviť Brave Origin ako prehliadač? Enter áno " x; xdg-settings set default-web-browser brave-origin.desktop' ;;
   "Nastavenia: jazyk"*) "$HOME/.local/bin/tucniak-lang.sh" select ;;
+  "Nastavenia: SSH server") term_hold 'systemctl is-enabled ssh; systemctl is-active ssh; echo; read -p "Zapnúť SSH server? Enter áno, napíš vypnúť pre vypnutie: " x; if [ "$x" = "vypnúť" ]; then sudo systemctl disable --now ssh; else sudo systemctl enable --now ssh; fi; systemctl is-active ssh' ;;
   "Nastavenia: firewall") term_hold 'sudo ufw status verbose; echo; read -p "Zapnúť firewall (ufw enable)? Enter áno, Ctrl+C nie " x; sudo ufw enable' ;;
   "Nastavenia: upraviť konfigy")
     f=$(printf '%s\n' hyprland.conf waybar/config waybar/style.css fuzzel/fuzzel.ini foot/foot.ini swaync/style.css | menu)
@@ -465,19 +467,19 @@ case "$choice" in
   "Inštaluj: vývojárske nástroje") pick_pkg "nodejs npm golang cargo rustc default-jdk php python3-pip sqlite3 postgresql-client mariadb-client redis-tools" ;;
   "Inštaluj: hry (Steam)") term_hold 'sudo dpkg --add-architecture i386 && sudo apt update && sudo apt install -y steam-installer mangohud gamemode' ;;
   "Inštaluj: prehliadač") pick_pkg "brave-origin firefox-esr chromium" ;;
-  "Inštaluj: editor a terminál") pick_pkg "codium neovim foot kitty ghostty helix micro" ;;
+  "Inštaluj: editor a terminál") pick_pkg "codium neovim foot helix micro" ;;
   "Inštaluj: pridať webovú appku") "$HOME/.local/bin/tucniak-webapp.sh" add ;;
   "Inštaluj: Tor Browser (voliteľné)") term_hold 'sudo apt update && sudo apt install -y torbrowser-launcher && echo "Tor Browser nainštalovaný, nájdeš ho v aplikáciách" ' ;;
   "Inštaluj: IRC klient Halloy"*) "$HOME/.local/bin/tucniak-irc.sh" >/dev/null 2>&1 & ;;
   "Balíčky: kancelária LibreOffice") "$HOME/.local/bin/tucniak-bundles.sh" kancelaria-libreoffice ;;
   "Balíčky: kancelária OnlyOffice") "$HOME/.local/bin/tucniak-bundles.sh" kancelaria-onlyoffice ;;
   "Balíčky: tvorba") "$HOME/.local/bin/tucniak-bundles.sh" tvorba ;;
-  "Install balíček: hry"*) "$HOME/.local/bin/tucniak-bundles.sh" hry ;;
+  "Balíčky: hry rozšírené") "$HOME/.local/bin/tucniak-bundles.sh" hry ;;
   "Balíčky: vývoj") "$HOME/.local/bin/tucniak-bundles.sh" vyvoj ;;
   "Balíčky: komunikácia") "$HOME/.local/bin/tucniak-bundles.sh" komunikacia ;;
   "Balíčky: virtualizácia") "$HOME/.local/bin/tucniak-bundles.sh" virtualizacia ;;
   "Balíčky: európske služby") "$HOME/.local/bin/tucniak-bundles.sh" europske ;;
-  "Install balíček: vybrať"*) "$HOME/.local/bin/tucniak-bundles.sh" ;;
+  "Balíčky: vybrať balíčky") "$HOME/.local/bin/tucniak-bundles.sh" ;;
   "AI: Claude Code") term_hold 'curl -fsSL https://claude.ai/install.sh | bash' ;;
   "AI: Codex") term_hold 'curl -fsSL https://chatgpt.com/codex/install.sh | sh' ;;
   "AI: Gemini CLI") term_hold 'command -v npm >/dev/null 2>&1 || sudo apt install -y nodejs npm; npm install -g --prefix="$HOME/.local" @google/gemini-cli' ;;

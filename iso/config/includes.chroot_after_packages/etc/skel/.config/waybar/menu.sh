@@ -1,5 +1,5 @@
 #!/bin/sh
-# tucniaK. Štart menu v štýle Omarchy/Armbian
+# tucniaK. Štart menu
 WALLDIR="$HOME/Pictures/wallpapers"
 menu() { fuzzel --dmenu --prompt "$1: " --width 50 --lines 10; }
 set_wall() {

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Caffeine v hornej lište pred dátumom, ako prepínač v Omarchy.
+# Caffeine v hornej lište pred dátumom.
 # Zapnuté znamená, že hypridle nebeží: obrazovka sa pri nečinnosti
 # nezamkne ani nezhasne. Vypnuté znamená, že hypridle beží ako zvyčajne.
 # Stav sa odvodzuje z bežiaceho hypridle, takže sedí aj s prepínačom

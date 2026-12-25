@@ -2,6 +2,11 @@
 # Hodiny hornej lišty: dátum mätový, čas biely, dvojbodka bliká
 # pol sekundy viditeľná a pol sekundy neviditeľná, jeden blik za sekundu.
 # Locale dňa berieme z konfigurácie Waybaru, prepínač jazyka ju tam píše.
+# Jedna kópia: nová inštancia ukončí predchádzajúcu, inak po reštartoch
+# lišty bežia hodiny viackrát naraz.
+for pid in $(pgrep -f 'tucniak-clock.sh' 2>/dev/null); do
+  [ "$pid" != "$$" ] && kill "$pid" 2>/dev/null
+ done
 while true; do
   loc=$(sed -n 's/.*"locale":[[:space:]]*"\([^"]*\)".*/\1/p' "$HOME/.config/waybar/config" 2>/dev/null | head -1)
   [ -n "$loc" ] || loc=${LANG:-sk_SK.UTF-8}

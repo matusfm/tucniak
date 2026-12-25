@@ -22,17 +22,17 @@ if command -v zenity >/dev/null 2>&1; then
   case "$LANGSEL" in
     en) WELCOME="Welcome to tucniaK.!\n\nWe will go through wifi, keyboard and time zone.\nSuper opens the menu, Super+K shortcuts."
         T_NET="Network"; T_KB="Keyboard"; T_LAYOUT="Layout"; T_TZ="Time zone"; T_ZONE="Zone"
-        T_DONE="Done. The menu is Super, shortcuts Super+K.\nHave a nice day with the penguin."; KBDEF="us" ;;
+        T_DONE="Done. The menu is Super+M, shortcuts Super+K.\nHave a nice day with the penguin."; KBDEF="us" ;;
     cs) WELCOME="Vítejte v tucniaK.!\n\nProjdem wifi, klávesnici a časové pásmo.\nSuper otevře menu, Super+K zkratky."
         T_NET="Síť"; T_KB="Klávesnice"; T_LAYOUT="Rozložení"; T_TZ="Časové pásmo"; T_ZONE="Pásmo"
-        T_DONE="Hotovo. Menu je Super, zkratky Super+K.\nHezký den s tučňákem."; KBDEF="cz" ;;
+        T_DONE="Hotovo. Menu je Super+M, zkratky Super+K.\nHezký den s tučňákem."; KBDEF="cz" ;;
     de) WELCOME="Willkommen bei tucniaK.!\n\nWir gehen WLAN, Tastatur und Zeitzone durch.\nSuper öffnet das Menü, Super+K die Kürzel."
         T_NET="Netzwerk"; T_KB="Tastatur"; T_LAYOUT="Layout"; T_TZ="Zeitzone"; T_ZONE="Zone"
         T_DONE="Fertig. Das Menü ist Super, Kürzel Super+K.\nEinen schönen Tag mit dem Pinguin."; KBDEF="de" ;;
     pl) WELCOME="Witaj w tucniaK.!\n\nPrzejdziemy wifi, klawiaturę i strefę czasową.\nSuper otwiera menu, Super+K skróty."
         T_NET="Sieć"; T_KB="Klawiatura"; T_LAYOUT="Układ"; T_TZ="Strefa czasowa"; T_ZONE="Strefa"
         T_DONE="Gotowe. Menu to Super, skróty Super+K.\nMiłego dnia z pingwinem."; KBDEF="pl" ;;
-    hu) WELCOME="Üdvözöl a tucniaK.!\n\nVégigmegyünk a wifin, billentyűzeten és időzónán.\nA Super nyitja a menüt, Super+K a parancsokat."
+    hu) WELCOME="Üdvözöl a tucniaK.!\n\nVégigmegyünk a wifin, billentyűzeten és időzónán.\nA Super+M nyitja a menüt, Super+K a parancsokat."
         T_NET="Hálózat"; T_KB="Billentyűzet"; T_LAYOUT="Kiosztás"; T_TZ="Időzóna"; T_ZONE="Zóna"
         T_DONE="Kész. A menü a Super, parancsok Super+K.\nSzép napot a pingvinnel."; KBDEF="hu" ;;
     uk) WELCOME="Ласкаво просимо до tucniaK.!\n\nПройдемо wifi, клавіатуру і часовий пояс.\nSuper відкриває меню, Super+K скорочення."
@@ -68,7 +68,7 @@ if command -v zenity >/dev/null 2>&1; then
     sr) WELCOME="Dobrodošli u tucniaK.!\n\nProći ćemo kroz wifi, tastaturu i vremensku zonu.\nSuper otvara meni, Super+K prečice."
         T_NET="Mreža"; T_KB="Tastatura"; T_LAYOUT="Raspored"; T_TZ="Vremenska zona"; T_ZONE="Zona"
         T_DONE="Gotovo. Meni je Super, prečice Super+K.\nPrijatan dan uz pingvina."; KBDEF="rs" ;;
-    el) WELCOME="Καλώς ήρθατε στο tucniaK.!\n\nΘα περάσουμε από wifi, πληκτρολόγιο και ζώνη ώρας.\nΤο Super ανοίγει το μενού, το Super+K τις συντομεύσεις."
+    el) WELCOME="Καλώς ήρθατε στο tucniaK.!\n\nΘα περάσουμε από wifi, πληκτρολόγιο και ζώνη ώρας.\nΤο Super+M ανοίγει το μενού, το Super+K τις συντομεύσεις."
         T_NET="Δίκτυο"; T_KB="Πληκτρολόγιο"; T_LAYOUT="Διάταξη"; T_TZ="Ζώνη ώρας"; T_ZONE="Ζώνη"
         T_DONE="Έτοιμο. Το μενού είναι Super, οι συντομεύσεις Super+K.\nΚαλή μέρα με τον πιγκουίνο."; KBDEF="gr" ;;
     sv) WELCOME="Välkommen till tucniaK.!\n\nVi går igenom wifi, tangentbord och tidszon.\nSuper öppnar menyn, Super+K genvägarna."
@@ -100,7 +100,7 @@ if command -v zenity >/dev/null 2>&1; then
         T_DONE="Lest. Il-menu huwa Super, shortcuts Super+K.\nJum sabiħ mal-pingwinu."; KBDEF="mt" ;;
     *)  WELCOME="Vitaj v tucniaK.!\n\nPrejdeme wifi, klávesnicu a časové pásmo.\nSuper otvorí menu, Super+K skratky."
         T_NET="Sieť"; T_KB="Klávesnica"; T_LAYOUT="Rozloženie"; T_TZ="Časové pásmo"; T_ZONE="Pásmo"
-        T_DONE="Hotovo. Menu je Super, skratky Super+K.\nPekný deň s tučniakom."; KBDEF="sk" ;;
+        T_DONE="Hotovo. Menu je Super+M, skratky Super+K.\nPekný deň s tučniakom."; KBDEF="sk" ;;
   esac
   zenity --width=560 --height=300 --info --title="tucniaK." --text="$WELCOME" 2>/dev/null
   # wifi
@@ -147,6 +147,8 @@ if command -v zenity >/dev/null 2>&1; then
   [ -n "$tz" ] && timedatectl set-timezone "$tz" 2>/dev/null || true
   zenity --width=560 --height=300 --info --title="tucniaK." --text="$T_DONE" 2>/dev/null
 else
-  notify-send "tucniaK." "Vitaj! Menu Super, skratky Super+K" 2>/dev/null || true
+  notify-send "tucniaK." "Vitaj! Menu Super+M, skratky Super+K" 2>/dev/null || true
 fi
+"$HOME/.local/bin/tucniak-gsettings.sh" >/dev/null 2>&1 || true
+mkdir -p "$HOME/Obrázky/Snímky" "$HOME/Videá"
 : > "$FLAG"

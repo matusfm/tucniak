@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=thunar-volman-settings
+Exec=true
+NoDisplay=true
+Hidden=true

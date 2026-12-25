@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=thunar-settings
+Exec=true
+NoDisplay=true
+Hidden=true

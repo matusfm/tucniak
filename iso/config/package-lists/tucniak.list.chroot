@@ -60,7 +60,6 @@ gvfs
 gvfs-backends
 gzip
 hostname
-htop
 hypridle
 hyprland
 hyprlock
@@ -131,7 +130,6 @@ locales
 locales-all
 login
 login.defs
-loupe
 sway-notification-center
 man-db
 mawk
@@ -164,7 +162,6 @@ polkitd
 psmisc
 qt6ct
 rtkit
-seahorse
 seatd
 sed
 slurp
@@ -185,7 +182,6 @@ upower
 util-linux
 uuid-runtime
 vim
-vim-tiny
 waybar
 whiptail
 wireplumber

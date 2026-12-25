@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# tucniaK. dvojklik na prázdnu plochu otvorí výber pozadia, ako v Omarchy.
+# tucniaK. dvojklik na prázdnu plochu otvorí výber pozadia.
 # Hyprland toto volá pri každom ľavom kliknutí (bindn, klik sa nepožerie,
 # okná ho dostanú normálne). Tu sa len sleduje, či išlo o dvojklik
 # na prázdne miesto plochy: nie do okna, nie do lišty ani docku.

@@ -1,4 +1,5 @@
-# tucniaK. profily monitorov, uprav cez Setup: displej a monitory (nwg-displays)
+# tucniaK. profily monitorov, jediný zdroj pravdy pre displeje.
+# Uprav cez menu Nastavenia: displej a monitory (nwg-displays zapisuje sem).
 profile {
 	output * enable
 }

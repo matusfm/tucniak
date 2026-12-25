@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Consistency audit fixed end to end: menu on Super+M only, default apps Thunar, imv, Evince and Mousepad including PDF, text and archives, Loupe, Seahorse, notification-daemon, htop and vim-tiny removed, settings in one place in the menu with duplicates hidden from the launcher, the clock runs in a single copy, three workspaces everywhere, emoji and night light shortcuts work, logout only from the System menu, kanshi is the single source for displays, the theme is also written to gsettings, the SSH server is off by default and enabled from the Setup menu, ModemManager and avahi are off by default, portals have a portals.conf, screenshots go to Obrázky/Snímky and recordings to Videá, indicators use icons in the bar style.
 - Hover indicators in the top bar before the date, like Omarchy: caffeine, do not disturb, night light and screen recording. Active ones stay visible, inactive ones reveal when the mouse passes over them, clicking toggles. They use the same mechanisms as the Toggle and Trigger menus, no duplicates. Night light now works through a Hyprland screen shader, the menu entry previously called a missing script.
 - The tray icons on the right hide in a hover drawer, network, sound, battery and power stay visible. Battery level is in the bar.
 - Left side of the top bar is just the penguin logo and three workspaces, no tucniaK. wordmark.

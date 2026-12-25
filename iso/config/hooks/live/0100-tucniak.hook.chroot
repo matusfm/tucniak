@@ -11,7 +11,10 @@ echo Europe/Bratislava > /etc/timezone
 mkdir -p /etc/systemd/system/greetd.service.d
 printf '[Service]\nEnvironment=LANG=sk_SK.UTF-8 LANGUAGE=sk_SK:sk\n' > /etc/systemd/system/greetd.service.d/locale.conf
 # services
-systemctl enable greetd NetworkManager bluetooth seatd cups power-profiles-daemon ssh tailscaled || true
+systemctl enable greetd NetworkManager bluetooth seatd cups power-profiles-daemon tailscaled || true
+# SSH server predvolene vypnuty, zapina sa v menu Nastavenia.
+# ModemManager a avahi len ak ich nieco potrebuje, predvolene vypnute.
+systemctl disable ssh ModemManager avahi-daemon || true
 # firewall predvolene zapnuty od prveho bootu
 ufw default deny incoming || true
 ufw default allow outgoing || true
@@ -25,14 +28,7 @@ plymouth-set-default-theme -R tucniak || true
 sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="tucniaK. 1.4 (Debian 13)"/; s/^NAME=.*/NAME="tucniaK."/' /etc/os-release || true
 # skel permissions + executable scripts
 chmod +x /etc/skel/.config/waybar/*.sh /etc/skel/.local/bin/*.sh /usr/local/bin/calamares /usr/local/bin/tucniak-installer /usr/lib/live/config/9991-tucniak-live 2>/dev/null || true
-# default browser
-mkdir -p /etc/skel/.config
-cat > /etc/skel/.config/mimeapps.list <<'MIME'
-[Default Applications]
-x-scheme-handler/http=brave-origin.desktop
-x-scheme-handler/https=brave-origin.desktop
-text/html=brave-origin.desktop
-MIME
+# predvolene aplikacie su v skel .config/mimeapps.list, neprepisovat
 # calamares desktop icon for live user via skel autostart
 mkdir -p /etc/skel/.config/autostart /etc/skel/Desktop
 cat > /etc/skel/Desktop/install-tucniak.desktop <<'DESK'
@@ -55,7 +51,7 @@ AUTO
 # through Recommends and are useless in Hyprland. The apt pins should keep
 # them out already, this purge is the belt to that braces, and autoremove
 # then drops the orphaned Plasma libraries.
-apt-get purge -y systemsettings plasma-activities-bin kactivitymanagerd || true
+apt-get purge -y systemsettings plasma-activities-bin kactivitymanagerd loupe seahorse notification-daemon htop vim-tiny || true
 apt-get autoremove --purge -y || true
 # remove apt lists to slim image (live-build does too)
 apt-get clean || true

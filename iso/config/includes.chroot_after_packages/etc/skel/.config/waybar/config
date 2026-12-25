@@ -93,7 +93,7 @@
     ]
   },
   "custom/tray-handle": {
-    "exec": "printf '{\"text\":\"\\uf053\",\"tooltip\":\"Tray: prejdi myšou\"}'",
+    "exec": "printf '{\"text\":\"‹\",\"tooltip\":\"Tray: prejdi myšou\"}'",
     "return-type": "json",
     "interval": "once",
     "format": "{}",
@@ -190,14 +190,8 @@
       "critical": 15
     },
     "format": "{icon} {capacity}%",
-    "format-charging": " {capacity}%",
-    "format-icons": [
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
+    "format-charging": "⚡ {capacity}%",
+    "format-icons": ["▁","▂","▄","▆","█"],
     "tooltip-format": "Batéria {capacity}%, {timeTo}"
   }
 }
