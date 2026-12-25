@@ -17,13 +17,8 @@ sync_icon() {
   link="$HOME/.config/waybar/caffeine.png"
   [ "$(readlink "$link" 2>/dev/null)" = "$target" ] && return 0
   ln -sfn "$target" "$link"
-  # SIGUSR2 reload waybaru na tomto systéme padá, horná lišta sa reštartuje.
-  for pid in $(pgrep -x waybar 2>/dev/null); do
-    tr '\0' ' ' <"/proc/$pid/cmdline" 2>/dev/null | grep -q dock && continue
-    kill "$pid" 2>/dev/null || true
-  done
-  sleep 0.5
-  nohup waybar >/dev/null 2>&1 &
+  # Indikátor v lište si stav číta sám cez tucniak-indicators.sh,
+  # lištu netreba reštartovať.
 }
 
 case "${1:-status}" in

@@ -2,10 +2,16 @@
 
 ## Unreleased
 
-- Double-clicking the empty desktop opens the wallpaper picker, like Omarchy. The same ten wallpapers as in the Style menu, with previews, and the choice is saved across restarts. Clicks in windows, the top bar and the dock behave as before.
+- Hover indicators in the top bar before the date, like Omarchy: caffeine, do not disturb, night light and screen recording. Active ones stay visible, inactive ones reveal when the mouse passes over them, clicking toggles. They use the same mechanisms as the Toggle and Trigger menus, no duplicates. Night light now works through a Hyprland screen shader, the menu entry previously called a missing script.
+- The tray icons on the right hide in a hover drawer, network, sound, battery and power stay visible. Battery level is in the bar.
+- Left side of the top bar is just the penguin logo and three workspaces, no tucniaK. wordmark.
+
+- Double-clicking the empty desktop opens the wallpaper picker, like Omarchy: a carousel of the ten wallpaper images, not a text list. Arrow keys, mouse wheel or a click move the carousel and the wallpaper previews live behind it, Enter or a click on the centre image confirms and saves the choice across restarts, Esc brings the original wallpaper back. Clicks in windows, the top bar and the dock behave as before.
 - Plasma System Settings no longer shows in the menu or the launcher. It arrived as a dependency, has no modules in tucniaK. and opened empty with "no items match the search". The menu now respects OnlyShowIn/NotShowIn and hides the Plasma settings entries; real setup stays in the Setup menu.
+- KDE/Plasma leftovers audited end to end. The chain was Calamares, which needs kio6 through libkf6parts6, and kio6 recommends systemsettings, which recommends the Plasma activities daemon. systemsettings, plasma-activities-bin and kactivitymanagerd are now blocked by apt pins in the image build and on the installed system, purged in the build hook, and removed by the installer together with kio6, kded6 and kwallet6, which only Calamares needed. The KDE Frameworks libraries Calamares and apK.y rely on stay.
 - The menu opens with Super+M only. Pressing Super alone no longer opens it.
 - Top bar clock: the date is mint, the time is white like the weather. The weekday now follows the chosen language, the Waybar clock locale is set explicitly and updated by the language switcher, it no longer stays in English.
+- Top bar text is two sizes larger.
 
 ## 1.4 (24 December 2026)
 

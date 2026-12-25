@@ -5,18 +5,16 @@
   "spacing": 6,
   "modules-left": [
     "image#tucniak",
-    "custom/menu",
     "hyprland/workspaces",
     "hyprland/window"
   ],
   "modules-center": [
-    "image#caffeine",
-    "custom/caffeine",
+    "group/indicators",
     "clock",
     "custom/weather"
   ],
   "modules-right": [
-    "tray",
+    "group/traydrawer",
     "image#wifi",
     "network",
     "image#vol",
@@ -25,23 +23,91 @@
     "cpu",
     "image#ram",
     "memory",
+    "battery",
     "image#power"
   ],
-  "hyprland/workspaces": {
-    "format": "{id}"
+  "group/indicators": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 300,
+      "children-class": "indicator-child",
+      "transition-left-to-right": true
+    },
+    "modules": [
+      "custom/ind-active",
+      "custom/ind-caffeine",
+      "custom/ind-dnd",
+      "custom/ind-nightlight",
+      "custom/ind-record"
+    ]
   },
-  "image#caffeine": {
-    "path": ".config/waybar/caffeine.png",
-    "size": 20,
-    "tooltip": false,
-    "on-click": "$HOME/.local/bin/tucniak-caffeine.sh toggle"
-  },
-  "custom/caffeine": {
-    "exec": "$HOME/.local/bin/tucniak-caffeine.sh status",
+  "custom/ind-active": {
+    "exec": "$HOME/.local/bin/tucniak-indicators.sh active",
     "return-type": "json",
-    "interval": 5,
+    "interval": 2,
+    "format": "{}",
+    "tooltip": true
+  },
+  "custom/ind-caffeine": {
+    "exec": "$HOME/.local/bin/tucniak-indicators.sh status caffeine",
+    "return-type": "json",
+    "interval": 2,
+    "format": "{}",
     "tooltip": true,
-    "on-click": "$HOME/.local/bin/tucniak-caffeine.sh toggle"
+    "on-click": "$HOME/.local/bin/tucniak-indicators.sh toggle caffeine"
+  },
+  "custom/ind-dnd": {
+    "exec": "$HOME/.local/bin/tucniak-indicators.sh status dnd",
+    "return-type": "json",
+    "interval": 2,
+    "format": "{}",
+    "tooltip": true,
+    "on-click": "$HOME/.local/bin/tucniak-indicators.sh toggle dnd"
+  },
+  "custom/ind-nightlight": {
+    "exec": "$HOME/.local/bin/tucniak-indicators.sh status nightlight",
+    "return-type": "json",
+    "interval": 2,
+    "format": "{}",
+    "tooltip": true,
+    "on-click": "$HOME/.local/bin/tucniak-indicators.sh toggle nightlight"
+  },
+  "custom/ind-record": {
+    "exec": "$HOME/.local/bin/tucniak-indicators.sh status record",
+    "return-type": "json",
+    "interval": 2,
+    "format": "{}",
+    "tooltip": true,
+    "on-click": "$HOME/.local/bin/tucniak-indicators.sh toggle record"
+  },
+  "group/traydrawer": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 300,
+      "children-class": "tray-child",
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "custom/tray-handle",
+      "tray"
+    ]
+  },
+  "custom/tray-handle": {
+    "exec": "printf '{\"text\":\"\\uf053\",\"tooltip\":\"Tray: prejdi myšou\"}'",
+    "return-type": "json",
+    "interval": "once",
+    "format": "{}",
+    "tooltip": true
+  },
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "persistent-workspaces": {
+      "*": [
+        1,
+        2,
+        3
+      ]
+    }
   },
   "clock": {
     "locale": "sk_SK.UTF-8",
@@ -86,11 +152,6 @@
     "on-click": "~/.config/waybar/menu.sh",
     "tooltip": false
   },
-  "custom/menu": {
-    "format": "tucniaK.",
-    "on-click": "~/.config/waybar/menu.sh",
-    "tooltip": false
-  },
   "image#wifi": {
     "path": "/usr/share/tucniak/icons/wifi.png",
     "size": 20,
@@ -120,5 +181,21 @@
     "size": 20,
     "tooltip": false,
     "on-click": "~/.config/waybar/power.sh"
+  },
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": " {capacity}%",
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "tooltip-format": "Batéria {capacity}%, {timeTo}"
   }
 }

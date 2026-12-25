@@ -2,7 +2,16 @@
 
 ## Pripravuje sa
 
+- Hover indikátory v hornej lište pred dátumom, ako v Omarchy: caffeine, nerušiť, nočné svetlo a nahrávanie obrazovky. Aktívne svietia stále, neaktívne sa ukážu pri prejdení myšou, klik prepína. Používajú tie isté mechanizmy ako menu Prepínače a Akcie, žiadne duplicity. Nočné svetlo funguje cez Hyprland screen shader, položka v menu predtým volala chýbajúci skript.
+- Tray ikonky vpravo sú schované v hover zásuvke, sieť, zvuk, batéria a napájanie zostávajú viditeľné. Stav batérie je v lište.
+- Naľavo v hornej lište je len logo tučniaka a tri workspaces, bez nápisu tucniaK.
+
+- Dvojklik na prázdnu plochu otvorí výber pozadia, ako v Omarchy: carousel z desiatich obrázkov pozadí, nie textový zoznam. Šípky, koliesko myši alebo klik carousel posúvajú a pozadie sa ukazuje naživo, Enter alebo klik na stredný obrázok voľbu uloží aj po reštarte, Esc vráti pôvodné pozadie.
+- Plasma System Settings sa už neukazuje v menu ani v spúšťači. Prišlo ako závislosť, v tucniaK. nemá žiadne moduly a otváralo sa prázdne. Menu rešpektuje OnlyShowIn/NotShowIn, skutočné nastavenia zostávajú v menu Nastavenia.
+- Pozostatky KDE a Plasmy prešli celým auditom. Reťaz bola Calamares, ktorý cez libkf6parts6 potrebuje kio6, a kio6 odporúča systemsettings, ktoré odporúča démona Plasma aktivít. Balíčky systemsettings, plasma-activities-bin a kactivitymanagerd sú teraz blokované apt pinmi pri stavbe obrazu aj v nainštalovanom systéme, vyhodené v build hooku a inštalátor ich odstraňuje spolu s kio6, kded6 a kwallet6, ktoré potreboval len Calamares. Knižnice KDE Frameworks, na ktorých stoja Calamares a apK.y, zostávajú.
 - Menu otvára len Super+M. Samotný Super ho už neotvorí.
+- Hodiny v hornej lište: dátum je mätový, čas biely ako počasie. Názov dňa nasleduje zvolený jazyk, locale hodín sa nastavuje výslovne a prepínač jazyka ho aktualizuje.
+- Písmo v hornej lište je o dva stupne väčšie.
 
 ## 1.4 (24. decembra 2026)
 
