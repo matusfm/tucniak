@@ -2,7 +2,7 @@
   "layer": "top",
   "position": "bottom",
   "height": 64,
-  "width": 760,
+  "width": 700,
   "margin-bottom": 10,
   "spacing": 4,
   "modules-center": [
@@ -11,9 +11,8 @@
     "image#thunar",
     "image#codium",
     "image#foot",
-    "image#phone",
+    "image#localsend",
     "image#keepassxc",
-    "image#backup",
     "image#dictate",
     "image#installer"
   ],
@@ -24,7 +23,7 @@
     "tooltip": true
   },
   "image#brave": {
-    "exec": "printf '%s\\n%s' '/usr/share/icons/hicolor/128x128/apps/brave-origin.png' 'Brave Origin, prehliadač'",
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/brave.png' 'Brave Origin, prehliadač'",
     "size": 44,
     "on-click": "brave-origin --ozone-platform=wayland",
     "tooltip": true
@@ -41,40 +40,34 @@
     "on-click": "codium",
     "tooltip": true
   },
-  "image#installer": {
-    "exec": "printf '%s\\n%s' '/usr/share/tucniak/logo.png' 'Inštalovať tucniaK.'",
-    "size": 44,
-    "on-click": "/usr/local/bin/tucniak-installer",
-    "tooltip": true
-  },
   "image#foot": {
     "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/foot.png' 'foot, terminál'",
     "size": 44,
     "on-click": "foot",
     "tooltip": true
   },
-  "image#phone": {
-    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/phone.png' 'Telefón'",
+  "image#localsend": {
+    "exec": "printf '%s\\n%s' '/usr/share/icons/hicolor/256x256/apps/localsend_app.png' 'LocalSend'",
     "size": 44,
-    "on-click": "$HOME/.local/bin/tucniak-phone.sh",
+    "on-click": "localsend_app",
     "tooltip": true
   },
   "image#keepassxc": {
-    "exec": "printf '%s\\n%s' '/usr/share/icons/hicolor/scalable/apps/keepassxc.svg' 'KeePassXC, heslá'",
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/keepassxc.svg' 'KeePassXC, heslá'",
     "size": 44,
     "on-click": "keepassxc",
-    "tooltip": true
-  },
-  "image#backup": {
-    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/backup.png' 'Záloha'",
-    "size": 44,
-    "on-click": "$HOME/.local/bin/tucniak-backup.sh",
     "tooltip": true
   },
   "image#dictate": {
     "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/dictate.png' 'Diktovanie'",
     "size": 44,
     "on-click": "$HOME/.local/bin/tucniak-dictate.sh",
+    "tooltip": true
+  },
+  "image#installer": {
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/logo.png' 'Inštalovať tucniaK.'",
+    "size": 44,
+    "on-click": "/usr/local/bin/tucniak-installer",
     "tooltip": true
   }
 }

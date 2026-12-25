@@ -51,7 +51,7 @@ label_of() {
     nightlight) printf 'Nočné svetlo' ;;
     record) printf 'Nahrávanie obrazovky' ;;
     dictate) printf 'Diktovanie' ;;
-    phone) printf 'Telefón' ;;
+    phone) printf 'LocalSend' ;;
     backup) printf 'Záloha' ;;
     mic) printf 'Mikrofón EasyEffects' ;;
     firewall) printf 'Firewall OpenSnitch' ;;
