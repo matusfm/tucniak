@@ -15,7 +15,7 @@ while true; do
       sub=$(printf "Pozadia\nTéma\nSpäť" | menu "Vzhľad")
       case "$sub" in
         Pozadia)
-          wp=$(printf "Mätové bodky\nVlny\nHorizont\nKruhy\nŠachovnica\nHory\nKonfety\nDážď\nNápis\nSchody\nSpäť" | menu "Pozadia")
+          wp=$(printf "Mätové bodky\nVlny\nHorizont\nKruhy\nŠachovnica\nHory\nKonfety\nDážď\nNápis\nSchody\nMätové vlny\nTučniak na ľade\nSpäť" | menu "Pozadia")
           case "$wp" in
             "Mätové bodky") set_wall "$WALLDIR/wallpaper-2-bodky.png" ;;
             Vlny) set_wall "$WALLDIR/wallpaper-5-vlny.png" ;;
@@ -27,6 +27,8 @@ while true; do
             Dážď) set_wall "$WALLDIR/wallpaper-18-dazd.png" ;;
             Nápis) set_wall "$WALLDIR/wallpaper-19-napis.png" ;;
             Schody) set_wall "$WALLDIR/wallpaper-22-schody.png" ;;
+            "Mätové vlny") set_wall "$WALLDIR/wallpaper-23-matove-vlny.jpg" ;;
+            "Tučniak na ľade") set_wall "$WALLDIR/wallpaper-24-tucniak-na-lade.jpg" ;;
           esac ;;
         Téma) notify-send "tucniaK. téma" "Námornícka modrá a mätová, zatiaľ jediná téma." ;;
       esac ;;

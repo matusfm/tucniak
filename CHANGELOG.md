@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Two new wallpapers chosen from proposals: Mätové vlny (mint waves) and Tučniak na ľade (penguin on ice), in the double-click carousel and the Style menu. Twelve wallpapers in total.
+
 - Update package and repository: the `tucniak` package (1.4.1) carries the desktop configs, scripts, icons and apK.y and depends on the killer default apps. It is served from the signed apt repository at files.kacmar.online/tucniak/apt, so existing installs get new versions through apt and the top bar updates badge instead of a new ISO. Installing a new version migrates user configs and preserves wallpaper, language, user menu items and display scale. Existing installs before 1.4.1 add the repository once with the bootstrap command on the tucniaK. page.
 - The wallpaper carousel opens visibly again on double-click. python3-gi-cairo is now an explicit package, because the consistency audit removed Loupe and its orphaned dependencies took the Cairo converter with them, so the picker opened as an invisible layer that blocked the desktop. Clicking outside the carousel now cancels it, and picker errors go to a runtime log instead of vanishing.
 - The top bar updates badge refreshes every 60 seconds and immediately after every apt install, upgrade or update, through an apt hook that signals Waybar. It previously refreshed only once an hour, so the count stayed stale after updating.
