@@ -212,6 +212,9 @@ class Carousel(Gtk.Window):
                         step -= len(ENTRIES)
                     self.move(step)
                 return True
+        # klik mimo carouselu výber zruší a vráti pôvodné pozadie,
+        # nech vrstva nikdy nezostane visieť nad plochou
+        self.cancel()
         return True
 
     def on_scroll(self, _widget, event):

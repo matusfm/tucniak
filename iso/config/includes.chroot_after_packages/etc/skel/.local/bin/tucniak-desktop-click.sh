@@ -107,9 +107,14 @@ def main():
             pass
         if not picker_running():
             picker = os.path.expanduser("~/.local/bin/tucniak-wallpaper-picker.sh")
-            subprocess.Popen(
-                [picker], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
-            )
+            # chyby pickeru do logu, nie do prázdna, inak neviditeľná
+            # vrstva nad plochou vyzerá ako pokazený dvojklik
+            log_path = os.path.join(runtime, "tucniak-wallpaper-picker.log")
+            try:
+                log = open(log_path, "ab")
+            except OSError:
+                log = subprocess.DEVNULL
+            subprocess.Popen([picker], stdout=log, stderr=log)
         return
 
     try:

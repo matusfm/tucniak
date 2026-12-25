@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The wallpaper carousel opens visibly again on double-click. python3-gi-cairo is now an explicit package, because the consistency audit removed Loupe and its orphaned dependencies took the Cairo converter with them, so the picker opened as an invisible layer that blocked the desktop. Clicking outside the carousel now cancels it, and picker errors go to a runtime log instead of vanishing.
 - The top bar updates badge refreshes every 60 seconds and immediately after every apt install, upgrade or update, through an apt hook that signals Waybar. It previously refreshed only once an hour, so the count stayed stale after updating.
 - The LocalSend dock icon keeps the original logo shape, recoloured in shades of tucniaK. navy and mint to match the other dock icons.
 - The foot terminal opens with a larger default font, JetBrains Mono 14 instead of 11.
