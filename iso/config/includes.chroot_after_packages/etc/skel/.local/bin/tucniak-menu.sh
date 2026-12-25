@@ -274,10 +274,16 @@ EOF
   if [ -f "$HOME/.config/tucniak/menu-user.txt" ]; then
     grep -v '^[[:space:]]*#' "$HOME/.config/tucniak/menu-user.txt" | grep '|' | cut -d'|' -f1 | sed 's/[[:space:]]*$//'
   fi
-  for d in /usr/share/applications "$HOME/.local/share/applications"; do
+  # Local desktop files override system ones with the same file name, so
+  # a Hidden=true copy in ~/.local/share/applications really hides the app.
+  for d in "$HOME/.local/share/applications" /usr/share/applications; do
     [ -d "$d" ] || continue
     grep -l '^Type=Application' "$d"/*.desktop 2>/dev/null | while read -r f; do
+      if [ "$d" = /usr/share/applications ] && [ -f "$HOME/.local/share/applications/$(basename "$f")" ]; then
+        continue
+      fi
       grep -q '^NoDisplay=true' "$f" && continue
+      grep -q '^Hidden=true' "$f" && continue
       # Plasma System Settings has no modules in tucniaK., it opens empty.
       # Setup lives in the Nastavenia menu instead.
       case "$(basename "$f")" in systemsettings.desktop|kdesystemsettings.desktop) continue ;; esac

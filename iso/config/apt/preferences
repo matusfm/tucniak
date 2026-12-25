@@ -1,3 +1,19 @@
 Package: *
 Pin: release n=trixie-backports
 Pin-Priority: 600
+
+# Plasma leftovers must never enter the image. Calamares pulls kio6 in
+# through libkf6parts6, kio6 recommends systemsettings, and that chain
+# recommends the Plasma activities daemon. None of it works in Hyprland,
+# System Settings opens empty. Block the recommends-only end of the chain.
+Package: systemsettings
+Pin: release a=*
+Pin-Priority: -1
+
+Package: plasma-activities-bin
+Pin: release a=*
+Pin-Priority: -1
+
+Package: kactivitymanagerd
+Pin: release a=*
+Pin-Priority: -1

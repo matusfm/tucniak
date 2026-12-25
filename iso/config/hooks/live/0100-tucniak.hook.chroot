@@ -50,9 +50,19 @@ cat >> /etc/skel/.config/autostart/install-tucniak.desktop <<'AUTO'
 X-GNOME-Autostart-enabled=true
 OnlyShowIn=Hyprland;
 AUTO
+# Plasma leftovers out. Calamares needs kio6, kded6 and kwallet6 while it
+# runs, but systemsettings and the Plasma activities daemon only arrive
+# through Recommends and are useless in Hyprland. The apt pins should keep
+# them out already, this purge is the belt to that braces, and autoremove
+# then drops the orphaned Plasma libraries.
+apt-get purge -y systemsettings plasma-activities-bin kactivitymanagerd || true
+apt-get autoremove --purge -y || true
 # remove apt lists to slim image (live-build does too)
 apt-get clean || true
 # fix permissions so live user can read wallpapers/icons/configs
 chmod -R a+rX /usr/share/backgrounds/tucniak /usr/share/tucniak /etc/skel /usr/share/plymouth/themes/tucniak 2>/dev/null || true
+# desktop entries must be readable by the user, apky.desktop shipped 640
+# once and apK.y then vanished from the launcher and the menu
+chmod 644 /usr/share/applications/*.desktop 2>/dev/null || true
 # Flathub pre volitelne appky (Spotify, LocalSend, Bottles)
 flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true

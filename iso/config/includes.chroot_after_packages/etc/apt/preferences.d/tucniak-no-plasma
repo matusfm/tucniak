@@ -1,0 +1,17 @@
+# Plasma leftovers must not come back through Recommends on the installed
+# system. kio6 (pulled in by Calamares through libkf6parts6) recommends
+# systemsettings, and that chain recommends the Plasma activities daemon.
+# None of it works in Hyprland, System Settings opens empty. Real setup
+# lives in the tucniaK. Setup menu. Delete this file if you really want
+# to install Plasma yourself.
+Package: systemsettings
+Pin: release a=*
+Pin-Priority: -1
+
+Package: plasma-activities-bin
+Pin: release a=*
+Pin-Priority: -1
+
+Package: kactivitymanagerd
+Pin: release a=*
+Pin-Priority: -1

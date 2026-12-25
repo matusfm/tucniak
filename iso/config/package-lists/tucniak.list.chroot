@@ -273,3 +273,4 @@ gir1.2-gtklayershell-0.1
 python3-pyside6.qtwidgets
 pkexec
 restic
+rsync
