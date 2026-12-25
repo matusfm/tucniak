@@ -164,7 +164,7 @@ class Carousel(Gtk.Window):
                 return path
         except OSError:
             pass
-        return os.path.join(WALLDIR, "wallpaper-2-bodky.png")
+        return os.path.join(WALLDIR, "wallpaper-25-polarna-ziara.jpg")
 
     def _load_pixbufs(self):
         # náhľady vopred, orezané na 16:9, nech carousel neposkakuje

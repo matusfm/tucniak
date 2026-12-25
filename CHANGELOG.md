@@ -2,6 +2,7 @@
 
 ## 1.5 (unreleased)
 
+- Polárna žiara (northern lights) is the default wallpaper from 1.5, on the desktop and the lock screen. Existing installs keep their chosen wallpaper.
 - Two themes only, dark and light, no others. Right double-click on the empty desktop opens a theme carousel like the wallpaper one: arrows or a click switch between Tmavá (dark, navy and mint) and Svetlá (light, the same palette flipped to light contrasting colours), the top bar, dock, menu and terminal preview live, Enter saves, Esc restores. The six extra menu themes that called a missing script are gone.
 - Final two wallpapers chosen from proposals: Jazero (lake) and Cesta (road), in the double-click carousel and the Style menu. Twenty-three wallpapers in total, the set is closed.
 
