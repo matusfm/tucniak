@@ -21,25 +21,29 @@
     "path": "/usr/share/tucniak/tucniak.png",
     "size": 44,
     "on-click": "$HOME/.local/bin/tucniak-launcher.sh",
-    "tooltip": false
+    "tooltip": true,
+    "tooltip-format": "Aplikácie"
   },
   "image#brave": {
     "path": "/usr/share/icons/hicolor/128x128/apps/brave-origin.png",
     "size": 44,
     "on-click": "brave-origin --ozone-platform=wayland",
-    "tooltip": false
+    "tooltip": true,
+    "tooltip-format": "Brave Origin, prehliadač"
   },
   "image#thunar": {
-    "path": "/usr/share/icons/hicolor/scalable/apps/org.xfce.thunar.svg",
+    "path": "/usr/share/tucniak/icons/thunar.png",
     "size": 44,
     "on-click": "thunar",
-    "tooltip": false
+    "tooltip": true,
+    "tooltip-format": "Thunar, správca súborov"
   },
   "image#codium": {
     "path": "/usr/share/tucniak/icons/codium.png",
     "size": 44,
     "on-click": "codium",
-    "tooltip": false
+    "tooltip": true,
+    "tooltip-format": "VSCodium, editor kódu"
   },
   "image#installer": {
     "path": "/usr/share/tucniak/logo.png",
@@ -52,7 +56,8 @@
     "path": "/usr/share/tucniak/icons/foot.png",
     "size": 44,
     "on-click": "foot",
-    "tooltip": false
+    "tooltip": true,
+    "tooltip-format": "foot, terminál"
   },
   "image#phone": {
     "path": "/usr/share/tucniak/icons/phone.png",
@@ -66,7 +71,7 @@
     "size": 44,
     "on-click": "keepassxc",
     "tooltip": true,
-    "tooltip-format": "KeePassXC"
+    "tooltip-format": "KeePassXC, heslá"
   },
   "image#backup": {
     "path": "/usr/share/tucniak/icons/backup.png",

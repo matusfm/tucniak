@@ -2,3 +2,5 @@
 window#waybar { background: rgba(7,26,43,0.92); border: 1px solid rgba(127,224,176,0.45); border-radius: 18px; }
 #image { padding: 8px 10px; border-radius: 14px; }
 #image:hover { background: rgba(127,224,176,0.22); }
+tooltip { background: #071A2B; border: 1px solid rgba(127,224,176,0.65); border-radius: 10px; }
+tooltip label { color: #EEF5F7; font-size: 14px; padding: 4px 8px; }

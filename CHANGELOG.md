@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Thunar gets a dock icon in tucniaK. colours, a mint and white folder inside a mint rounded square on navy, matching the foot and VSCodium icons. Every dock icon now shows its app name on hover.
 - VSCodium gets a dock icon in tucniaK. colours, mint and white code brackets inside a mint rounded square on navy, matching the foot icon.
 - The foot terminal gets its own dock icon in tucniaK. colours: a bare footprint like the original foot logo inside a mint rounded square on navy, with the underscore cursor in the bottom right corner.
 - Killer default apps: Satty annotation on Print and OCR/QR capture on Shift+Print, Vicinae launcher with telemetry, store and AI off and fuzzel as fallback, Voxtype offline dictation with the model downloaded on demand, LocalSend and KDE Connect as one Phone feature, Pika Backup, KeePassXC-full, EasyEffects microphone preset, OpenSnitch with a pre-seeded allowlist, and Piper read-aloud with the voice downloaded on demand. Phone, KeePassXC, Backup and Dictation are pinned in the dock. Dictation, phone, backup, microphone and firewall show as status indicators in the top bar hover group, active ones stay visible. FSearch is not shipped because Vicinae file search covers it, no duplicates.
