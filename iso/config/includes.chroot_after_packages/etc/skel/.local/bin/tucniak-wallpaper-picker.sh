@@ -42,6 +42,8 @@ ENTRIES = [
     ("Maják", "wallpaper-29-majak.jpg"),
     ("Les v hmle", "wallpaper-30-les-v-hmle.jpg"),
     ("Ľadovec a mesiac", "wallpaper-31-ladovec-a-mesiac.jpg"),
+    ("Oblúky", "wallpaper-32-obluky.jpg"),
+    ("Lomy", "wallpaper-33-lomy.jpg"),
 ]
 
 NAVY = (7 / 255, 26 / 255, 43 / 255)
