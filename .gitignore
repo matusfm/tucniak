@@ -19,3 +19,5 @@ iso/config/packages.chroot/*.deb
 *.bak-*
 *~
 .DS_Store
+
+dist/
