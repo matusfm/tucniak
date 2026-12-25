@@ -15,5 +15,6 @@ case "$1" in
   *) grim "$F" || exit 0 ;;
 esac
 wl-copy < "$F" 2>/dev/null || true
+python3 "$HOME/.local/bin/tucniak-macos.py" shotpreview "$F" >/dev/null 2>&1 &
 L=$(cat "$HOME/.config/tucniak/lang" 2>/dev/null || echo sk)
 if [ "$L" = en ]; then notify-send "tucniaK." "Screenshot saved: $F"; else notify-send "tucniaK." "Snímka uložená: $F"; fi 2>/dev/null || true

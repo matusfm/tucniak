@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+<action>
+	<icon>document-preview</icon>
+	<name>Quick Look</name>
+	<unique-id>1798185600000001-1</unique-id>
+	<command>python3 ~/.local/bin/tucniak-macos.py quicklook %f</command>
+	<description>Preview without opening the app, space in Thunar</description>
+	<patterns>*</patterns>
+	<directories/>
+	<image-files/>
+	<other-files/>
+	<text-files/>
+</action>
+</actions>

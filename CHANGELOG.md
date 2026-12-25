@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- macOS-inspired touches Omarchy does not have: Quick Look with space in Thunar (images, PDF first page and text without opening the app), hot corners (top left menu, top right lock, bottom corners switch workspace), Mission Control overview of workspaces and windows on Super+Tab or F3, a screenshot thumbnail in the corner with Open and Edit, and three-finger touchpad gestures (horizontal switches workspace, up opens the overview).
 - Hover indicators in the top bar before the date, like Omarchy: caffeine, do not disturb, night light and screen recording. Active ones stay visible, inactive ones reveal when the mouse passes over them, clicking toggles. They use the same mechanisms as the Toggle and Trigger menus, no duplicates. Night light now works through a Hyprland screen shader, the menu entry previously called a missing script.
 - The tray icons on the right hide in a hover drawer, network, sound, battery and power stay visible. Battery level is in the bar.
 - Left side of the top bar is just the penguin logo and three workspaces, no tucniaK. wordmark.

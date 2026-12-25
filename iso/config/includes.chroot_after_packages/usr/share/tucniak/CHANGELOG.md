@@ -2,6 +2,7 @@
 
 ## Pripravuje sa
 
+- Inšpirácie z macOS, ktoré Omarchy nemá: Quick Look medzerníkom v Thunare (obrázky, prvá strana PDF a text bez otvárania aplikácie), hot corners (ľavý horný roh menu, pravý horný zámok, dolné rohy prepínajú plochu), Mission Control prehľad plôch a okien na Super+Tab alebo F3, náhľad snímky v rohu s Otvoriť a Upraviť a gestá touchpadu tromi prstami (vodorovne prepína plochu, hore otvorí prehľad).
 - Hover indikátory v hornej lište pred dátumom, ako v Omarchy: caffeine, nerušiť, nočné svetlo a nahrávanie obrazovky. Aktívne svietia stále, neaktívne sa ukážu pri prejdení myšou, klik prepína. Používajú tie isté mechanizmy ako menu Prepínače a Akcie, žiadne duplicity. Nočné svetlo funguje cez Hyprland screen shader, položka v menu predtým volala chýbajúci skript.
 - Tray ikonky vpravo sú schované v hover zásuvke, sieť, zvuk, batéria a napájanie zostávajú viditeľné. Stav batérie je v lište.
 - Naľavo v hornej lište je len logo tučniaka a tri workspaces, bez nápisu tucniaK.

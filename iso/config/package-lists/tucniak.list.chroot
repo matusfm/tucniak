@@ -34,6 +34,7 @@ e2fsprogs
 efibootmgr
 ethtool
 evince
+poppler-utils
 fastfetch
 file-roller
 findutils
