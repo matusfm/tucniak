@@ -49,7 +49,7 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
   Office, Organic Maps, Element, Joplin, Mullvad VPN, DeepL, Mistral
   Le Chat, Qobuz, Deezer, Mastodon, PeerTube and more, installed only
   on click, service by service
-- 8 themes, ufw firewall on from the first boot, encrypted disk by
+- Two themes only, dark and light, ufw firewall on from the first boot, encrypted disk by
   default in the installer, no-trace mode in the boot menu, Tor Browser
   as an optional app, clipboard cleared on lock
 - greetd with tuigreet, hyprlock (Super+L, lock after 5 minutes idle),
@@ -57,7 +57,7 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
   (Super+Shift+V), polkit agent, gnome-keyring
 - Bluetooth, GUI network and sound settings, media keys, PDF, images
   and archives, Papirus icons, Bibata cursor, fastfetch
-- Plymouth boot splash with the logo and ten wallpapers, Mätové bodky
+- Plymouth boot splash with the logo and 23 wallpapers, Polárna žiara
   by default
 - Calamares installer with its own branding
 
@@ -85,25 +85,35 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 
 ## Download
 
-The current release is 1.4 (24 December 2026): the apK.y shop with
-individual app choice, system tools, 27 European languages and an
-optional European services bundle. The release page and
+The current release is 1.5 (25 December 2026): the update package
+and signed apt repository, two themes only (dark and light), 23
+wallpapers with Polárna žiara by default, killer default apps
+(Satty, OCR/QR capture, LocalSend, KDE Connect, KeePassXC,
+EasyEffects, OpenSnitch, Piper), hover indicators and the apK.y shop. The release page and
 checksum are at https://kacmar.online/tucniak
-ISO: https://files.kacmar.online/tucniak/tucniaK-1.4-amd64.iso
-(3,312,156,672 bytes, about 3.1 GB)
-SHA256: `cf9b83cb8dd1ba81cbc6d6a993dc75647a6ca5ba201c7ee5cf2b7a366589947f`
+ISO: https://files.kacmar.online/tucniak/tucniaK-1.5-amd64.iso
+(3,533,078,528 bytes, about 3.3 GB)
+SHA256: `79a623a214243bd9659e314ede6e539206819ec1283cd0096ec0a7d034f693f4`
 Checksum file, GPG signature and torrent are next to the ISO:
-`tucniaK-1.4-amd64.iso.sha256`, `tucniaK-1.4-amd64.iso.asc` and
-`tucniaK-1.4-amd64.iso.torrent` in
+`tucniaK-1.5-amd64.iso.sha256`, `tucniaK-1.5-amd64.iso.asc` and
+`tucniaK-1.5-amd64.iso.torrent` in
 https://files.kacmar.online/tucniak/
-Magnet: `magnet:?xt=urn:btih:bd2d4bc6c5beb31b804f61d4e1ed379c20032da7&dn=tucniaK-1.4-amd64.iso`
+Magnet: `magnet:?xt=urn:btih:d41a18a6f6db5677d7f97f83fad67c594fe10858&dn=tucniaK-1.5-amd64.iso`
 Write it to USB with balenaEtcher, Ventoy or `dd`, boot it live without
 installing, and install from the installer icon in the dock (Calamares also starts by itself in the live system; click Exit / Zrušiť to just try it, live lock password is tucniak). Verify the
 ISO signature with the public key `tucniak-public.asc` in this
 repository, fingerprint
 `918A 895A 0220 E14C CE3D 79B5 CE7F 41BD 2216 B315`.
-An existing 1.0 installation is updated by `./tucniak-update.sh`
-(run `--dry-run` first). The exact procedure for humans and AI agents
+Already running a version before 1.5? Add the tucniaK. repository:
+
+```sh
+curl -fsSL https://files.kacmar.online/tucniak/apt/bootstrap.sh | sudo sh
+```
+
+This adds the signed apt repository at files.kacmar.online/tucniak/apt and
+installs the current `tucniak` package. Future versions arrive through apt
+and the top bar updates badge. New 1.5 ISO installs have the repository
+from the start. The exact procedure for humans and AI agents
 is in `AGENTS.md`.
 
 ## Repository layout
@@ -140,7 +150,7 @@ Mind the suffix: live-build silently skips local packages without the
 Then:
 
 ```sh
-sudo ./build.sh 1.4
+sudo ./build.sh 1.5
 ```
 
 The script checks the .deb packages, runs `lb build` in `iso/` and
@@ -149,6 +159,10 @@ checksum.
 
 ## Versions
 
+- 1.5 was released on 25 December 2026: update package and signed
+  apt repository, two themes only (dark and light), 23 wallpapers
+  with Polárna žiara by default, killer default apps, hover
+  indicators, Quick Look, Mission Control and hot corners.
 - 1.4 was released on 24 December 2026: apK.y shop and system tools,
   signed catalogue shared with the menu and the text apK.y, voxtype
   local dictation as an optional item.
