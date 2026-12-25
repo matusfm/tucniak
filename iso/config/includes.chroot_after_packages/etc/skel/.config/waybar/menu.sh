@@ -15,7 +15,7 @@ while true; do
       sub=$(printf "Pozadia\nTéma\nSpäť" | menu "Vzhľad")
       case "$sub" in
         Pozadia)
-          wp=$(printf "Mätové bodky\nVlny\nHorizont\nKruhy\nŠachovnica\nHory\nKonfety\nDážď\nNápis\nSchody\nMätové vlny\nTučniak na ľade\nPolárna žiara\nHory a slnko\nStopy v snehu\nSignál\nSpäť" | menu "Pozadia")
+          wp=$(printf "Mätové bodky\nVlny\nHorizont\nKruhy\nŠachovnica\nHory\nKonfety\nDážď\nNápis\nSchody\nMätové vlny\nTučniak na ľade\nPolárna žiara\nHory a slnko\nStopy v snehu\nSignál\nMaják\nLes v hmle\nĽadovec a mesiac\nSpäť" | menu "Pozadia")
           case "$wp" in
             "Mätové bodky") set_wall "$WALLDIR/wallpaper-2-bodky.png" ;;
             Vlny) set_wall "$WALLDIR/wallpaper-5-vlny.png" ;;
@@ -33,6 +33,9 @@ while true; do
             "Hory a slnko") set_wall "$WALLDIR/wallpaper-26-hory-a-slnko.jpg" ;;
             "Stopy v snehu") set_wall "$WALLDIR/wallpaper-27-stopy-v-snehu.jpg" ;;
             Signál) set_wall "$WALLDIR/wallpaper-28-signal.jpg" ;;
+            Maják) set_wall "$WALLDIR/wallpaper-29-majak.jpg" ;;
+            "Les v hmle") set_wall "$WALLDIR/wallpaper-30-les-v-hmle.jpg" ;;
+            "Ľadovec a mesiac") set_wall "$WALLDIR/wallpaper-31-ladovec-a-mesiac.jpg" ;;
           esac ;;
         Téma) notify-send "tucniaK. téma" "Námornícka modrá a mätová, zatiaľ jediná téma." ;;
       esac ;;

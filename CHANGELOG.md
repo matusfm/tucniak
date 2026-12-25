@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Three more wallpapers chosen from proposals: Maják (lighthouse), Les v hmle (forest in fog) and Ľadovec a mesiac (glacier and moon), in the double-click carousel and the Style menu. Nineteen wallpapers in total.
+
 - Four more wallpapers chosen from proposals: Polárna žiara (northern lights), Hory a slnko (mountains and sun), Stopy v snehu (footprints in snow) and Signál (signal), in the double-click carousel and the Style menu. Sixteen wallpapers in total.
 - Two new wallpapers chosen from proposals: Mätové vlny (mint waves) and Tučniak na ľade (penguin on ice), in the double-click carousel and the Style menu. Twelve wallpapers in total.
 
