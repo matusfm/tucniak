@@ -49,7 +49,7 @@
     "tooltip-format": "Inštalovať tucniaK."
   },
   "image#foot": {
-    "path": "/usr/share/icons/hicolor/scalable/apps/foot.svg",
+    "path": "/usr/share/tucniak/icons/foot.png",
     "size": 44,
     "on-click": "foot",
     "tooltip": false
