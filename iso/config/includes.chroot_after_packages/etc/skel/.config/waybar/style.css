@@ -1,4 +1,4 @@
-* { font-family: Inter, "Noto Sans", sans-serif; font-size: 15px; border: none; border-radius: 0; }
+* { font-family: Inter, "Noto Sans", sans-serif; font-size: 17px; border: none; border-radius: 0; }
 window#waybar { background: rgba(7,26,43,0.94); color: #eef5f7; border-bottom: 1px solid rgba(127,224,176,0.35); }
 #workspaces button { padding: 0 10px; color: #7fe0b0; background: transparent; }
 #workspaces button.active { background: #7fe0b0; color: #071A2B; border-radius: 8px; }
@@ -19,3 +19,4 @@ window#waybar { background: rgba(7,26,43,0.94); color: #eef5f7; border-bottom: 1
 #battery.warning { color: #ffcf87; }
 #battery.critical { color: #ff7bac; }
 #indicators:hover #custom-ind-active { opacity: 0; }
+#custom-netactivity { font-size: 11px; padding: 0 6px; }

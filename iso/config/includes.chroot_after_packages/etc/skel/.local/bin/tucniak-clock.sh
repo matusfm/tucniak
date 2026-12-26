@@ -12,10 +12,10 @@ while true; do
   [ -n "$loc" ] || loc=${LANG:-sk_SK.UTF-8}
   ms=$(( $(date +%s%N) / 1000000 ))
   phase=$(( (ms / 500) % 2 ))
-  datum=$(LC_TIME="$loc" date '+%a %d.%m.')
+  datum=$(LC_TIME="$loc" date '+%d.%m.')
   hodina=$(date '+%H')
   minuta=$(date '+%M')
-  tooltip=$(LC_TIME="$loc" date '+%A %d. %B %Y')
+  tooltip=$(LC_TIME="$loc" date '+%d. %B %Y')
   if [ "$phase" -eq 0 ]; then
     dvojbodka=":"
   else

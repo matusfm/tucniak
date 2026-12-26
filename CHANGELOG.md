@@ -1,5 +1,17 @@
 # tucniaK. changes
 
+## 1.5.2 (26 December 2026)
+
+- Package-only update, no new ISO. The dock moves to a vertical bar on the left, always visible with no autohide and no animations, sharing one frame with the top bar. Both bars are 44 px, the tucniaK. logo sits at the top of the left bar and opens the menu, workspaces start at the left of the top bar. The app set is unchanged.
+- New foot terminal icon: the underscore cursor first on the left, then the footprint in the shape of the original foot logo, in navy and mint with a mint frame.
+- Network activity triangles before the power button in the top bar: upload above, download below, mint when active, dim when idle, red when the connection is lost. The tooltip shows the interface and the speeds.
+- The top bar date shows only the date, no abbreviated weekday.
+- Every new foot terminal runs fastfetch once, then checks for pending updates and prints a hint with the upgrade command. Nothing installs automatically, the choice stays with the user. Disable with TUCNIAK_NO_FASTFETCH=1, or only the update check with TUCNIAK_NO_UPDATE_CHECK=1.
+
+## 1.5.1 (25 December 2026)
+
+- Package-only fix, no new ISO. The 1.5 package shipped some files with mode 660, so normal users could not read parts of skel, the dock icons, wallpapers and menu translations, and config migration stopped at the first unreadable file while apt still reported success. The package build now makes every shipped file readable with chmod a+rX and fails if any file is still unreadable. Migration continues past a single bad file, reports every failed file and exits nonzero, and the package postinst no longer hides migration errors.
+
 ## 1.5 (25 December 2026)
 
 - Polárna žiara (northern lights) is the default wallpaper from 1.5, on the desktop and the lock screen. Existing installs keep their chosen wallpaper.
