@@ -1,7 +1,7 @@
 #!/bin/sh
 # Nastaví pozadie: naposledy zvolené, inak predvolená Polárna žiara.
 WALL=$(cat "$HOME/.config/tucniak/current-wallpaper" 2>/dev/null)
-[ -f "$WALL" ] || WALL=/usr/share/backgrounds/tucniak/wallpaper-25-polarna-ziara.jpg
+[ -r "$WALL" ] || WALL=/usr/share/backgrounds/tucniak/wallpaper-25-polarna-ziara.jpg
 awww-daemon >/dev/null 2>&1 &
 i=0
 while [ $i -lt 30 ]; do

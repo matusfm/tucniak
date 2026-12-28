@@ -81,6 +81,15 @@ if [ -s "$PRESERVE_DIR/clock-locale" ] && [ -f "$HOME/.config/waybar/config" ]; 
     fi
 fi
 
+# The shipped dock carries the installer icon for the live session.
+# On an installed system the installer is gone, so drop the icon
+# instead of resurrecting a dead button after every update.
+if [ ! -x /usr/local/bin/tucniak-installer ] && \
+   [ -f "$HOME/.config/waybar/dock.json" ]; then
+    python3 -c 'import json,sys; p=sys.argv[1]; d=json.load(open(p)); d={k:([m for m in v if m!="image#installer"] if isinstance(v,list) else v) for k,v in d.items() if k!="image#installer"}; json.dump(d,open(p,"w"),indent=2)' \
+        "$HOME/.config/waybar/dock.json" || true
+fi
+
 # Re-apply the user's theme over the shipped dark configs.
 if [ -f "$HOME/.config/tucniak/theme" ] && \
    [ -x "$HOME/.local/bin/tucniak-theme.sh" ]; then

@@ -4,6 +4,12 @@
 grep -q "boot=live" /proc/cmdline 2>/dev/null || exit 0
 [ -d /run/live/medium ] || grep -q "toram" /proc/cmdline 2>/dev/null || exit 0
 pkill -x hypridle 2>/dev/null || true
+# No-trace mode: never auto-open the installer. The user chose a
+# RAM-only session, not a disk overwrite waiting on screen.
+if grep -q "toram" /proc/cmdline 2>/dev/null; then
+    notify-send "tucniaK. 1.5" "Režim bez stôp: systém beží len v RAM, inštalátor sa sám neotvorí." 2>/dev/null || true
+    exit 0
+fi
 sleep 2
 pgrep -x calamares >/dev/null 2>&1 && exit 0
 notify-send "tucniaK. 1.5" "Otváram inštalátor. Len vyskúšať? Klikni Ukončiť, live systém beží ďalej. Heslo zámku: tucniak" 2>/dev/null || true

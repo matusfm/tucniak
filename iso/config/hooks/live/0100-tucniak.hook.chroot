@@ -55,10 +55,26 @@ apt-get purge -y systemsettings plasma-activities-bin kactivitymanagerd loupe se
 apt-get autoremove --purge -y || true
 # remove apt lists to slim image (live-build does too)
 apt-get clean || true
-# fix permissions so live user can read wallpapers/icons/configs
-chmod -R a+rX /usr/share/backgrounds/tucniak /usr/share/tucniak /etc/skel /usr/share/plymouth/themes/tucniak 2>/dev/null || true
+# Fix permissions so the live and installed user can read wallpapers,
+# icons and configs. A checkout with umask 027 ships files as 660 and
+# the offline install then has no dock icons and no wallpaper until
+# the first update. Mirror the package build: normalise, then fail
+# the build loudly if anything is still unreadable.
+find /etc/skel /usr/share/backgrounds /usr/share/tucniak \
+     /usr/share/plymouth/themes/tucniak -type d -exec chmod 755 {} +
+find /etc/skel -name '*.sh' -exec chmod 755 {} +
+chmod -R a+rX /usr/share/backgrounds/tucniak /usr/share/tucniak \
+    /etc/skel /usr/share/plymouth/themes/tucniak /usr/local/bin
 # desktop entries must be readable by the user, apky.desktop shipped 640
 # once and apK.y then vanished from the launcher and the menu
-chmod 644 /usr/share/applications/*.desktop 2>/dev/null || true
+chmod 644 /usr/share/applications/*.desktop
+unreadable=$(find /etc/skel /usr/share/backgrounds/tucniak \
+    /usr/share/tucniak /usr/share/applications -type f ! -perm -004)
+if [ -n "$unreadable" ]; then
+    echo "Unreadable files would ship in the ISO:" >&2
+    echo "$unreadable" >&2
+    exit 1
+fi
 # Flathub pre volitelne appky (Spotify, LocalSend, Bottles)
 flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+

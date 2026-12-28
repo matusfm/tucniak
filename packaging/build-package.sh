@@ -30,7 +30,7 @@ cp -a "$INC/usr/share/backgrounds" "$PKG/usr/share/backgrounds"
 mkdir -p "$PKG/usr/share/applications"
 cp -a "$INC/usr/share/applications/apky.desktop" "$PKG/usr/share/applications/"
 cp -a "$INC/usr/local/bin/apky" "$INC/usr/local/bin/apky-text" "$PKG/usr/local/bin/"
-cp "$ROOT/CHANGELOG.md" "$PKG/usr/share/tucniak/CHANGELOG.md"
+cp "$ROOT/CHANGELOG.md" "$PKG/usr/share/tucniak/CHANGELOG.en.md"
 printf '%s\n' "$VERSION" > "$PKG/usr/share/tucniak/version"
 install -m 0755 "$ROOT/packaging/tucniak-migrate-user.sh" "$PKG/usr/lib/tucniak/migrate-user.sh"
 
