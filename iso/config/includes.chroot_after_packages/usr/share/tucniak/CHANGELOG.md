@@ -1,26 +1,60 @@
 # tucniaK. zmeny
 
-## Pripravuje sa
+## 1.5.3 (28. decembra 2026)
 
+- Opravné vydanie s novým ISO aj aktualizačným balíčkom, výnimka z pravidla, že minor verzie idú len balíčkom, lebo tieto chyby vznikajú pri inštalácii a samotný balíček čerstvej inštalácii nepomôže. Žiadne nové funkcie.
 - Oprava inštalátora: odstránenie Calamares už neodstráni KDE Connect a balíček tucniak s ním. kio6, kded6 a kwallet6 zostávajú nainštalované, lebo kdeconnect od nich tvrdo závisí; poznámka z 1.5, že ich potreboval len Calamares, bola nesprávna.
-- Secure Boot: nainštalovaný systém teraz vždy dostane shim a podpísaný Debian GRUB, aj keď sa inštaluje s vypnutým Secure Bootom, takže po jeho zapnutí systém stále nabootuje. EFI záznam sa volá debian, tak to podpísaný Debian GRUB vyžaduje.
+- Secure Boot: nainštalovaný systém teraz vždy dostane shim a podpísaný Debian GRUB, aj keď sa inštaluje s vypnutým Secure Bootom, takže po jeho zapnutí systém stále nabootuje. Secure Boot používa Debian shim a EFI adresár debian, tak to podpísaný Debian GRUB vyžaduje; dual boot so skutočným Debianom na tom istom ESP môže kolidovať.
 - SSH server zostáva po inštalácii vypnutý, ako bolo rozhodnuté v 1.5, a zapína sa z menu Nastavenia. Inštalátor ho už nezapína poza chrbát používateľa. Firewall povoľuje SSH len cez Tailscale.
 - Opravená čerstvá offline inštalácia: dock a predvolená tapeta Polárna žiara fungujú hneď po inštalácii, bez čakania na prvú aktualizáciu. Inštalátor pri odstraňovaní svojej ikony kazil dock.json a časť súborov v ISO mohla mať oprávnenia 660, takže ich používateľ nevedel čítať. Build ISO teraz nahlas zlyhá, ak je niektorý dodávaný súbor nečitateľný.
 - Režim bez stôp už sám neotvára inštalátor a pripojené USB disky nemountuje automaticky na zápis. Text v menu teraz jasne hovorí, čo režim nerobí: nešifruje sieťovú prevádzku, nezapína Tor, nemaže RAM pri vypnutí a nezakrýva stopy v sieti, u poskytovateľa internetu ani vo firmvéri počítača.
+- Ikonka inštalátora po inštalácii v docku nezostáva a migrácia pri aktualizácii ju odstráni aj z existujúcich inštalácií.
+- Varovanie o LUKS hesle v live systéme, slideshow inštalátora, changelogu a na stránke: heslo s číslami alebo symbolmi napísané na slovenskej klávesnici sa v GRUBe s US rozložením nemusí dať napísať. Odporúčané je heslo z písmen bez diakritiky.
+- Labky tučniaka vo fastfetch sú symetrické.
 
+## 1.5.2 (26. decembra 2026)
+
+- Aktualizácia len balíčkom, bez nového ISO. Dock sa presúva do zvislej lišty naľavo, stále viditeľnej, bez skrývania a bez animácií, so spoločným rámom s hornou lištou. Obe lišty majú 44 px, logo tucniaK. je hore v ľavej lište a otvára menu, workspaces začínajú naľavo v hornej lište. Sada aplikácií sa nemení.
+- Nová ikonka terminálu foot: podčiarkovníkový kurzor prvý naľavo, potom stopa v tvare pôvodného loga foot, v námorníckej modrej a mätovej s mätovým rámom.
+- Trojuholníky sieťovej aktivity pred tlačidlom napájania v hornej lište: upload hore, download dole, mätové pri aktivite, tlmené v pokoji, červené pri strate spojenia. Tooltip ukazuje rozhranie a rýchlosti.
+- Dátum v hornej lište ukazuje len dátum, bez skratky dňa v týždni.
+- Každý nový terminál foot raz spustí fastfetch, potom skontroluje čakajúce aktualizácie a vypíše nápovedu s príkazom na aktualizáciu. Nič sa neinštaluje automaticky, voľba zostáva na používateľovi. Vypnutie cez TUCNIAK_NO_FASTFETCH=1, len kontrola aktualizácií cez TUCNIAK_NO_UPDATE_CHECK=1.
+
+## 1.5.1 (25. decembra 2026)
+
+- Oprava len balíčkom, bez nového ISO. Balíček 1.5 dodával časť súborov s oprávneniami 660, takže bežní používatelia nevedeli čítať časti skel, ikonky docku, tapety a preklady menu a migrácia konfigurácie sa zastavila na prvom nečitateľnom súbore, hoci apt hlásil úspech. Build balíčka teraz všetky dodávané súbory sprístupní na čítanie cez chmod a+rX a zlyhá, ak je niektorý súbor stále nečitateľný. Migrácia pokračuje aj po jednom zlom súbore, nahlási každý zlyhaný súbor a skončí s nenulovým kódom a postinst balíčka chyby migrácie už neskrýva.
+
+## 1.5 (25. decembra 2026)
+
+- Polárna žiara je predvolená tapeta od 1.5, na ploche aj na lock screene. Existujúce inštalácie si nechávajú zvolenú tapetu.
+- Len dve témy, tmavá a svetlá, žiadne ďalšie. Pravý dvojklik na prázdnu plochu otvorí výber témy ako výber tapety: šípky alebo klik prepínajú Tmavú (námornícka modrá a mätová) a Svetlú (tá istá paleta prevrátená do svetlých kontrastných farieb), horná lišta, dock, menu a náhľad terminálu naživo, Enter uloží, Esc vráti. Šesť ďalších tém menu, ktoré volali chýbajúci skript, je preč.
+- Posledné dve tapety vybrané z návrhov: Jazero a Cesta, v dvojklikovom výbere aj v menu Štýl. Dvadsaťtri tapiet dokopy, sada je uzavretá.
+- Ďalšie dve tapety vybrané z návrhov: Oblúky a Lomy, v dvojklikovom výbere aj v menu Štýl. Dvadsaťjeden tapiet dokopy.
+- Tri ďalšie tapety vybrané z návrhov: Maják, Les v hmle a Ľadovec a mesiac, v dvojklikovom výbere aj v menu Štýl. Devätnásť tapiet dokopy.
+- Štyri ďalšie tapety vybrané z návrhov: Polárna žiara, Hory a slnko, Stopy v snehu a Signál, v dvojklikovom výbere aj v menu Štýl. Šestnásť tapiet dokopy.
+- Dve nové tapety vybrané z návrhov: Mätové vlny a Tučniak na ľade, v dvojklikovom výbere aj v menu Štýl. Dvanásť tapiet dokopy.
+- Aktualizačný balíček a repozitár: balíček tucniak (1.5) nesie konfigurácie plochy, skripty, ikonky a apK.y a závisí od predvolených aplikácií. Slúži z podpísaného apt repozitára na files.kacmar.online/tucniak/apt, takže existujúce inštalácie dostávajú nové verzie cez apt a odznak aktualizácií v hornej lište namiesto nového ISO. Inštalácia novej verzie migruje používateľské konfigurácie a zachová tapetu, jazyk, položky používateľského menu, mierku displeja a tému. Existujúce inštalácie pred 1.5 si repozitár pridajú raz bootstrap príkazom na stránke tucniaK.
+- Výber tapety sa po dvojkliku znova viditeľne otvára. python3-gi-cairo je teraz výslovný balíček, lebo audit konzistentnosti odstránil Loupe a jeho osirotené závislosti vzali so sebou konvertor Cairo, takže výber sa otváral ako neviditeľná vrstva, ktorá blokovala plochu. Klik mimo výberu ho teraz zruší a chyby výberu idú do runtime logu namiesto zmiznutia.
+- Odznak aktualizácií v hornej lište sa obnovuje každých 60 sekúnd a hneď po každej apt inštalácii, aktualizácii alebo update cez apt hook, ktorý signalizuje Waybar. Predtým sa obnovoval len raz za hodinu, takže počet zostával zastaraný aj po aktualizácii.
+- Ikonka LocalSend v docku si necháva pôvodný tvar loga, prefarbená do odtieňov námorníckej modrej a mätovej tucniaK., aby ladila s ostatnými ikonkami docku.
+- Terminál foot sa otvára s väčším predvoleným písmom, JetBrains Mono 14 namiesto 11.
+- Čistenie docku: pripnutie Telefón je teraz LocalSend s normálnou ikonkou a menom, Záloha už v docku pripnutá nie je (funkcia zálohy zostáva v menu a indikátore hornej lišty), ikonka KeePassXC v docku si necháva tvar vo farbách tucniaK., námorníckej modrej a mätovej, a lev Brave Origin zostáva typický lev, prefarbený na námornícku modrú a mätovú.
+- Thunar dostáva ikonku docku vo farbách tucniaK., mätovú a bielu zložku v mätovom zaoblenom štvorci na námorníckej modrej, v súlade s ikonkami foot a VSCodium. Každá ikonka docku teraz pri prejdení myšou ukazuje meno aplikácie.
+- VSCodium dostáva ikonku docku vo farbách tucniaK., mätové a biele kódové zátvorky v mätovom zaoblenom štvorci na námorníckej modrej, v súlade s ikonkami foot.
+- Terminál foot dostáva vlastnú ikonku docku vo farbách tucniaK.: holá stopa ako pôvodné logo foot v mätovom zaoblenom štvorci na námorníckej modrej, s podčiarkovníkovým kurzorom v pravom dolnom rohu.
+- Predvolené aplikácie: Satty anotácia na Print a OCR/QR snímanie na Shift+Print, Vicinae launcher s vypnutou telemetriou, obchodom a AI a fuzzel ako záloha, Voxtype offline diktovanie s modelom sťahovaným na požiadanie, LocalSend a KDE Connect ako jedna funkcia Telefón, Pika Backup, KeePassXC-full, prednastavenie mikrofónu EasyEffects, OpenSnitch s predpripraveným zoznamom povolených a Piper čítanie nahlas s hlasom sťahovaným na požiadanie. Telefón, KeePassXC, Záloha a Diktovanie sú pripnuté v docku. Diktovanie, telefón, záloha, mikrofón a firewall sa ukazujú ako stavové indikátory v hover skupine hornej lišty, aktívne zostávajú viditeľné. FSearch sa nedodáva, lebo ho pokrýva vyhľadávanie súborov Vicinae, žiadne duplicity.
 - Audit nekonzistentností opravený celý: menu len Super+M, predvolené aplikácie Thunar, imv, Evince a Mousepad vrátane PDF, textu a archívov, Loupe, Seahorse, notification-daemon, htop a vim-tiny preč, nastavenia na jednom mieste v menu a duplicity skryté z launchera, hodiny bežia v jednej kópii, tri workspaces všade, skratky emoji a nočného svetla fungujú, odhlásenie len z menu Systém, kanshi je jediný zdroj displejov, téma sa zapisuje aj do gsettings, SSH server je predvolene vypnutý a zapína sa v menu Nastavenia, ModemManager a avahi predvolene vypnuté, portály majú portals.conf, snímky idú do Obrázky/Snímky a nahrávky do Videá, indikátory majú ikonky v štýle lišty.
 - Inšpirácie z macOS, ktoré Omarchy nemá: Quick Look medzerníkom v Thunare (obrázky, prvá strana PDF a text bez otvárania aplikácie), hot corners (ľavý horný roh menu, pravý horný zámok, dolné rohy prepínajú plochu), Mission Control prehľad plôch a okien na Super+Tab alebo F3, náhľad snímky v rohu s Otvoriť a Upraviť a gestá touchpadu tromi prstami (vodorovne prepína plochu, hore otvorí prehľad).
 - Hover indikátory v hornej lište pred dátumom, ako v Omarchy: caffeine, nerušiť, nočné svetlo a nahrávanie obrazovky. Aktívne svietia stále, neaktívne sa ukážu pri prejdení myšou, klik prepína. Používajú tie isté mechanizmy ako menu Prepínače a Akcie, žiadne duplicity. Nočné svetlo funguje cez Hyprland screen shader, položka v menu predtým volala chýbajúci skript.
 - Tray ikonky vpravo sú schované v hover zásuvke, sieť, zvuk, batéria a napájanie zostávajú viditeľné. Stav batérie je v lište.
 - Naľavo v hornej lište je len logo tučniaka a tri workspaces, bez nápisu tucniaK.
 - Dvojbodka v hodinách hornej lišty bliká pol sekundy viditeľná a pol sekundy neviditeľná, jeden blik za sekundu. Dátum zostáva mätový, čas biely, názov dňa nasleduje zvolený jazyk.
-
-- Dvojklik na prázdnu plochu otvorí výber pozadia, ako v Omarchy: carousel z desiatich obrázkov pozadí, nie textový zoznam. Šípky, koliesko myši alebo klik carousel posúvajú a pozadie sa ukazuje naživo, Enter alebo klik na stredný obrázok voľbu uloží aj po reštarte, Esc vráti pôvodné pozadie.
-- Plasma System Settings sa už neukazuje v menu ani v spúšťači. Prišlo ako závislosť, v tucniaK. nemá žiadne moduly a otváralo sa prázdne. Menu rešpektuje OnlyShowIn/NotShowIn, skutočné nastavenia zostávajú v menu Nastavenia.
+- Dvojklik na prázdnu plochu otvorí výber pozadia, ako v Omarchy: carousel z desiatich obrázkov pozadí, nie textový zoznam. Šípky, koliesko myši alebo klik carousel posúvajú a pozadie sa ukazuje naživo, Enter alebo klik na stredný obrázok voľbu uloží aj po reštarte, Esc vráti pôvodné pozadie. Kliky v oknách, hornej lište a docku sa správajú ako predtým.
+- Plasma System Settings sa už neukazuje v menu ani v spúšťači. Prišlo ako závislosť, v tucniaK. nemá žiadne moduly a otváralo sa prázdne s textom, že žiadne položky nezodpovedajú vyhľadávaniu. Menu teraz rešpektuje OnlyShowIn/NotShowIn a skrýva položky nastavení Plasmy; skutočné nastavenia zostávajú v menu Nastavenia.
 - Pozostatky KDE a Plasmy prešli celým auditom. Reťaz bola Calamares, ktorý cez libkf6parts6 potrebuje kio6, a kio6 odporúča systemsettings, ktoré odporúča démona Plasma aktivít. Balíčky systemsettings, plasma-activities-bin a kactivitymanagerd sú teraz blokované apt pinmi pri stavbe obrazu aj v nainštalovanom systéme, vyhodené v build hooku a inštalátor ich odstraňuje spolu s kio6, kded6 a kwallet6, ktoré potreboval len Calamares. Knižnice KDE Frameworks, na ktorých stoja Calamares a apK.y, zostávajú.
 - Menu otvára len Super+M. Samotný Super ho už neotvorí.
-- Hodiny v hornej lište: dátum je mätový, čas biely ako počasie. Názov dňa nasleduje zvolený jazyk, locale hodín sa nastavuje výslovne a prepínač jazyka ho aktualizuje.
-- Písmo v hornej lište je o dva stupne väčšie.
+- Hodiny v hornej lište: dátum je mätový, čas biely ako počasie. Názov dňa nasleduje zvolený jazyk, locale hodín sa nastavuje výslovne a prepínač jazyka ho aktualizuje, už nezostáva po anglicky.
+- Text hornej lišty je o dve veľkosti väčší.
 
 ## 1.4 (24. decembra 2026)
 

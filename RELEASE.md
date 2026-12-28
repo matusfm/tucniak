@@ -6,6 +6,7 @@ Decided 2026-12-25.
 
 - Big releases get a new ISO: 1.5, 1.6, 1.7 and so on.
 - Minor updates are package only: 1.5.1, 1.5.2, 1.6.1 and so on. No new ISO.
+- Exception decided 2026-12-28: a minor fix release also gets a new ISO when the faults happen during installation and a package alone cannot help a fresh install. 1.5.3 is such a fix release, with no new features.
 - A fresh ISO install pulls the newest packages on first update, so an
   ISO 1.6 install reaches 1.6.1 through the update badge.
 - 2.0 means a new base, for example Debian 14, a new installer or a
