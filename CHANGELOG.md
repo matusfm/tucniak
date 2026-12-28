@@ -1,5 +1,13 @@
 # tucniaK. changes
 
+## Unreleased
+
+- Installer fix: removing Calamares no longer removes KDE Connect and the tucniak package with it. kio6, kded6 and kwallet6 stay installed because kdeconnect hard-depends on them; the 1.5 note claiming only Calamares needed them was wrong.
+- Secure Boot: the installed system now always gets shim and the signed Debian GRUB, even when installed with Secure Boot off, so turning Secure Boot on later still boots. The EFI entry is named debian, which the signed Debian GRUB requires.
+- SSH server stays off after installation, as decided in 1.5, and is turned on from the Settings menu. The installer no longer enables it behind the user's back. The firewall allows SSH only over Tailscale.
+- Fixed fresh offline installs: the dock and the default Polárna žiara wallpaper work right after installation, without waiting for the first update. The installer corrupted dock.json while removing its own icon, and some files in the ISO could ship with mode 660, unreadable for the user. The ISO build now fails loudly if any shipped file is unreadable.
+- No-trace mode no longer auto-opens the installer and no longer automounts plugged-in USB drives read-write. The menu text now says plainly what the mode does not do: it does not encrypt network traffic, does not turn on Tor, does not wipe RAM at shutdown, and does not hide traces on the network, at your internet provider, or in the computer firmware.
+
 ## 1.5.2 (26 December 2026)
 
 - Package-only update, no new ISO. The dock moves to a vertical bar on the left, always visible with no autohide and no animations, sharing one frame with the top bar. Both bars are 44 px, the tucniaK. logo sits at the top of the left bar and opens the menu, workspaces start at the left of the top bar. The app set is unchanged.
