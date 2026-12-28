@@ -20,28 +20,28 @@ built from this repository, or applied as configs on an existing Debian.
 
 ## Option A: Download the ISO and install (recommended)
 
-Current release: 1.5 (25 December 2026), with the update package and repository, dark and light themes, 23 wallpapers and killer default apps. Always check
+Current release: 1.5.3 (28 December 2026), a fix release with a new ISO and update package: installer, Secure Boot, SSH and offline install fixes. Always check
 https://kacmar.online/tucniak for the current version, size and SHA256
 before downloading.
 
 ```sh
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.5-amd64.iso
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.5-amd64.iso.sha256
-sha256sum -c tucniaK-1.5-amd64.iso.sha256
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.5.3-amd64.iso
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.5.3-amd64.iso.sha256
+sha256sum -c tucniaK-1.5.3-amd64.iso.sha256
 ```
 
-Expected SHA256 for 1.4:
-`79a623a214243bd9659e314ede6e539206819ec1283cd0096ec0a7d034f693f4`
-ISO size: 3 533 078 528 bytes (about 3.3 GB).
+Expected SHA256 for 1.5.3:
+`722c46a6b9751824a8e3d12a8fe9c841a4f76286ed950041807faf28c2e92e8f`
+ISO size: 3 519 774 720 bytes (about 3.3 GB).
 
 GPG signature (the `.asc` file is published next to the ISO):
 
 ```sh
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.5-amd64.iso.asc
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.5.3-amd64.iso.asc
 curl -LO https://files.kacmar.online/tucniak/tucniak-public.asc
 gpg --import tucniak-public.asc
 gpg --fingerprint tucniak@kacmar.online
-gpg --verify tucniaK-1.5-amd64.iso.asc tucniaK-1.5-amd64.iso
+gpg --verify tucniaK-1.5.3-amd64.iso.asc tucniaK-1.5.3-amd64.iso
 ```
 
 The fingerprint must be
@@ -52,9 +52,9 @@ certified with a trusted signature is normal on first import; the
 fingerprint match is what matters. The signature must say Good signature.
 
 A torrent with a web seed is published next to the ISO as
-`tucniaK-1.5-amd64.iso.torrent`:
-https://files.kacmar.online/tucniak/tucniaK-1.5-amd64.iso.torrent
-Magnet: `magnet:?xt=urn:btih:d41a18a6f6db5677d7f97f83fad67c594fe10858&dn=tucniaK-1.5-amd64.iso`
+`tucniaK-1.5.3-amd64.iso.torrent`:
+https://files.kacmar.online/tucniak/tucniaK-1.5.3-amd64.iso.torrent
+Magnet: `magnet:?xt=urn:btih:300f4b52fcf1c7ec414c25f618a4439d2f80cffd&dn=tucniaK-1.5.3-amd64.iso`
 
 ### Write to USB
 
@@ -63,7 +63,7 @@ Writing destroys everything on that device.
 
 ```sh
 lsblk
-sudo dd if=tucniaK-1.5-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
+sudo dd if=tucniaK-1.5.3-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
 sync
 ```
 
@@ -94,7 +94,7 @@ The ISO boots in VirtualBox and QEMU/KVM. Give it at least 2 vCPU,
 
 ```sh
 qemu-system-x86_64 -enable-kvm -m 4096 -smp 4 \
-  -cdrom tucniaK-1.5-amd64.iso -boot d
+  -cdrom tucniaK-1.5.3-amd64.iso -boot d
 ```
 
 ### Update an existing installation before 1.5
@@ -107,7 +107,7 @@ curl -fsSL https://files.kacmar.online/tucniak/apt/bootstrap.sh | sudo sh
 ```
 
 Future versions then arrive through apt and the top bar updates badge.
-New 1.5 ISO installs have the repository from the start.
+New 1.5.3 ISO installs have the repository from the start.
 
 ## Option B: Build the ISO from this repository
 
@@ -154,11 +154,11 @@ for the exact package set.
 Then build:
 
 ```sh
-sudo ./build.sh 1.5
+sudo ./build.sh 1.5.3
 ```
 
 This runs `lb build` in `iso/` and produces
-`tucniaK-1.5-amd64.iso` plus a `.sha256` file in the repository root.
+`tucniaK-1.5.3-amd64.iso` plus a `.sha256` file in the repository root.
 Boot-test the ISO in a VM before writing it to USB.
 
 ## Option C: Configs on an existing Debian / update 1.0 to 1.1

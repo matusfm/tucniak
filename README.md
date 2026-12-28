@@ -85,20 +85,20 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 
 ## Download
 
-The current release is 1.5 (25 December 2026): the update package
-and signed apt repository, two themes only (dark and light), 23
-wallpapers with Polárna žiara by default, killer default apps
-(Satty, OCR/QR capture, LocalSend, KDE Connect, KeePassXC,
-EasyEffects, OpenSnitch, Piper), hover indicators and the apK.y shop. The release page and
-checksum are at https://kacmar.online/tucniak
-ISO: https://files.kacmar.online/tucniak/tucniaK-1.5-amd64.iso
-(3,533,078,528 bytes, about 3.3 GB)
-SHA256: `79a623a214243bd9659e314ede6e539206819ec1283cd0096ec0a7d034f693f4`
+The current release is 1.5.3 (28 December 2026), a fix release with a
+new ISO as well as the update package: the installer no longer removes
+KDE Connect or the tucniak package, Secure Boot works even when
+installed with Secure Boot off, SSH stays off after installation, and
+fresh offline installations have a working dock and wallpaper.
+The release page and checksum are at https://kacmar.online/tucniak
+ISO: https://files.kacmar.online/tucniak/tucniaK-1.5.3-amd64.iso
+(3,519,774,720 bytes, about 3.3 GB)
+SHA256: `722c46a6b9751824a8e3d12a8fe9c841a4f76286ed950041807faf28c2e92e8f`
 Checksum file, GPG signature and torrent are next to the ISO:
-`tucniaK-1.5-amd64.iso.sha256`, `tucniaK-1.5-amd64.iso.asc` and
-`tucniaK-1.5-amd64.iso.torrent` in
+`tucniaK-1.5.3-amd64.iso.sha256`, `tucniaK-1.5.3-amd64.iso.asc` and
+`tucniaK-1.5.3-amd64.iso.torrent` in
 https://files.kacmar.online/tucniak/
-Magnet: `magnet:?xt=urn:btih:d41a18a6f6db5677d7f97f83fad67c594fe10858&dn=tucniaK-1.5-amd64.iso`
+Magnet: `magnet:?xt=urn:btih:300f4b52fcf1c7ec414c25f618a4439d2f80cffd&dn=tucniaK-1.5.3-amd64.iso`
 Write it to USB with balenaEtcher, Ventoy or `dd`, boot it live without
 installing, and install from the installer icon in the dock (Calamares also starts by itself in the live system; click Exit / Zrušiť to just try it, live lock password is tucniak). Verify the
 ISO signature with the public key `tucniak-public.asc` in this
@@ -112,7 +112,7 @@ curl -fsSL https://files.kacmar.online/tucniak/apt/bootstrap.sh | sudo sh
 
 This adds the signed apt repository at files.kacmar.online/tucniak/apt and
 installs the current `tucniak` package. Future versions arrive through apt
-and the top bar updates badge. New 1.5 ISO installs have the repository
+and the top bar updates badge. New 1.5.3 ISO installs have the repository
 from the start. The exact procedure for humans and AI agents
 is in `AGENTS.md`.
 
@@ -150,7 +150,7 @@ Mind the suffix: live-build silently skips local packages without the
 Then:
 
 ```sh
-sudo ./build.sh 1.5
+sudo ./build.sh 1.5.3
 ```
 
 The script checks the .deb packages, runs `lb build` in `iso/` and
@@ -159,6 +159,8 @@ checksum.
 
 ## Versions
 
+- 1.5.3 was released on 28 December 2026: fix ISO and update package,
+  installer, Secure Boot, SSH and offline install fixes.
 - 1.5 was released on 25 December 2026: update package and signed
   apt repository, two themes only (dark and light), 23 wallpapers
   with Polárna žiara by default, killer default apps, hover
