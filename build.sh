@@ -21,7 +21,7 @@ fi
 # Lokálne .deb balíky mimo Debianu. Prípona _amd64.deb / _all.deb je
 # povinná, bez nej live-build balík ticho preskočí.
 missing=0
-for deb in brave-origin_amd64.deb brave-keyring_all.deb codium_amd64.deb awww_amd64.deb pwvucontrol_amd64.deb; do
+for deb in brave-origin_amd64.deb brave-keyring_all.deb codium_amd64.deb awww_amd64.deb pwvucontrol_amd64.deb tailscale_amd64.deb localsend_amd64.deb satty_amd64.deb piper-tts_amd64.deb tucniak_amd64.deb; do
     if [ ! -f "$PKG_DIR/$deb" ]; then
         echo "Chýba $PKG_DIR/$deb" >&2
         missing=1

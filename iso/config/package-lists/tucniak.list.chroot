@@ -55,6 +55,8 @@ greetd
 grep
 grim
 grub-efi-amd64
+grub-efi-amd64-signed
+shim-signed
 grub-pc-bin
 gvfs
 gvfs-backends
@@ -280,3 +282,4 @@ opensnitch
 kdeconnect
 tesseract-ocr
 zbar-tools
+
