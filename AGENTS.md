@@ -20,7 +20,7 @@ built from this repository, or applied as configs on an existing Debian.
 
 ## Option A: Download the ISO and install (recommended)
 
-Current release: 1.5.3 (28 December 2026), a fix release with a new ISO and update package: installer, Secure Boot, SSH and offline install fixes. Always check
+Current release: 1.5.4 (29 December 2026), a package-only fix update, no new ISO: Nastavenia (Settings) app, LUKS recovery, safer config migration. The current ISO is 1.5.3 and a fresh install pulls the 1.5.4 package on its first update. Always check
 https://kacmar.online/tucniak for the current version, size and SHA256
 before downloading.
 
@@ -161,13 +161,15 @@ This runs `lb build` in `iso/` and produces
 `tucniaK-1.5.3-amd64.iso` plus a `.sha256` file in the repository root.
 Boot-test the ISO in a VM before writing it to USB.
 
-## Option C: Configs on an existing Debian / update 1.0 to 1.1
+## Option C: Configs on an existing Debian / legacy update 1.0 to 1.1
 
-`tucniak-update.sh` in this repository brings the 1.1 menu, themes,
-icons and configs to an existing tucniaK. 1.0 installation without
-reinstalling. It backs up every overwritten file to
-`~/config-backups/`, is idempotent, and never overwrites user menu
-items or the chosen wallpaper.
+Current installations update through the apt repository above, not
+through a script. `tucniak-update.sh` in this repository is legacy: it
+only brings the 1.1 menu, themes, icons and configs to an existing
+tucniaK. 1.0 installation without reinstalling, and its payload is the
+1.1 state. Do not present it as the current update path. It backs up
+every overwritten file to `~/config-backups/`, is idempotent, and never
+overwrites user menu items or the chosen wallpaper.
 
 ```sh
 ./tucniak-update.sh --dry-run        # show what would change
@@ -185,14 +187,15 @@ packages (Hyprland from trixie-backports, waybar, foot, fuzzel,
 swaync, Thunar, Brave Origin, VSCodium and the rest of
 `iso/config/package-lists/`) must be installed first.
 
-## What is inside (1.4)
+## What is inside (1.5.4 package, 1.5.3 ISO)
 
 - Debian 13 stable, Hyprland from trixie-backports, greetd + tuigreet
 - Brave Origin browser, Thunar file manager, foot terminal, VSCodium,
   neovim, fuzzel launcher, swaync notifications, awww wallpapers,
   pwvucontrol volume
 - Waybar top bar with penguin menu button and icon modules (wifi,
-  volume, CPU, RAM, updates, bluetooth, battery, brightness), bottom dock
+  volume, CPU, RAM, updates, bluetooth, battery, brightness), vertical
+  dock bar on the left, three workspaces (Super+1 to Super+3)
 - Omarchy/Armbian-style menu (Super+M): Apps, Learn, Trigger, Style,
   Setup, Install (packages, web apps, AI agents, gaming, Docker),
   Remove, Update, System; searchable, 27 European languages
@@ -217,5 +220,7 @@ Super+C editor, Super+Q close window, Super+L lock.
 - Web, download, checksum, changelog: https://kacmar.online/tucniak
 - Repository: https://github.com/matusfm/tucniak
 - ISO files: https://files.kacmar.online/tucniak/
-- Changelog: `CHANGELOG.md` in this repo, `/usr/share/tucniak/CHANGELOG.md`
-  in the installed system
+- Changelog: `CHANGELOG.md` in this repo is the single source;
+  Slovak and English copies are in the installed system at
+  `/usr/share/tucniak/CHANGELOG.md` and `CHANGELOG.en.md`
+- Help, known issues, LUKS recovery, broken update: `docs/help.md`

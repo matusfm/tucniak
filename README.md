@@ -30,7 +30,8 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
   a caffeine cup toggle before the date, clock and icon
   modules: wifi, volume, CPU, RAM, updates, bluetooth, battery,
   brightness and power
-- Bottom dock and a full Omarchy and Armbian style category menu
+- Vertical dock bar on the left, always visible, sharing one frame
+  with the top bar, and a full Omarchy and Armbian style category menu
   (Apps, Learn, Trigger, Style, Setup, Install including packages,
   web apps, AI agents, gaming and Docker, Remove, Update, System),
   searchable by typing, in 27 European languages, Super+M
@@ -76,20 +77,21 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 | Super+F | fullscreen |
 | Super+V | floating window |
 | Super+L | lock screen |
-| Super+1 to 5 | workspace |
-| Super+Shift+1 to 5 | move window to workspace |
+| Super+1 to 3 | workspace |
+| Super+Shift+1 to 3 | move window to workspace |
 | Double-click desktop | wallpaper picker, like Omarchy |
-| Print | screenshot of the whole screen |
+| Print | screenshot annotation (Satty) |
+| Shift+Print | OCR/QR capture |
 | Super+Shift+S | screenshot of a selection |
 | Super+Shift+V | clipboard history |
 
 ## Download
 
-The current release is 1.5.3 (28 December 2026), a fix release with a
-new ISO as well as the update package: the installer no longer removes
-KDE Connect or the tucniak package, Secure Boot works even when
-installed with Secure Boot off, SSH stays off after installation, and
-fresh offline installations have a working dock and wallpaper.
+The current release is 1.5.4 (29 December 2026), a package-only fix
+update with no new ISO: the new Nastavenia (Settings) app with a dock
+icon, a LUKS recovery key tool, config migration that protects your
+edits, and audit fixes. The current ISO stays 1.5.3; a fresh install
+from it pulls the 1.5.4 package on its first update.
 The release page and checksum are at https://kacmar.online/tucniak
 ISO: https://files.kacmar.online/tucniak/tucniaK-1.5.3-amd64.iso
 (3,519,774,720 bytes, about 3.3 GB)
@@ -125,8 +127,11 @@ is in `AGENTS.md`.
   source, so what runs in the prototype goes into the ISO.
 - `build.sh` builds the ISO on Debian with live-build installed.
 - `assets/` logo, screenshots and the logo script.
-- `CHANGELOG.md` changes between versions; the changelog is also in
-  the installed system at `/usr/share/tucniak/CHANGELOG.md`.
+- `CHANGELOG.md` changes between versions, the single source for the
+  website changelog and GitHub release notes; Slovak and English
+  copies are in the installed system at `/usr/share/tucniak/`.
+- `docs/help.md` hardware requirements, help, known issues, LUKS
+  recovery and broken-update steps.
 
 ## Building the ISO
 
@@ -159,8 +164,18 @@ checksum.
 
 ## Versions
 
+- 1.5.4 was released on 29 December 2026: package only, Nastavenia
+  app with a dock icon, LUKS recovery, safer config migration, the
+  package delivers the whole system tree, audit fixes. ISO stays
+  1.5.3.
 - 1.5.3 was released on 28 December 2026: fix ISO and update package,
   installer, Secure Boot, SSH and offline install fixes.
+- 1.5.2 was released on 26 December 2026: package only, vertical dock
+  bar on the left, network activity indicators, fastfetch with an
+  update hint in every new terminal.
+- 1.5.1 was released on 25 December 2026: package only, fixes files
+  shipped with mode 660 in the 1.5 package and config migration
+  stopping at the first unreadable file.
 - 1.5 was released on 25 December 2026: update package and signed
   apt repository, two themes only (dark and light), 23 wallpapers
   with Polárna žiara by default, killer default apps, hover
@@ -188,6 +203,15 @@ checksum.
   features. Changes are tracked in `CHANGELOG.md`.
 - 1.0 was released on 19 December 2026.
 
+## Help and known issues
+
+Hardware requirements, known issues, LUKS recovery and what to do when
+an update breaks are in `docs/help.md`. Support channels are in
+`SUPPORT.md`, security reporting in `SECURITY.md`. Translations other
+than Slovak and English have not been checked by native speakers yet,
+and parts of the desktop labels are still Slovak; corrections are
+welcome.
+
 ## Author
 
 Author: Matúš Kačmár, https://kacmar.online
@@ -195,5 +219,5 @@ Author: Matúš Kačmár, https://kacmar.online
 ## License
 
 tucniaK. is put together from Debian and free software; every package
-has its own license. The configs and scripts in this repository can be
-used and modified freely.
+has its own license. The configs and scripts in this repository are
+under the MIT license, see `LICENSE`.

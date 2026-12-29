@@ -1,5 +1,74 @@
 # tucniaK. zmeny
 
+Slovenský zrkadlový prepis changelogu. Kanonický zdroj je CHANGELOG.md
+v repozitári, anglická kópia v systéme sa z neho generuje pri builde
+balíčka, webový changelog a poznámky k vydaniu na GitHube sa berú
+z neho. Upravuje sa najprv tam, potom sa zrkadlí sem.
+
+## 1.5.4 (29. decembra 2026)
+
+Opravná aktualizácia len balíčkom, bez nového ISO. Aktuálne ISO
+zostáva 1.5.3; čerstvá inštalácia z neho si tento balíček dotiahne
+pri prvej aktualizácii. Opravy z auditu 29. decembra 2026.
+
+- Nová aplikácia Nastavenia, etapa 1: jedno okno s 18 sekciami,
+  hľadaním, panelmi so živým stavom a obalmi na existujúce nástroje,
+  po slovensky aj po anglicky. Má vlastnú ikonku v docku a položku
+  v menu; existujúce inštalácie dostanú ikonku v docku cez migráciu
+  pri aktualizácii, raz, takže neskoršie odstránenie sa rešpektuje.
+- LUKS recovery: nový nástroj `tucniak-luks-recovery` vytvorí
+  recovery kľúč do druhého LUKS slotu a zálohu hlavičky, sprievodca
+  prvým bootom to na šifrovaných inštaláciách ponúkne a je aj
+  v Nastaveniach (Súkromie a bezpečnosť) a v menu. Kľúč je len
+  z písmen a pomlčiek, takže sa dá napísať aj v GRUBe s US
+  rozložením.
+- Aktualizačný balíček teraz doručuje celý systémový strom
+  (konfigy, skripty, ikonky, apK.y, Nastavenia, snapshot skripty,
+  greetd a Plymouth konfigy) okrem inštalátora Calamares a súborov
+  live session. Predtým sa časť stromu k existujúcim inštaláciám
+  nikdy nedostala, vrátane apt snapshot hooku, ktorému chýbal
+  skript. Závislosti balíčka teraz zodpovedajú tomu, čo doručené
+  súbory potrebujú.
+- Migrácia konfigov chráni úpravy používateľa trojstrannou
+  kontrolou: konfig, ktorý si zmenil, zostáva, nová dodávaná verzia
+  sa uloží vedľa neho ako `<súbor>.tucniak-new` a všetko prepísané,
+  zachované, pridané aj zlyhané je vypísané v manifeste, v logu
+  migrácie a v notifikácii na ploche. Zlyhaná migrácia jedného
+  používateľa už neblokuje dpkg ani apt.
+- Kategórie aplikácií nikdy neinštalujú celý zväzok: kategórie
+  v menu otvárajú apK.y na výber aplikácií po jednej a zvyšné priame
+  inštalácie (európske služby, Docker, Steam, Tor Browser, AI
+  agenti, firmware, ovládače hardvéru, IRC klient) najprv ukážu
+  simuláciu a spýtajú sa na potvrdenie.
+- Caffeine hovorí pravdu: je to teraz stavový súbor, nie „hypridle
+  nebeží", a spadnutý hypridle sa reštartuje namiesto toho, aby
+  obrazovka potichu zostala navždy nezamknutá.
+- Release súbor apt repozitára nesie Valid-Until (90 dní), takže
+  apt odmietne zastaraný prehratý repozitár.
+- Btrfs nie je predvolený v inštalátore: zdroje sú späť na ext4 ako
+  predvolenom súborovom systéme, kým snapshoty neprejdú VM
+  prototypom s pokazenou aktualizáciou a návratom. Do ISO sa to
+  dostane až pri ďalšom major vydaní; ISO 1.5.3 už predvolene
+  inštaluje ext4. Ručná voľba Btrfs v inštalátore stále nastaví
+  subvolume layout a snapper snapshoty pred aktualizáciami a snapper
+  a btrfs-progs sú teraz v zozname balíčkov aj v závislostiach
+  aktualizačného balíčka.
+- Aeri (hudba bez konta a bez reklám) je pripnutá v zdrojoch ISO
+  s overeným kontrolným súčtom, ale balíček ju zatiaľ nedoručuje,
+  takže existujúce inštalácie nedostanú mŕtvy spúšťač. Príde
+  s ďalším ISO.
+- Dokumentácia: nový docs/help.md s hardvérovými požiadavkami,
+  pomocou a známymi problémami, LUKS recovery a postupom pri
+  pokazenej aktualizácii. Nové SECURITY.md a SUPPORT.md. README
+  a AGENTS.md opravené tam, kde ešte opisovali starý dolný dock, päť
+  pracovných plôch a stav 1.4, a zoznam verzií už obsahuje aj
+  balíčkové 1.5.1 a 1.5.2. Verziové reťazce v zdrojoch ISO sú
+  zosynchronizované na 1.5.3.
+- Changelog zjednotený na jeden zdroj (CHANGELOG.md v repozitári),
+  slovenská kópia v systéme ho zrkadlí; záznam 1.5 už netvrdí, že
+  Vicinae, Voxtype a Pika Backup vyšli ako súčasť vydania, nie sú
+  jeho súčasťou.
+
 ## 1.5.3 (28. decembra 2026)
 
 - Opravné vydanie s novým ISO aj aktualizačným balíčkom, výnimka z pravidla, že minor verzie idú len balíčkom, lebo tieto chyby vznikajú pri inštalácii a samotný balíček čerstvej inštalácii nepomôže. Žiadne nové funkcie.
@@ -42,7 +111,7 @@
 - Thunar dostáva ikonku docku vo farbách tucniaK., mätovú a bielu zložku v mätovom zaoblenom štvorci na námorníckej modrej, v súlade s ikonkami foot a VSCodium. Každá ikonka docku teraz pri prejdení myšou ukazuje meno aplikácie.
 - VSCodium dostáva ikonku docku vo farbách tucniaK., mätové a biele kódové zátvorky v mätovom zaoblenom štvorci na námorníckej modrej, v súlade s ikonkami foot.
 - Terminál foot dostáva vlastnú ikonku docku vo farbách tucniaK.: holá stopa ako pôvodné logo foot v mätovom zaoblenom štvorci na námorníckej modrej, s podčiarkovníkovým kurzorom v pravom dolnom rohu.
-- Predvolené aplikácie: Satty anotácia na Print a OCR/QR snímanie na Shift+Print, Vicinae launcher s vypnutou telemetriou, obchodom a AI a fuzzel ako záloha, Voxtype offline diktovanie s modelom sťahovaným na požiadanie, LocalSend a KDE Connect ako jedna funkcia Telefón, Pika Backup, KeePassXC-full, prednastavenie mikrofónu EasyEffects, OpenSnitch s predpripraveným zoznamom povolených a Piper čítanie nahlas s hlasom sťahovaným na požiadanie. Telefón, KeePassXC, Záloha a Diktovanie sú pripnuté v docku. Diktovanie, telefón, záloha, mikrofón a firewall sa ukazujú ako stavové indikátory v hover skupine hornej lišty, aktívne zostávajú viditeľné. FSearch sa nedodáva, lebo ho pokrýva vyhľadávanie súborov Vicinae, žiadne duplicity.
+- Predvolené aplikácie: Satty anotácia na Print a OCR/QR snímanie na Shift+Print, launcher fuzzel, LocalSend a KDE Connect ako jedna funkcia Telefón, KeePassXC-full, prednastavenie mikrofónu EasyEffects, OpenSnitch s predpripraveným zoznamom povolených a Piper čítanie nahlas s hlasom sťahovaným na požiadanie. LocalSend, KeePassXC a Diktovanie sú pripnuté v docku. Diktovanie, telefón, záloha, mikrofón a firewall sa ukazujú ako stavové indikátory v hover skupine hornej lišty, aktívne zostávajú viditeľné. Vicinae, Voxtype a Pika Backup nie sú súčasťou vydania 1.5: položky a indikátory Diktovanie a Záloha sú pripravené, ale Voxtype a Pika nie sú nainštalované a o ich zaradení sa ešte rozhoduje a Vicinae je len plánované, dodávaným launcherom je fuzzel. Skoršie znenie tejto poznámky všetky tri nesprávne uvádzalo ako dodávané predvolené aplikácie.
 - Audit nekonzistentností opravený celý: menu len Super+M, predvolené aplikácie Thunar, imv, Evince a Mousepad vrátane PDF, textu a archívov, Loupe, Seahorse, notification-daemon, htop a vim-tiny preč, nastavenia na jednom mieste v menu a duplicity skryté z launchera, hodiny bežia v jednej kópii, tri workspaces všade, skratky emoji a nočného svetla fungujú, odhlásenie len z menu Systém, kanshi je jediný zdroj displejov, téma sa zapisuje aj do gsettings, SSH server je predvolene vypnutý a zapína sa v menu Nastavenia, ModemManager a avahi predvolene vypnuté, portály majú portals.conf, snímky idú do Obrázky/Snímky a nahrávky do Videá, indikátory majú ikonky v štýle lišty.
 - Inšpirácie z macOS, ktoré Omarchy nemá: Quick Look medzerníkom v Thunare (obrázky, prvá strana PDF a text bez otvárania aplikácie), hot corners (ľavý horný roh menu, pravý horný zámok, dolné rohy prepínajú plochu), Mission Control prehľad plôch a okien na Super+Tab alebo F3, náhľad snímky v rohu s Otvoriť a Upraviť a gestá touchpadu tromi prstami (vodorovne prepína plochu, hore otvorí prehľad).
 - Hover indikátory v hornej lište pred dátumom, ako v Omarchy: caffeine, nerušiť, nočné svetlo a nahrávanie obrazovky. Aktívne svietia stále, neaktívne sa ukážu pri prejdení myšou, klik prepína. Používajú tie isté mechanizmy ako menu Prepínače a Akcie, žiadne duplicity. Nočné svetlo funguje cez Hyprland screen shader, položka v menu predtým volala chýbajúci skript.

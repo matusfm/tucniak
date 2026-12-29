@@ -1,5 +1,72 @@
 # tucniaK. changes
 
+This file is the single source of the changelog. The copy installed in
+the system at `/usr/share/tucniak/CHANGELOG.en.md` is generated from it
+at package build time, the Slovak `/usr/share/tucniak/CHANGELOG.md`
+mirrors it section by section, and the website changelog and GitHub
+release notes are taken from it. Edit here first, then mirror.
+
+## 1.5.4 (29 December 2026)
+
+Package-only fix update, no new ISO. The current ISO stays 1.5.3; a
+fresh 1.5.3 install pulls this package on its first update. Fixes
+from the 29 December 2026 audit.
+
+- New Nastavenia (Settings) app, stage 1: one window with 18
+  sections, search, live status panels and wrappers around the
+  existing tools, in Slovak and English. It has its own icon in the
+  dock and a menu entry; existing installs get the dock icon through
+  the update migration, once, so removing it later is respected.
+- LUKS recovery: the new `tucniak-luks-recovery` tool creates a
+  recovery key in a second LUKS slot and a header backup, the
+  first-boot wizard offers it on encrypted installs, and it is in
+  Nastavenia (Privacy and security) and the menu. The key is letters
+  and dashes only, so it can be typed in GRUB with a US layout.
+- The update package now delivers the whole system tree (configs,
+  scripts, icons, apK.y, Nastavenia, snapshot scripts, greetd and
+  Plymouth configs) except the Calamares installer and live-session
+  files. Before, part of the tree never reached existing installs,
+  including an apt snapshot hook whose script was missing. Package
+  dependencies now match what the delivered files need.
+- Config migration protects user edits with a three-way check: a
+  config you changed is kept, the new shipped version is saved next
+  to it as `<file>.tucniak-new`, and everything overwritten, kept,
+  added or failed is listed in a manifest, the migration log and a
+  desktop notification. A failed migration for one user no longer
+  blocks dpkg or apt.
+- App categories never install a whole bundle: the menu categories
+  open apK.y to pick apps one by one, and the remaining direct
+  installs (European services, Docker, Steam, Tor Browser, AI
+  agents, firmware, hardware drivers, the IRC client) show a
+  simulation and ask for confirmation first.
+- Caffeine tells the truth: it is a state file now, not "hypridle is
+  not running", and a crashed hypridle is restarted instead of
+  silently leaving the screen unlocked forever.
+- The apt repository Release file carries Valid-Until (90 days), so
+  apt refuses a stale replayed repository.
+- Btrfs is not the installer default: the sources are back to ext4
+  as the default filesystem until snapshots pass a VM prototype with
+  a broken update and a rollback. This reaches the ISO only at the
+  next major release; the 1.5.3 ISO already installs ext4 by
+  default. Choosing Btrfs manually in the installer still sets up
+  the subvolume layout and snapper snapshots before updates, and
+  snapper and btrfs-progs are now in the package list and the update
+  package dependencies.
+- Aeri (music without an account or ads) is pinned in the ISO
+  sources with a verified checksum, but the package does not deliver
+  it yet, so existing installs do not get a dead launcher. It arrives
+  with the next ISO.
+- Documentation: new `docs/help.md` with hardware requirements, help
+  and known issues, LUKS recovery and what to do when an update
+  breaks. New `SECURITY.md` and `SUPPORT.md`. README and AGENTS.md
+  corrected where they still described the old bottom dock, five
+  workspaces and the 1.4 state, and the versions list now includes
+  the package-only 1.5.1 and 1.5.2. ISO source version strings are
+  synced to 1.5.3.
+- Changelog unified to one source (this file) with the Slovak system
+  copy mirroring it; the 1.5 entry no longer claims Vicinae, Voxtype
+  and Pika Backup shipped, they are not part of the release.
+
 ## 1.5.3 (28 December 2026)
 
 - Fix release with both a new ISO and an update package, an exception to the package-only minor rule, because these faults happen during installation and a package alone cannot help a fresh install. No new features.
@@ -47,7 +114,7 @@
 - Thunar gets a dock icon in tucniaK. colours, a mint and white folder inside a mint rounded square on navy, matching the foot and VSCodium icons. Every dock icon now shows its app name on hover.
 - VSCodium gets a dock icon in tucniaK. colours, mint and white code brackets inside a mint rounded square on navy, matching the foot icon.
 - The foot terminal gets its own dock icon in tucniaK. colours: a bare footprint like the original foot logo inside a mint rounded square on navy, with the underscore cursor in the bottom right corner.
-- Killer default apps: Satty annotation on Print and OCR/QR capture on Shift+Print, Vicinae launcher with telemetry, store and AI off and fuzzel as fallback, Voxtype offline dictation with the model downloaded on demand, LocalSend and KDE Connect as one Phone feature, Pika Backup, KeePassXC-full, EasyEffects microphone preset, OpenSnitch with a pre-seeded allowlist, and Piper read-aloud with the voice downloaded on demand. Phone, KeePassXC, Backup and Dictation are pinned in the dock. Dictation, phone, backup, microphone and firewall show as status indicators in the top bar hover group, active ones stay visible. FSearch is not shipped because Vicinae file search covers it, no duplicates.
+- Killer default apps: Satty annotation on Print and OCR/QR capture on Shift+Print, fuzzel launcher, LocalSend and KDE Connect as one Phone feature, KeePassXC-full, EasyEffects microphone preset, OpenSnitch with a pre-seeded allowlist, and Piper read-aloud with the voice downloaded on demand. LocalSend, KeePassXC and Dictation are pinned in the dock. Dictation, phone, backup, microphone and firewall show as status indicators in the top bar hover group, active ones stay visible. Vicinae, Voxtype and Pika Backup are not part of the 1.5 release: the Dictation and Backup entries and indicators are in place, but Voxtype and Pika are not installed and whether to adopt them is still to be decided, and Vicinae is only planned, with fuzzel as the shipped launcher. An earlier wording of this note wrongly listed all three as shipped default apps.
 - Consistency audit fixed end to end: menu on Super+M only, default apps Thunar, imv, Evince and Mousepad including PDF, text and archives, Loupe, Seahorse, notification-daemon, htop and vim-tiny removed, settings in one place in the menu with duplicates hidden from the launcher, the clock runs in a single copy, three workspaces everywhere, emoji and night light shortcuts work, logout only from the System menu, kanshi is the single source for displays, the theme is also written to gsettings, the SSH server is off by default and enabled from the Setup menu, ModemManager and avahi are off by default, portals have a portals.conf, screenshots go to Obrázky/Snímky and recordings to Videá, indicators use icons in the bar style.
 - macOS-inspired touches Omarchy does not have: Quick Look with space in Thunar (images, PDF first page and text without opening the app), hot corners (top left menu, top right lock, bottom corners switch workspace), Mission Control overview of workspaces and windows on Super+Tab or F3, a screenshot thumbnail in the corner with Open and Edit, and three-finger touchpad gestures (horizontal switches workspace, up opens the overview).
 - Hover indicators in the top bar before the date, like Omarchy: caffeine, do not disturb, night light and screen recording. Active ones stay visible, inactive ones reveal when the mouse passes over them, clicking toggles. They use the same mechanisms as the Toggle and Trigger menus, no duplicates. Night light now works through a Hyprland screen shader, the menu entry previously called a missing script.
