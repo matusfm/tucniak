@@ -3,6 +3,11 @@
 # Usage: ./packaging/build-repo.sh [repo-dir]
 # Expects dist/*.deb plus the killer app debs in ../killer-debs.
 # Signing the Release file happens where the private key lives (optiplex).
+# The Release file carries Valid-Until (default 90 days, override with
+# TUCNIAK_REPO_VALID_DAYS): apt then refuses a stale replayed repository.
+# The price is operational: re-sign and republish before it expires,
+# even when nothing changed, or clients stop updating. See
+# docs/gpg-zaloha.md.
 set -eu
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -34,5 +39,10 @@ APT::FTPArchive::Release {
 };
 EOF
 apt-ftparchive -c /tmp/tucniak-apt-ftparchive.conf release dists/trixie > dists/trixie/Release
+# Valid-Until goes in before signing; the signature covers it.
+valid_days=${TUCNIAK_REPO_VALID_DAYS:-90}
+valid_until=$(date -u -d "+$valid_days days" '+%a, %d %b %Y %H:%M:%S UTC')
+printf 'Valid-Until: %s\n' "$valid_until" >> dists/trixie/Release
 echo "Repository assembled in $REPO, Release still needs signing."
+echo "Valid-Until: $valid_until (re-sign and republish before then)"
 find "$REPO" -type f | sort
