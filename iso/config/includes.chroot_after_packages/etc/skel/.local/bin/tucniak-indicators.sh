@@ -3,8 +3,10 @@
 # Aktívne svietia stále, neaktívne sa ukážu pri prejdení myšou
 # cez skupinu v lište (Waybar drawer). Klik prepína.
 # Používajú tie isté mechanizmy ako prepínače v menu, žiadne duplicity:
-# caffeine cez hypridle, nerušiť cez swaync, nočné svetlo cez
-# tucniak-nightlight.sh, nahrávanie cez wf-recorder.
+# caffeine cez stavový súbor tucniak-caffeine.sh (nie cez bežiaci
+# hypridle, spadnutý hypridle nie je zámerné caffeine), nerušiť cez
+# swaync, nočné svetlo cez tucniak-nightlight.sh, nahrávanie cez
+# wf-recorder.
 
 ICON_CAFFEINE='☕︎'
 ICON_DND='◉'
@@ -18,7 +20,7 @@ ICON_FIREWALL='⛨'
 
 is_on() {
   case "$1" in
-    caffeine) ! pgrep -x hypridle >/dev/null 2>&1 ;;
+    caffeine) [ -f "${XDG_STATE_HOME:-$HOME/.local/state}/tucniak/caffeine" ] ;;
     dnd) [ "$(swaync-client -D 2>/dev/null)" = "true" ] ;;
     nightlight) [ "$("$HOME/.local/bin/tucniak-nightlight.sh" status 2>/dev/null)" = "on" ] ;;
     record) pgrep -x wf-recorder >/dev/null 2>&1 ;;
@@ -67,6 +69,9 @@ case "${1:-active}" in
   active)
     # Vedúci modul skupiny: len aktívne indikátory, inak stlmená bodka
     # ako cieľ pre myš. Hover skupinu rozbalí.
+    # Spadnutý hypridle bez zámerného caffeine sa tu reštartne
+    # (throttlované v tucniak-caffeine.sh), indikátor neklame.
+    "$HOME/.local/bin/tucniak-caffeine.sh" heal >/dev/null 2>&1 || true
     text=""; names=""
     for name in caffeine dnd nightlight record dictate phone backup mic firewall; do
       if is_on "$name"; then
@@ -95,6 +100,9 @@ case "${1:-active}" in
     ;;
   status)
     name="$2"
+    if [ "$name" = caffeine ]; then
+      "$HOME/.local/bin/tucniak-caffeine.sh" heal >/dev/null 2>&1 || true
+    fi
     if is_on "$name"; then
       json "$(icon_of "$name")" "on" "$(label_of "$name") zapnuté. Klik vypne."
     else

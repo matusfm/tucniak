@@ -96,15 +96,22 @@ EOF
   fi
 }
 
-# --- instalacia, ak Halloy chyba ---
+# --- instalacia, ak Halloy chyba: simulacia a potvrdenie, nic samo ---
 if ! command -v halloy >/dev/null 2>&1 && ! flatpak info "$APP" >/dev/null 2>&1; then
-  if [ "$L" = en ]; then MSG="Installing Halloy IRC client from Flathub..."
-  else MSG="Inštalujem IRC klient Halloy z Flathubu..."; fi
+  if [ "$L" = en ]; then MSG="Halloy IRC client is not installed yet."
+  else MSG="IRC klient Halloy zatiaľ nie je nainštalovaný."; fi
   notify "$MSG"
   if command -v foot >/dev/null 2>&1; then
-    foot sh -c "flatpak install -y flathub $APP; echo; read -p 'Hotovo, Enter zatvori... / Done, Enter closes...' x"
+    foot sh -c "echo 'Halloy (Flatpak: $APP)'; echo; echo 'Simulácia / Simulation:'; flatpak install --dry-run -y flathub $APP; echo; echo 'Príkaz / Command: flatpak install -y flathub $APP'; read -p 'Nainštalovať Halloy? / Install Halloy? [a/N] ' x; case \"\$x\" in a|A|y|Y) flatpak install -y flathub $APP ;; *) echo 'Zrušené, nič sa nenainštalovalo. / Cancelled, nothing was installed.' ;; esac; echo; read -p 'Hotovo, Enter zatvori... / Done, Enter closes...' x"
+  elif command -v zenity >/dev/null 2>&1; then
+    zenity --question --title "tucniaK. IRC" \
+      --text "$MSG
+flatpak install -y flathub $APP" 2>/dev/null \
+      && flatpak install -y flathub "$APP"
   else
-    flatpak install -y flathub "$APP"
+    echo "$MSG" >&2
+    echo "flatpak install -y flathub $APP" >&2
+    exit 1
   fi
   flatpak info "$APP" >/dev/null 2>&1 || exit 1
 fi

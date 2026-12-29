@@ -132,9 +132,23 @@ set_wall() {
   echo "$1" > "$HOME/.config/tucniak/current-wallpaper"
   awww img "$1" --transition-type fade --transition-duration 1 >/dev/null 2>&1 || { awww-daemon >/dev/null 2>&1 & sleep 1; awww img "$1" >/dev/null 2>&1; }
 }
-pick_pkg() { # $1 = zoznam balíkov, nainštaluje vybraný
+pick_pkg() { # $1 = zoznam balíkov, vyberie sa jeden, simulácia a potvrdenie
   p=$(printf '%s\n' $1 | menu)
-  [ -n "$p" ] && term_hold "sudo apt update && sudo apt install -y $p"
+  [ -n "$p" ] && install_confirm "Balík: $p" "apt-get -s install $p" \
+    "sudo apt update && sudo apt install -y $p"
+}
+# Inštalácia mimo apK.y: ukáže popis, simuláciu ($2, môže byť prázdna)
+# a presný príkaz ($3), nainštaluje až po potvrdení používateľa.
+# Kategória nikdy neinštaluje celý zväzok, vždy len vybraná appka.
+install_confirm() {
+  TUCNIAK_DESC=$1; TUCNIAK_SIM=$2; TUCNIAK_CMD=$3
+  export TUCNIAK_DESC TUCNIAK_SIM TUCNIAK_CMD
+  term_hold 'echo "$TUCNIAK_DESC"; echo; if [ -n "$TUCNIAK_SIM" ]; then echo "Simulácia:"; eval "$TUCNIAK_SIM"; echo; fi; echo "Príkaz:"; echo "$TUCNIAK_CMD"; echo; read -p "Pokračovať? [a/N] " x; case "$x" in a|A|y|Y) eval "$TUCNIAK_CMD" ;; *) echo "Zrušené, nič sa nenainštalovalo." ;; esac'
+}
+apky_open() { # $1 = kategória apK.y, výber po jednej appke tam
+  if [ -x /usr/local/bin/apky ]; then /usr/local/bin/apky --view="$1" >/dev/null 2>&1 &
+  elif command -v apky >/dev/null 2>&1; then apky --view="$1" >/dev/null 2>&1 &
+  else notify "apK.y sa nenašlo"; fi
 }
 toggle_file() { # $1 názov, vráti 0 ak bolo zapnuté (a vypne), 1 ak bolo vypnuté (a zapne)
   if [ -f "$STATE/$1" ]; then rm -f "$STATE/$1"; return 0; else : > "$STATE/$1"; return 1; fi
@@ -209,6 +223,7 @@ Vzhľad: lišta hore/dole
 Vzhľad: zaoblenie okien
 Vzhľad: rozmazanie
 Vzhľad: šetrič obrazovky
+Nastavenia: otvoriť Nastavenia
 Nastavenia: sieť
 Nastavenia: zvuk
 Nastavenia: Bluetooth
@@ -238,6 +253,7 @@ Nastavenia: všetko
 Nastavenia: prístupnosť
 Nastavenia: informácie o systéme
 Nastavenia: disky a USB
+Nastavenia: LUKS recovery kľúč a záloha hlavičky
 Inštaluj: Windows aplikácie (Bottles)
 Inštaluj: multimédiá (video, Spotify, Netflix)
 Inštaluj: kancelária (dokumenty)
@@ -266,8 +282,6 @@ Odinštaluj: odinštalovať prehliadač
 Odinštaluj: vyčistiť systém
 Aktualizuj: aktualizovať systém
 Aktualizuj: firmware (fwupd)
-Aktualizuj: synchronizovať čas
-Aktualizuj: zmeniť heslo
 Aktualizuj: reštartovať služby a lištu
 Aktualizuj: migrácia a záloha konfigov
 Systém: zamknúť
@@ -372,19 +386,20 @@ case "$choice" in
     (notify-send "Pomodoro" "25 minút sústredenia"; sleep 1500; notify-send "Pomodoro" "Hotovo, 5 minút pauza"; sleep 300; notify-send "Pomodoro" "Pauza skončila") & ;;
   "Akcie: zdieľanie"*)
     if command -v localsend >/dev/null 2>&1; then localsend >/dev/null 2>&1 &
-    elif command -v flatpak >/dev/null 2>&1; then term_hold 'flatpak install -y flathub org.localsend.localsend_app && flatpak run org.localsend.localsend_app'
+    elif command -v flatpak >/dev/null 2>&1; then install_confirm "LocalSend (Flatpak)" 'flatpak install --dry-run -y flathub org.localsend.localsend_app' 'flatpak install -y flathub org.localsend.localsend_app && flatpak run org.localsend.localsend_app'
     else notify "LocalSend nie je nainštalovaný"; fi ;;
   "Akcie: transkódovať video") term_hold 'read -p "Cesta k videu: " f; ffmpeg -i "$f" -c:v libx264 -crf 23 -c:a aac "${f%.*}-tucniak.mp4"' ;;
   "Akcie: transkódovať obrázok") term_hold 'read -p "Cesta k obrázku: " f; convert "$f" "${f%.*}.webp" 2>/dev/null || ffmpeg -i "$f" "${f%.*}.webp"' ;;
   "Akcie: test rýchlosti") term_hold 'command -v speedtest-cli >/dev/null && speedtest-cli || curl -s https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py | python3 -' ;;
   "Inštaluj: kancelária"*) pick_pkg "libreoffice libreoffice-l10n-sk hunspell-sk" ;;
   "Inštaluj: multimédiá"*) pick_pkg "mpv vlc celluloid" ;;
-  "Inštaluj: Windows aplikácie"*) term_hold 'flatpak install -y flathub com.usebottles.bottles && flatpak run com.usebottles.bottles' ;;
+  "Inštaluj: Windows aplikácie"*) install_confirm "Bottles, Windows aplikácie (Flatpak)" 'flatpak install --dry-run -y flathub com.usebottles.bottles' 'flatpak install -y flathub com.usebottles.bottles && flatpak run com.usebottles.bottles' ;;
   "Nastavenia: tlačiareň"*) system-config-printer >/dev/null 2>&1 & ;;
   "Nastavenia: hardvér"*) term_hold '"$HOME/.local/bin/tucniak-hardware.sh"' ;;
   "Nastavenia: všetko") exec "$HOME/.local/bin/tucniak-menu.sh" Nastavenia ;;
   "Nastavenia: prístupnosť") "$HOME/.local/bin/tucniak-accessibility.sh" ;;
   "Nastavenia: informácie o systéme") term_hold 'fastfetch; echo; uname -a; echo; lsblk -o NAME,SIZE,TYPE,MOUNTPOINTS; echo; free -h; df -h /' ;;
+  "Nastavenia: LUKS recovery"*) term_hold 'tucniak-luks-recovery' ;;
   "Nastavenia: disky a USB")
     if command -v gnome-disks >/dev/null 2>&1; then gnome-disks >/dev/null 2>&1 &
     else term_hold 'lsblk -o NAME,SIZE,TYPE,MODEL,MOUNTPOINTS; echo; echo "Grafický správca diskov: sudo apt install gnome-disk-utility"' ; fi ;;
@@ -395,9 +410,16 @@ case "$choice" in
   "Prepínače: nerušiť"*)
     if command -v swaync-client >/dev/null 2>&1; then swaync-client -d >/dev/null; notify "Nerušiť prepnuté"
     else swaync-client -d 2>/dev/null; notify "Nerušiť prepnuté"; fi ;;
-  "Prepínače: idle zámok"*)
-    if pgrep -x hypridle >/dev/null; then pkill -x hypridle; notify "Idle zámok vypnutý"
-    else hypridle >/dev/null 2>&1 & notify "Idle zámok zapnutý"; fi ;;
+  "Prepínače: zámok pri nečinnosti"*)
+    # Ten istý stavový súbor ako caffeine v lište: zámok vypnutý
+    # znamená zámerné caffeine zapnuté a naopak. Prepínač otáča
+    # zámerný stav, nie bežiaci proces; spadnutý hypridle bez
+    # stavového súboru reštartuje heal v indikátore lišty.
+    if [ -f "${XDG_STATE_HOME:-$HOME/.local/state}/tucniak/caffeine" ]; then
+      "$HOME/.local/bin/tucniak-caffeine.sh" off; notify "Idle zámok zapnutý"
+    else
+      "$HOME/.local/bin/tucniak-caffeine.sh" on; notify "Idle zámok vypnutý"
+    fi ;;
   "Prepínače: skryť"*)
     if pgrep -x waybar >/dev/null; then pkill -x waybar; notify "Lišta skrytá"
     else waybar >/dev/null 2>&1 & waybar -c "$HOME/.config/waybar/dock.json" -s "$HOME/.config/waybar/dock.css" >/dev/null 2>&1 & notify "Lišta zobrazená"; fi ;;
@@ -445,12 +467,13 @@ case "$choice" in
   "Vzhľad: zaoblenie okien")
     if toggle_file rounding; then hyprctl keyword decoration:rounding 10 >/dev/null; notify "Zaoblenie zapnuté"
     else hyprctl keyword decoration:rounding 0 >/dev/null; notify "Zaoblenie vypnuté"; fi ;;
-  "Vzhľad: blur"*)
+  "Vzhľad: rozmazanie"*)
     if toggle_file blur; then hyprctl keyword decoration:blur:enabled true >/dev/null; notify "Blur zapnutý"
     else hyprctl keyword decoration:blur:enabled false >/dev/null; notify "Blur vypnutý"; fi ;;
   "Vzhľad: šetrič obrazovky"|"Systém: šetrič obrazovky")
     if command -v cmatrix >/dev/null 2>&1; then term 'cmatrix -b'; else hyprlock; fi ;;
   # Nastavenia
+  "Nastavenia: otvoriť Nastavenia") tucniak-nastavenia >/dev/null 2>&1 & ;;
   "Nastavenia: sieť") exec $HOME/.local/bin/tucniak-wifi.sh ;;
   "Nastavenia: zvuk") if command -v pwvucontrol >/dev/null 2>&1; then pwvucontrol; else pwvucontrol; fi ;;
   "Nastavenia: Bluetooth") blueman-manager ;;
@@ -474,29 +497,35 @@ case "$choice" in
   "Nastavenia: používateľ a heslo") term_hold 'id; echo; passwd' ;;
   "Nastavenia: reset configov"*) term_hold 'read -p "Zálohovať a resetnúť configy tucniaK. zo skel? Napíš RESET: " x; [ "$x" = RESET ] && { cp -a "$HOME/.config" "$HOME/config-backups/reset-$(date +%Y%m%d-%H%M%S)"; cp -a /etc/skel/.config/. "$HOME/.config/"; echo Hotovo, odhlás sa a prihlás znova; }' ;;
   # Inštaluj
-  "Inštaluj: apK.y obchod") /usr/local/bin/apky >/dev/null 2>&1 & ;;
-  "Inštaluj: nainštalovať balík") "$HOME/.local/bin/tucniak-install.sh" ;;
+  "Inštaluj: apK.y obchod") apky_open recommended ;;
+  "Inštaluj: nainštalovať balík") apky_open allapt ;;
   "Inštaluj: TUI aplikácie") pick_pkg "btop lazygit ranger ncdu mc nnn lf vifm calcurse newsboat" ;;
-  "Inštaluj: Docker a služby") term_hold 'sudo apt update && sudo apt install -y docker.io docker-compose && sudo usermod -aG docker "$USER" && echo "Odhlás sa a prihlás znova pre skupinu docker"' ;;
+  "Inštaluj: Docker a služby") install_confirm "Docker a služby" 'apt-get -s install docker.io docker-compose' 'sudo apt update && sudo apt install -y docker.io docker-compose && sudo usermod -aG docker "$USER" && echo "Odhlás sa a prihlás znova pre skupinu docker"' ;;
   "Inštaluj: vývojárske nástroje") pick_pkg "nodejs npm golang cargo rustc default-jdk php python3-pip sqlite3 postgresql-client mariadb-client redis-tools" ;;
-  "Inštaluj: hry (Steam)") term_hold 'sudo dpkg --add-architecture i386 && sudo apt update && sudo apt install -y steam-installer mangohud gamemode' ;;
+  "Inštaluj: hry (Steam)") install_confirm "Hry (Steam): pridá sa architektúra i386, ukáže sa simulácia a až potom sa spýta na inštaláciu" '' 'sudo dpkg --add-architecture i386 && sudo apt update && apt-get -s install steam-installer mangohud gamemode; read -p "Nainštalovať Steam, MangoHud a GameMode? [a/N] " y; case "$y" in a|A|y|Y) sudo apt install -y steam-installer mangohud gamemode ;; *) echo "Zrušené, Steam sa nenainštaloval." ;; esac' ;;
   "Inštaluj: prehliadač") pick_pkg "brave-origin firefox-esr chromium" ;;
   "Inštaluj: editor a terminál") pick_pkg "codium neovim foot helix micro" ;;
   "Inštaluj: pridať webovú appku") "$HOME/.local/bin/tucniak-webapp.sh" add ;;
-  "Inštaluj: Tor Browser (voliteľné)") term_hold 'sudo apt update && sudo apt install -y torbrowser-launcher && echo "Tor Browser nainštalovaný, nájdeš ho v aplikáciách" ' ;;
+  "Inštaluj: Tor Browser (voliteľné)") install_confirm "Tor Browser" 'apt-get -s install torbrowser-launcher' 'sudo apt update && sudo apt install -y torbrowser-launcher && echo "Tor Browser nainštalovaný, nájdeš ho v aplikáciách"' ;;
   "Inštaluj: IRC klient Halloy"*) "$HOME/.local/bin/tucniak-irc.sh" >/dev/null 2>&1 & ;;
-  "Balíčky: kancelária LibreOffice") "$HOME/.local/bin/tucniak-bundles.sh" kancelaria-libreoffice ;;
+  # Balíčky: kategória nikdy neinštaluje celý zväzok. Položky otvárajú
+  # apK.y do kategórie, vyberá sa po jednej appke so simuláciou a
+  # potvrdením. OnlyOffice a európske služby apK.y inštalovať nevie,
+  # tie rieši tucniak-bundles.sh po jednej appke s potvrdením.
+  "Balíčky: kancelária LibreOffice") apky_open office ;;
   "Balíčky: kancelária OnlyOffice") "$HOME/.local/bin/tucniak-bundles.sh" kancelaria-onlyoffice ;;
-  "Balíčky: tvorba") "$HOME/.local/bin/tucniak-bundles.sh" tvorba ;;
-  "Balíčky: hry rozšírené") "$HOME/.local/bin/tucniak-bundles.sh" hry ;;
-  "Balíčky: vývoj") "$HOME/.local/bin/tucniak-bundles.sh" vyvoj ;;
-  "Balíčky: komunikácia") "$HOME/.local/bin/tucniak-bundles.sh" komunikacia ;;
-  "Balíčky: virtualizácia") "$HOME/.local/bin/tucniak-bundles.sh" virtualizacia ;;
+  "Balíčky: tvorba") apky_open creation ;;
+  "Balíčky: hry rozšírené") apky_open games ;;
+  "Balíčky: vývoj") apky_open dev ;;
+  "Balíčky: komunikácia") apky_open comm ;;
+  "Balíčky: virtualizácia") apky_open system ;;
   "Balíčky: európske služby") "$HOME/.local/bin/tucniak-bundles.sh" europske ;;
-  "Balíčky: vybrať balíčky") "$HOME/.local/bin/tucniak-bundles.sh" ;;
-  "AI: Claude Code") term_hold 'curl -fsSL https://claude.ai/install.sh | bash' ;;
-  "AI: Codex") term_hold 'curl -fsSL https://chatgpt.com/codex/install.sh | sh' ;;
-  "AI: Gemini CLI") term_hold 'command -v npm >/dev/null 2>&1 || sudo apt install -y nodejs npm; npm install -g --prefix="$HOME/.local" @google/gemini-cli' ;;
+  "Balíčky: vybrať balíčky") apky_open recommended ;;
+  # AI: len na klik, inštalačný skript sa najprv stiahne a ukáže,
+  # spustí sa až po potvrdení. Nič sa neinštaluje automaticky.
+  "AI: Claude Code") install_confirm "AI: Claude Code. Skript sa stiahne z https://claude.ai/install.sh a ukáže sa, spustí sa až po potvrdení." 'tmp=$(mktemp /tmp/tucniak-claude-install.XXXXXX.sh); curl -fsSL https://claude.ai/install.sh -o "$tmp" && echo "Stiahnuté do $tmp" && sha256sum "$tmp" && echo "--- prvých 50 riadkov skriptu ---" && head -n 50 "$tmp"' '[ -s "$tmp" ] && bash "$tmp"; rm -f "$tmp"' ;;
+  "AI: Codex") install_confirm "AI: Codex. Skript sa stiahne z https://chatgpt.com/codex/install.sh a ukáže sa, spustí sa až po potvrdení." 'tmp=$(mktemp /tmp/tucniak-codex-install.XXXXXX.sh); curl -fsSL https://chatgpt.com/codex/install.sh -o "$tmp" && echo "Stiahnuté do $tmp" && sha256sum "$tmp" && echo "--- prvých 50 riadkov skriptu ---" && head -n 50 "$tmp"' '[ -s "$tmp" ] && sh "$tmp"; rm -f "$tmp"' ;;
+  "AI: Gemini CLI") install_confirm "AI: Gemini CLI" 'command -v npm >/dev/null 2>&1 && echo "npm je nainštalované" || apt-get -s install nodejs npm; echo; echo "npm install -g --prefix=$HOME/.local @google/gemini-cli"' 'command -v npm >/dev/null 2>&1 || { sudo apt update && sudo apt install -y nodejs npm; }; npm install -g --prefix="$HOME/.local" @google/gemini-cli' ;;
   "AI: webová appka ChatGPT") "$HOME/.local/bin/tucniak-webapp.sh" add ChatGPT https://chatgpt.com ;;
   "AI: webová appka Claude") "$HOME/.local/bin/tucniak-webapp.sh" add Claude https://claude.ai ;;
   # Odinštaluj
@@ -507,14 +536,14 @@ case "$choice" in
   "Odinštaluj: vyčistiť systém"*) term_hold 'sudo apt autoremove -y && sudo apt autoclean && journalctl --vacuum-time=7d' ;;
   # Aktualizuj
   "Aktualizuj: aktualizovať systém") term_hold 'sudo apt update && sudo apt full-upgrade' ;;
-  "Aktualizuj: firmware"*) term_hold 'command -v fwupdmgr >/dev/null || sudo apt install -y fwupd; fwupdmgr refresh; fwupdmgr get-updates; fwupdmgr update' ;;
+  "Aktualizuj: firmware"*) install_confirm "Aktualizácia firmware (fwupd)" 'command -v fwupdmgr >/dev/null 2>&1 && echo "fwupdmgr je nainštalovaný" || apt-get -s install fwupd' 'command -v fwupdmgr >/dev/null || { sudo apt update && sudo apt install -y fwupd; }; fwupdmgr refresh; fwupdmgr get-updates; fwupdmgr update' ;;
   "Aktualizuj: synchronizovať čas") term_hold 'timedatectl; sudo timedatectl set-ntp true; timedatectl' ;;
   "Aktualizuj: zmeniť heslo") term_hold 'passwd' ;;
   "Aktualizuj: reštartovať služby"*) pkill -x waybar; sleep 1; waybar >/dev/null 2>&1 & waybar -c "$HOME/.config/waybar/dock.json" -s "$HOME/.config/waybar/dock.css" >/dev/null 2>&1 & notify "Lišta a dock reštartované" ;;
   "Aktualizuj: migrácia"*) term_hold 'mkdir -p "$HOME/config-backups"; tar czf "$HOME/config-backups/tucniak-config-$(date +%Y%m%d-%H%M%S).tar.gz" -C "$HOME" .config .local/bin CHANGELOG.md 2>/dev/null; ls -lh "$HOME/config-backups" | tail -5' ;;
   # Systém
   "Systém: zamknúť") hyprlock ;;
-  "Systém: suspend"*) systemctl suspend ;;
+  "Systém: uspanie"*) systemctl suspend ;;
   "Systém: hibernácia") systemctl hibernate ;;
   "Systém: odhlásiť") hyprctl dispatch exit ;;
   "Systém: reštartovať") systemctl reboot ;;

@@ -9,6 +9,12 @@ ask() { # $1 sk otazka, $2 en otazka; vrati 0 pri ano
   read -r a
   case "$a" in a|A|y|Y|ano|yes) return 0 ;; *) return 1 ;; esac
 }
+sim() { # simulacia instalacie pred otazkou, nic neinstaluje
+  say "  Simulácia inštalácie (apt-get -s install $*):" \
+      "  Install simulation (apt-get -s install $*):"
+  apt-get -s install "$@" 2>&1 | tail -n 40
+  echo
+}
 
 clear
 say "tucniaK. hardvér" "tucniaK. hardware"
@@ -29,6 +35,7 @@ if command -v lspci >/dev/null 2>&1 && lspci | grep -qi nvidia; then
         "  NVIDIA card found without the nvidia-driver package."
     say "  Ovládač je v non-free, po inštalácii treba reštart." \
         "  The driver is in non-free, a reboot is needed after install."
+    sim nvidia-driver
     if ask "Nainštalovať nvidia-driver?" "Install nvidia-driver?"; then
       sudo apt update && sudo apt install -y nvidia-driver
       say "Hotovo, reštartuj počítač." "Done, reboot the computer."
@@ -53,6 +60,8 @@ for p in ffmpeg gstreamer1.0-libav gstreamer1.0-plugins-good \
   fi
 done
 if [ -n "$missing" ]; then
+  # shellcheck disable=SC2086
+  sim $missing
   if ask "Doinštalovať chýbajúce kodeky?" "Install the missing codecs?"; then
     # shellcheck disable=SC2086
     sudo apt update && sudo apt install -y $missing
@@ -83,6 +92,7 @@ else
       "  installing adds fprintd and libpam-fprintd, then you enroll a finger."
   say "  Pozor: nie každá čítačka je podporovaná, najmä novšie Goodix." \
       "  Note: not every reader is supported, especially newer Goodix ones."
+  sim fprintd libpam-fprintd usbutils
   if ask "Nainštalovať fprintd a skúsiť zapísať odtlačok?" \
          "Install fprintd and try enrolling a finger?"; then
     sudo apt update && sudo apt install -y fprintd libpam-fprintd usbutils
@@ -119,6 +129,7 @@ if [ "$is_thinkpad" -eq 1 ]; then
         "  Install: thinkfan package, fan_control=1 for thinkpad_acpi"
     say "  a config /etc/thinkfan.yaml (0 do 50 C, plný výkon od 65 C)." \
         "  and /etc/thinkfan.yaml (off up to 50 C, full speed from 65 C)."
+    sim thinkfan
     if ask "Nainštalovať a zapnúť thinkfan?" "Install and enable thinkfan?"; then
       sudo apt update && sudo apt install -y thinkfan
       # zalohy povodnych configov, ak existuju
