@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Vrátiť systém pred aktualizáciou
+Name[en]=Restore system before update
+Comment=Vráti systém do stavu pred poslednou aktualizáciou, súbory zostanú
+Exec=/usr/local/bin/tucniak-navrat
+Icon=system-software-update
+Categories=System;
+Terminal=false

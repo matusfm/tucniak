@@ -1,0 +1,3 @@
+// tucniaK.: snapshot systemu pred kazdou aktualizaciou balikov.
+// Skript nikdy nezablokuje apt, pri chybe len varuje do logu.
+DPkg::Pre-Invoke { "/usr/local/bin/tucniak-snapshot-pre || true"; };

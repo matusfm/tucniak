@@ -12,6 +12,7 @@ bibata-cursor-theme
 bind9-host
 blueman
 bluez
+btrfs-progs
 brightnessctl
 bsdutils
 ca-certificates
@@ -167,6 +168,7 @@ rtkit
 seatd
 sed
 slurp
+snapper
 sudo
 swappy
 swayosd
@@ -283,3 +285,10 @@ kdeconnect
 tesseract-ocr
 zbar-tools
 
+# Aeri, hudba bez konta a bez reklam, zavislosti
+libwebkit2gtk-4.1-0
+libgtk-3-0t64
+libasound2t64
+libxkbcommon-x11-0
+gstreamer1.0-plugins-good
+desktop-file-utils

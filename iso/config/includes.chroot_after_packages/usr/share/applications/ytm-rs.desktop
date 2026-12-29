@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Aeri
+Comment=Hudba bez konta a bez reklám
+Exec=ytm-rs
+Icon=/usr/share/tucniak/icons/aeri.png
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+StartupWMClass=ytm-rs

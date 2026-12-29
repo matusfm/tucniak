@@ -78,3 +78,15 @@ fi
 # Flathub pre volitelne appky (Spotify, LocalSend, Bottles)
 flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
 
+# Aeri 0.5.0, hudba bez konta a bez reklam. Pripnuta verzia s overenym
+# checksumom, bez samoaktualizacie, aktualizuje sa s releasom tucniaK.
+AERI_TARBALL=aeri-0.5.0-linux-x86_64.tar.gz
+AERI_SHA256=ccee2959a54a803d774c87cee8655be80e479fe407aed4d67bf4ae3761ee0988
+AERI_TMP=$(mktemp -d)
+curl -fsSL -o "$AERI_TMP/$AERI_TARBALL" "https://github.com/grapedjuice/ytm-rs/releases/download/v0.5.0/$AERI_TARBALL"
+echo "$AERI_SHA256  $AERI_TMP/$AERI_TARBALL" | sha256sum -c -
+tar -xzf "$AERI_TMP/$AERI_TARBALL" -C "$AERI_TMP"
+AERI_BIN=$(find "$AERI_TMP" -name ytm-rs -type f | head -n 1)
+install -Dm755 "$AERI_BIN" /usr/lib/aeri/ytm-rs
+ln -sf /usr/lib/aeri/ytm-rs /usr/local/bin/ytm-rs
+rm -rf "$AERI_TMP"

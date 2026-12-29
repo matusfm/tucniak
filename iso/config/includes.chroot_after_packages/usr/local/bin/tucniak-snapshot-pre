@@ -1,0 +1,29 @@
+#!/bin/sh
+# tucniaK.: bod navratu pred aktualizaciou.
+# Bezi ako apt DPkg::Pre-Invoke. Na ext4 instalaciach nic nerobi.
+set -u
+
+[ "$(id -u)" = "0" ] || exit 0
+command -v snapper >/dev/null 2>&1 || exit 0
+[ "$(findmnt -no FSTYPE / 2>/dev/null)" = "btrfs" ] || exit 0
+snapper -c root list >/dev/null 2>&1 || exit 0
+
+# Jeden snapshot na apt transakciu, nie na kazdy balik.
+stamp=/run/tucniak-snapshot-stamp
+now=$(date +%s)
+if [ -f "$stamp" ]; then
+    last=$(cat "$stamp" 2>/dev/null || echo 0)
+    [ $((now - last)) -lt 120 ] && exit 0
+fi
+echo "$now" > "$stamp"
+
+desc="pred aktualizaciou $(date '+%Y-%m-%d %H:%M')"
+if snapper -c root create --type pre --cleanup-algorithm number \
+        --description "$desc" >/dev/null 2>&1; then
+    # Drzat poslednych 5 bodov navratu.
+    snapper -c root cleanup number >/dev/null 2>&1 || true
+    logger -t tucniak-snapshot "bod navratu vytvoreny: $desc" 2>/dev/null || true
+else
+    logger -t tucniak-snapshot "bod navratu sa nepodarilo vytvorit" 2>/dev/null || true
+fi
+exit 0

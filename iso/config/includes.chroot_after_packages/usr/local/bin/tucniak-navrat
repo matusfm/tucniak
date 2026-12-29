@@ -1,0 +1,34 @@
+#!/bin/sh
+# tucniaK.: vratit system pred poslednou aktualizaciou.
+# Pouziva snapper undochange z beziaceho systemu, potom restart.
+set -u
+
+if [ "$(findmnt -no FSTYPE / 2>/dev/null)" != "btrfs" ] || ! command -v snapper >/dev/null 2>&1; then
+    zenity --info --title="tucniaK." \
+        --text="Body návratu má len systém nainštalovaný na Btrfs. Tento systém ich nemá." 2>/dev/null
+    exit 0
+fi
+
+# Najnovsi pre snapshot a jeho cislo.
+line=$(snapper -c root --csvout list --columns number,type,date,description 2>/dev/null \
+    | awk -F, '$2=="pre"{n=$1; d=$3; desc=$4} END{if(n) print n"|"d"|"desc}')
+if [ -z "$line" ]; then
+    zenity --info --title="tucniaK." \
+        --text="Zatiaľ nie je uložený žiadny bod návratu. Vznikne pred najbližšou aktualizáciou." 2>/dev/null
+    exit 0
+fi
+num=$(echo "$line" | cut -d'|' -f1)
+desc=$(echo "$line" | cut -d'|' -f3)
+
+zenity --question --title="tucniaK." --ok-label="Vrátiť systém" --cancel-label="Zrušiť" \
+    --text="Vrátiť systém do stavu: $desc?\n\nTvoje súbory v domovskom priečinku zostanú. Systémové zmeny odvtedy sa vrátia a počítač sa reštartuje." 2>/dev/null || exit 0
+
+if pkexec snapper -c root undochange "$num"..0; then
+    zenity --info --title="tucniaK." \
+        --text="Systém je vrátený. Počítač sa teraz reštartuje." 2>/dev/null
+    systemctl reboot
+else
+    zenity --error --title="tucniaK." \
+        --text="Návrat sa nepodaril. Systém zostáva v pôvodnom stave." 2>/dev/null
+    exit 1
+fi
