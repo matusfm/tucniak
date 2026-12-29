@@ -21,3 +21,6 @@ iso/config/packages.chroot/*.deb
 .DS_Store
 
 dist/
+
+__pycache__/
+*.pyc

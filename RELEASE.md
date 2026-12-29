@@ -37,6 +37,38 @@ Decided 2026-12-25.
    profiles and user menu items. A migration that cannot preserve a
    file leaves it alone and says so in the changelog.
 
+## Changelog: one source
+
+`CHANGELOG.md` in this repository is the only changelog source. The
+English copy in the installed system
+(`/usr/share/tucniak/CHANGELOG.en.md`) is generated from it by the
+package build, the Slovak system copy mirrors it section by section,
+and the website changelog and GitHub release notes are taken from it.
+Unreleased changes collect under the Unreleased heading and move under
+the version heading at release. Never edit a copy without the source.
+
+## Release checklist
+
+Copy this list for every release, tick items as they are done, and keep
+the filled list with the release notes. Nothing is published without
+Matus's command.
+
+- [ ] Version decided, Unreleased section moved under the version
+      heading in `CHANGELOG.md`, Slovak system copy mirrored
+- [ ] ISO built (big release or install-time fix), boot-tested live and
+      install-tested in a VM, LUKS and without LUKS
+- [ ] Update package built, update tested from the previous version
+- [ ] ISO, .sha256, .asc and .torrent uploaded, links verified from
+      outside, old ISO removed (1.2 stays for DistroWatch)
+- [ ] Signed apt repository uploaded, old package removed, B2 backup
+- [ ] Slovak and English website pages and changelog updated
+- [ ] README.md and AGENTS.md version, size, SHA256 and magnet updated
+- [ ] GitHub main pushed, GitHub release created with notes from the
+      changelog and sha256/asc/torrent/public-key assets; old releases
+      whose ISO is gone get a note saying so
+- [ ] IRC topics updated on irc.kacmar.online (#tucniak, Slovak) and
+      Libera.Chat (#tucniak, English)
+
 ## Who proposes what, and when
 
 Snowie watches the unreleased changes continuously and proposes:

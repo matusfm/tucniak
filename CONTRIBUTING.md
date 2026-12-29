@@ -23,9 +23,18 @@ chance as an optional item in the Install menu.
 
 - Desktop configs live in
   `iso/config/includes.chroot_after_packages/etc/skel/`; a change there
-  shows up in the next ISO and in the `tucniak-update.sh` payload.
-- Menu texts exist in Slovak and English; a new item needs both
-  languages (the `menu-en.tsv` dictionary).
+  shows up in the next ISO and in the `tucniak` update package.
+  (`tucniak-update.sh` is legacy, 1.0 to 1.1 only.)
+- Menu texts exist in 27 European languages in the `menu-*.tsv`
+  dictionaries; a new item needs at least Slovak and English, the rest
+  can follow. Translations other than Slovak and English have not been
+  checked by native speakers, corrections are very welcome.
+- User-visible changes go into the Unreleased section of
+  `CHANGELOG.md`, the single changelog source, and are mirrored into
+  the Slovak system copy
+  `iso/config/includes.chroot_after_packages/usr/share/tucniak/CHANGELOG.md`.
+  Repository documentation is English; Slovak user texts live on the
+  website and in the installed system.
 - Before submitting, test at least script syntax (`sh -n`) and, if you
   change the Hyprland config, `hyprctl configerrors` in a running system.
 - One change, one commit, message in English.
