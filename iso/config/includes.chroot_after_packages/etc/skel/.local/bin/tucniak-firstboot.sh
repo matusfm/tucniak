@@ -146,6 +146,20 @@ if command -v zenity >/dev/null 2>&1; then
   tz=$(printf '%s\nEurope/Bratislava\nEurope/Prague\nEurope/Vienna\nEurope/Berlin\nEurope/Warsaw\nEurope/Budapest\nEurope/Kyiv\nEurope/Paris\nEurope/Madrid\nEurope/Rome\nEurope/Amsterdam\nEurope/Lisbon\nEurope/Bucharest\nEurope/Zagreb\nEurope/Ljubljana\nEurope/Sofia\nEurope/Belgrade\nEurope/Athens\nEurope/Stockholm\nEurope/Copenhagen\nEurope/Helsinki\nEurope/Oslo\nEurope/Vilnius\nEurope/Riga\nEurope/Tallinn\nEurope/Dublin\nEurope/Malta\nUTC\n' "$TZDEF" | awk '!seen[$0]++' | zenity --width=560 --height=420 --list --title="$T_TZ" --column="$T_ZONE" 2>/dev/null)
   [ -n "$tz" ] && timedatectl set-timezone "$tz" 2>/dev/null || true
   zenity --width=560 --height=300 --info --title="tucniaK." --text="$T_DONE" 2>/dev/null
+  # Sifrovany disk bez recovery kluca: zabudnute heslo = strata dat.
+  # Ponukni vytvorenie hned, kym si heslo cerstvo pamata. Len ponuka,
+  # nic sa nevytvara automaticky a heslo zadava pouzivatel cryptsetupu.
+  if [ -f /etc/crypttab ] && grep -q "UUID=" /etc/crypttab 2>/dev/null \
+     && [ ! -f "$HOME/.config/tucniak/luks-recovery-done" ] \
+     && command -v tucniak-luks-recovery >/dev/null 2>&1; then
+    case "$LANGSEL" in
+      en) T_LUKS="Your disk is encrypted. If you forget the LUKS passphrase, the data is lost.\n\nCreate a recovery key and a header backup now? You will copy the result off this disk afterwards." ;;
+      *) T_LUKS="Tvoj disk je šifrovaný. Ak zabudneš LUKS heslo, dáta sú stratené.\n\nVytvoriť teraz recovery kľúč a zálohu hlavičky? Výsledok si potom skopíruješ mimo tento disk." ;;
+    esac
+    if zenity --width=560 --height=300 --question --title="tucniaK. LUKS" --text="$T_LUKS" 2>/dev/null; then
+      foot -e tucniak-luks-recovery >/dev/null 2>&1 &
+    fi
+  fi
 else
   notify-send "tucniaK." "Vitaj! Menu Super+M, skratky Super+K" 2>/dev/null || true
 fi

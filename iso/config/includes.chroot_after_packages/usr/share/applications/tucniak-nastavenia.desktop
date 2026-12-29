@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Nastavenia
+Name[en]=Settings
+Comment=Nastavenia tucniaK.
+Exec=tucniak-nastavenia
+Icon=/usr/share/tucniak/icons/nastavenia.svg
+Categories=Settings;
+Terminal=false

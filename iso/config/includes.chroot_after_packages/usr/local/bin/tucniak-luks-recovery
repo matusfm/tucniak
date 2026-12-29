@@ -1,0 +1,313 @@
+#!/bin/sh
+# tucniaK. LUKS recovery: vytvorí záchranný kľúč do ďalšieho LUKS slotu
+# a zálohu LUKS hlavičky. Bez záchrannej cesty znamená zabudnuté heslo
+# alebo poškodená hlavička totálnu stratu dát.
+#
+# Použitie:
+#   tucniak-luks-recovery           vytvorí recovery kľúč (interaktívne)
+#   tucniak-luks-recovery status    len ukáže LUKS oddiely, sloty a swap
+#
+# Recovery kľúč sú len malé písmená a pomlčky, aby sa dal napísať aj
+# v GRUBe s US rozložením klávesnice (pasca so slovenskou klávesnicou
+# a číslicami). Súčasné LUKS heslo zadáva používateľ priamo cryptsetupu,
+# skript ho nečíta, neukladá ani neposiela nikam.
+set -eu
+umask 077
+
+MODE=create
+USER_HOME=${HOME:-}
+USER_NAME=$(id -un)
+while [ $# -gt 0 ]; do
+    case "$1" in
+        status|create) MODE=$1 ;;
+        --home) USER_HOME=$2; shift ;;
+        --user) USER_NAME=$2; shift ;;
+        -h|--help)
+            echo "Usage: tucniak-luks-recovery [create|status]"
+            echo "create: recovery key into another LUKS slot plus header backup"
+            echo "status: show LUKS devices, key slots and swap encryption"
+            exit 0 ;;
+        *) echo "Unknown argument: $1" >&2; exit 2 ;;
+    esac
+    shift
+done
+
+# Jazyk: slovenčina alebo angličtina podľa Nastavení, inak slovenčina.
+LANGSEL=sk
+if [ -n "$USER_HOME" ] && [ -f "$USER_HOME/.config/tucniak/lang" ]; then
+    LANGSEL=$(cut -c1-2 "$USER_HOME/.config/tucniak/lang")
+fi
+[ "$LANGSEL" = en ] || LANGSEL=sk
+t() { if [ "$LANGSEL" = en ]; then printf '%s\n' "$2"; else printf '%s\n' "$1"; fi; }
+
+if grep -q "boot=live" /proc/cmdline 2>/dev/null; then
+    t "Bežíš z live USB. Recovery kľúč vytvor až v nainštalovanom systéme." \
+      "You are running from the live USB. Create the recovery key in the installed system."
+    exit 1
+fi
+command -v cryptsetup >/dev/null 2>&1 || {
+    t "Chýba cryptsetup. Nainštaluj ho: sudo apt install cryptsetup" \
+      "cryptsetup is missing. Install it: sudo apt install cryptsetup"
+    exit 1
+}
+
+# --- nájdi LUKS zariadenia: crypttab + koreňový a swap mapper ---
+root_uuid=""
+root_src=$(findmnt -no SOURCE / 2>/dev/null || true)
+case "$root_src" in
+    /dev/mapper/*)
+        root_dev=$(cryptsetup status "$root_src" 2>/dev/null | awk '/device:/{print $2}')
+        [ -n "$root_dev" ] && root_uuid=$(cryptsetup luksUUID "$root_dev" 2>/dev/null || true)
+        ;;
+esac
+swap_uuid=""
+swap_name=$(swapon --show=NAME --noheadings 2>/dev/null | head -n 1 || true)
+case "$swap_name" in
+    /dev/mapper/*)
+        swap_dev=$(cryptsetup status "$swap_name" 2>/dev/null | awk '/device:/{print $2}')
+        [ -n "$swap_dev" ] && swap_uuid=$(cryptsetup luksUUID "$swap_dev" 2>/dev/null || true)
+        ;;
+esac
+
+# Zoznam: jeden riadok na zariadenie, "uuid cesta rola"
+devices=""
+add_device() { # $1 = cesta k zariadeniu
+    [ -b "$1" ] || return 0
+    cryptsetup isLuks "$1" 2>/dev/null || return 0
+    uuid=$(cryptsetup luksUUID "$1" 2>/dev/null) || return 0
+    case "$devices" in *"$uuid"*) return 0 ;; esac
+    if [ "$uuid" = "$root_uuid" ]; then role=root
+    elif [ "$uuid" = "$swap_uuid" ]; then role=swap
+    else role=other; fi
+    devices="${devices}${uuid} $1 ${role}
+"
+}
+if [ -f /etc/crypttab ]; then
+    # UUID neobsahuje medzery, delenie na slová je tu zámerné.
+    # shellcheck disable=SC2013
+    for uuid in $(awk '$1 !~ /^#/ && $2 ~ /^UUID=/ { sub(/^UUID=/, "", $2); print $2 }' /etc/crypttab); do
+        add_device "/dev/disk/by-uuid/$uuid"
+    done
+fi
+[ -n "$root_src" ] && case "$root_src" in
+    /dev/mapper/*)
+        root_dev=$(cryptsetup status "$root_src" 2>/dev/null | awk '/device:/{print $2}')
+        [ -n "$root_dev" ] && add_device "$root_dev"
+        ;;
+esac
+
+slots_info() { # $1 = zariadenie, vypíše "verzia obsadené celkom"
+    dump=$(cryptsetup luksDump "$1" 2>/dev/null) || { echo "? ? ?"; return; }
+    version=$(printf '%s\n' "$dump" | awk '/^Version:/{print $2}')
+    if [ "$version" = 1 ]; then
+        used=$(printf '%s\n' "$dump" | grep -c 'Key Slot [0-9]*: ENABLED' || true)
+        echo "1 $used 8"
+    else
+        used=$(printf '%s\n' "$dump" | grep -cE '^ +[0-9]+: luks2' || true)
+        echo "${version:-2} $used 32"
+    fi
+}
+
+show_status() {
+    if [ -z "$devices" ]; then
+        t "Nenašiel sa žiadny LUKS oddiel. Disk nie je šifrovaný, recovery kľúč netreba." \
+          "No LUKS partition found. The disk is not encrypted, no recovery key is needed."
+        return 1
+    fi
+    t "LUKS oddiely:" "LUKS partitions:"
+    printf '%s' "$devices" | while read -r uuid dev role; do
+        info=$(slots_info "$dev")
+        ver=${info%% *}; rest=${info#* }; used=${rest%% *}; total=${rest#* }
+        case "$role" in
+            root) label=$(t "systém /" "system /") ;;
+            swap) label=swap ;;
+            *) label=$(t "ďalší oddiel" "other partition") ;;
+        esac
+        printf '  %s (%s)\n    UUID %s, LUKS%s, ' "$dev" "$label" "$uuid" "$ver"
+        if [ "$used" = "?" ]; then
+            t "sloty zistíš so sudo" "run with sudo to see key slots"
+        else
+            printf '%s %s/%s\n' "$(t "obsadené sloty" "key slots used")" "$used" "$total"
+        fi
+    done
+    if [ -z "$swap_name" ]; then
+        t "Swap: žiadny." "Swap: none."
+    elif [ -n "$swap_uuid" ]; then
+        t "Swap: samostatný LUKS oddiel, šifrovaný (rovnaké heslo ako systém, odomyká ho keyfile v initramfs)." \
+          "Swap: a separate LUKS partition, encrypted (same passphrase as the system, unlocked by the initramfs keyfile)."
+    else
+        case "$swap_name" in
+            /dev/mapper/*)
+                t "Swap: mapper $swap_name, šifrovanie sa nepodarilo overiť." \
+                  "Swap: mapper $swap_name, encryption could not be verified." ;;
+            /*.swap|/swapfile|/swap*)
+                t "Swap: súbor $swap_name na koreňovom súborovom systéme, šifrovaný je len ak je šifrovaný koreň." \
+                  "Swap: file $swap_name on the root filesystem, encrypted only if the root is." ;;
+            *)
+                t "POZOR: swap $swap_name nie je šifrovaný. Obsah pamäte sa môže dostať na disk v čitateľnej podobe." \
+                  "WARNING: swap $swap_name is not encrypted. Memory contents can reach the disk in readable form." ;;
+        esac
+    fi
+}
+
+if [ "$MODE" = status ]; then
+    show_status
+    exit $?
+fi
+
+# --- vytvorenie recovery kľúča ---
+if [ "$(id -u)" -ne 0 ]; then
+    self=$(readlink -f "$0")
+    exec sudo "$self" create --home "$USER_HOME" --user "$USER_NAME"
+fi
+[ -n "$USER_HOME" ] && [ -d "$USER_HOME" ] || {
+    t "Neviem nájsť domovský adresár používateľa." "Cannot find the user home directory."
+    exit 1
+}
+show_status || exit 1
+echo
+t "Vytvorím recovery kľúč a pridám ho do ďalšieho slotu každého LUKS oddielu vyššie." \
+  "I will create a recovery key and add it to another slot of every LUKS partition above."
+t "Zároveň uložím zálohu LUKS hlavičky každého oddielu. Výsledok bude v tvojom domovskom adresári." \
+  "I will also save a LUKS header backup of every partition. The result goes to your home directory."
+t "POZOR: recovery kľúč odomkne celý disk. Po vytvorení ho skopíruj mimo tento disk" \
+  "WARNING: the recovery key unlocks the whole disk. After creating it, copy it off this disk"
+t "(USB kľúč, správca hesiel, papier) a lokálnu kópiu zmaž. Kto má kľúč, má dáta." \
+  "(USB stick, password manager, paper) and delete the local copy. Whoever has the key has the data."
+printf '%s ' "$(t "Pokračovať? Napíš ANO:" "Continue? Type YES:")"
+read -r answer
+case "$answer" in
+    ANO|ano|YES|yes) ;;
+    *) t "Zrušené, nič sa nezmenilo." "Cancelled, nothing was changed."; exit 1 ;;
+esac
+
+# Kontrola voľných slotov pred zásahom. Cez súbor, nie pipeline,
+# aby exit naozaj ukončil skript a nie len subshell.
+devices_tmp=$(mktemp)
+trap 'rm -f "$devices_tmp"' EXIT INT TERM
+printf '%s' "$devices" > "$devices_tmp"
+while read -r uuid dev role; do
+    info=$(slots_info "$dev")
+    rest=${info#* }; used=${rest%% *}; total=${rest#* }
+    if [ "$used" != "?" ] && [ "$used" -ge "$total" ]; then
+        t "Oddiel $dev nemá voľný LUKS slot. Najprv odstráň starý kľúč: sudo cryptsetup luksKillSlot $dev <číslo>" \
+          "Partition $dev has no free LUKS slot. Remove an old key first: sudo cryptsetup luksKillSlot $dev <number>"
+        exit 1
+    fi
+done < "$devices_tmp"
+
+# Recovery kľúč: 8 skupín po 4 malých písmenách, asi 150 bitov entropie.
+letters=""
+while [ "${#letters}" -lt 32 ]; do
+    # Len a-z zámerne: žiadna diakritika ani číslice, kvôli GRUB US rozloženiu.
+    # shellcheck disable=SC2018
+    letters="${letters}$(head -c 4096 /dev/urandom | tr -dc 'a-z')"
+done
+letters=$(printf '%s' "$letters" | cut -c1-32)
+recovery_key=$(printf '%s' "$letters" | sed 's/\(....\)/\1-/g; s/-$//')
+
+out_dir="$USER_HOME/tucniak-luks-recovery-$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$out_dir"
+chmod 700 "$out_dir"
+
+# Kľúč najprv zapíš, až potom pridávaj do slotov: keby zápis zlyhal
+# po pridaní, kľúč v slote by nikto nepoznal.
+{
+    t "tucniaK. LUKS recovery kľúč" "tucniaK. LUKS recovery key"
+    echo
+    echo "$recovery_key"
+    echo
+    t "Tento kľúč odomkne šifrovaný disk namiesto tvojho hesla. Napíš ho presne" \
+      "This key unlocks the encrypted disk instead of your passphrase. Type it exactly"
+    t "vrátane pomlčiek na výzvu LUKS pri štarte (GRUB aj initramfs)." \
+      "including the hyphens at the LUKS prompt during boot (GRUB and initramfs)."
+    t "Ulož ho mimo tento disk a tento súbor potom zmaž. Kto má kľúč, má dáta." \
+      "Store it off this disk and then delete this file. Whoever has the key has the data."
+    echo
+    printf '%s' "$devices" | while read -r uuid dev role; do
+        echo "LUKS $role $dev UUID $uuid"
+    done
+    echo "$(t "Vytvorené" "Created"): $(date '+%Y-%m-%d %H:%M:%S')"
+} > "$out_dir/recovery-key.txt"
+chmod 600 "$out_dir/recovery-key.txt"
+
+key_tmp=$(mktemp)
+trap 'rm -f "$key_tmp" "$devices_tmp"' EXIT INT TERM
+printf '%s' "$recovery_key" > "$key_tmp"
+chmod 600 "$key_tmp"
+
+failed=""
+printf '%s' "$devices" > "$devices_tmp"
+while read -r uuid dev role; do
+    echo
+    t "Oddiel $dev ($role): zadaj súčasné LUKS heslo (cryptsetup sa pýta sám)." \
+      "Partition $dev ($role): enter the current LUKS passphrase (cryptsetup asks itself)."
+    if cryptsetup luksAddKey "$dev" "$key_tmp"; then
+        if printf '%s' "$recovery_key" | cryptsetup open --test-passphrase --key-file - "$dev" 2>/dev/null; then
+            t "Recovery kľúč pridaný a overený pre $dev." \
+              "Recovery key added and verified for $dev."
+        else
+            t "POZOR: kľúč pridaný pre $dev, ale overenie zlyhalo. Skontroluj ručne." \
+              "WARNING: key added for $dev, but verification failed. Check manually."
+            failed="$failed $dev"
+        fi
+    else
+        t "POZOR: pridanie kľúča pre $dev zlyhalo (zlé heslo?)." \
+          "WARNING: adding the key for $dev failed (wrong passphrase?)."
+        failed="$failed $dev"
+    fi
+    if cryptsetup luksHeaderBackup "$dev" --header-backup-file "$out_dir/luks-header-$uuid.img"; then
+        chmod 600 "$out_dir/luks-header-$uuid.img"
+        t "Záloha hlavičky uložená: luks-header-$uuid.img" \
+          "Header backup saved: luks-header-$uuid.img"
+    else
+        t "POZOR: záloha hlavičky pre $dev zlyhala." \
+          "WARNING: header backup for $dev failed."
+        failed="$failed $dev"
+    fi
+done < "$devices_tmp"
+
+{
+    t "Čo je v tomto adresári:" "What is in this directory:"
+    t "- recovery-key.txt: recovery kľúč, odomkne disk namiesto hesla." \
+      "- recovery-key.txt: the recovery key, unlocks the disk instead of the passphrase."
+    t "- luks-header-*.img: záloha LUKS hlavičky. Pomôže, keď sa hlavička na disku poškodí:" \
+      "- luks-header-*.img: LUKS header backup. Helps if the header on disk is damaged:"
+    echo "    sudo cryptsetup luksHeaderRestore <oddiel> --header-backup-file luks-header-<uuid>.img"
+    echo
+    t "Oboje skopíruj mimo tento disk, ideálne na dve rôzne miesta, a tento adresár zmaž." \
+      "Copy both off this disk, ideally to two different places, and delete this directory."
+    t "Záloha hlavičky bez kľúča alebo hesla dáta neodomkne, spolu s recovery kľúčom áno." \
+      "A header backup without a key or passphrase does not unlock data, together with the recovery key it does."
+    t "Po každej zmene LUKS hesla alebo slotov vytvor novú zálohu hlavičky." \
+      "After every LUKS passphrase or slot change, make a fresh header backup."
+} > "$out_dir/README.txt"
+chmod 600 "$out_dir/README.txt"
+chown -R "$USER_NAME" "$out_dir" 2>/dev/null || true
+mkdir -p "$USER_HOME/.config/tucniak"
+: > "$USER_HOME/.config/tucniak/luks-recovery-done"
+chown "$USER_NAME" "$USER_HOME/.config/tucniak/luks-recovery-done" 2>/dev/null || true
+
+echo
+if [ -n "$failed" ]; then
+    t "Hotovo s chybami na:$failed Výsledok je v $out_dir, skontroluj ho." \
+      "Done with errors on:$failed The result is in $out_dir, please check it."
+    exit 1
+fi
+t "Hotovo. Recovery kľúč a zálohy hlavičiek sú v:" \
+  "Done. The recovery key and header backups are in:"
+echo "  $out_dir"
+t "Teraz ich skopíruj mimo tento disk (USB, správca hesiel, papier)." \
+  "Now copy them off this disk (USB, password manager, paper)."
+printf '%s ' "$(t "Už si ich skopíroval a mám zmazať lokálnu kópiu? Napíš ANO:" \
+                  "Already copied them and should I delete the local copy? Type YES:")"
+read -r answer
+case "$answer" in
+    ANO|ano|YES|yes)
+        rm -rf "$out_dir"
+        t "Lokálna kópia zmazaná. Recovery kľúč zostáva v LUKS slote." \
+          "Local copy deleted. The recovery key stays in the LUKS slot." ;;
+    *)
+        t "Lokálna kópia zostáva v $out_dir. Zmaž ju po skopírovaní mimo disk." \
+          "The local copy stays in $out_dir. Delete it after copying it off the disk." ;;
+esac

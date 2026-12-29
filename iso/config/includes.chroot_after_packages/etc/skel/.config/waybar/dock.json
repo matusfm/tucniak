@@ -16,6 +16,7 @@
     "image#localsend",
     "image#keepassxc",
     "image#dictate",
+    "image#nastavenia",
     "image#installer"
   ],
   "image#launcher": {
@@ -64,6 +65,12 @@
     "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/dictate.png' 'Diktovanie'",
     "size": 36,
     "on-click": "$HOME/.local/bin/tucniak-dictate.sh",
+    "tooltip": true
+  },
+  "image#nastavenia": {
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/nastavenia.svg' 'Nastavenia'",
+    "size": 36,
+    "on-click": "tucniak-nastavenia",
     "tooltip": true
   },
   "image#installer": {

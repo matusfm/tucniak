@@ -141,6 +141,7 @@ Nastavenia: všetko	Setup: settings (all)
 Nastavenia: prístupnosť	Setup: accessibility
 Nastavenia: informácie o systéme	Setup: system information
 Nastavenia: disky a USB	Setup: disks and USB
+Nastavenia: LUKS recovery kľúč a záloha hlavičky	Setup: LUKS recovery key and header backup
 Inštaluj: IRC klient Halloy (#tucniak)	Install: Halloy IRC client (#tucniak)
 Balíčky: kancelária LibreOffice	Install bundle: LibreOffice office
 Balíčky: kancelária OnlyOffice	Install bundle: OnlyOffice office

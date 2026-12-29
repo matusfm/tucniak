@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Nastavenia, sliders in tucniaK. colours</title>
+  <rect x="4" y="4" width="120" height="120" rx="21" fill="#071A2B" stroke="#7FE0B0" stroke-width="3.5"/>
+  <g stroke="#EEF5F7" stroke-width="7" stroke-linecap="round">
+    <line x1="28" y1="42" x2="100" y2="42"/>
+    <line x1="28" y1="64" x2="100" y2="64"/>
+    <line x1="28" y1="86" x2="100" y2="86"/>
+  </g>
+  <circle cx="78" cy="42" r="11" fill="#7FE0B0"/>
+  <circle cx="48" cy="64" r="11" fill="#7FE0B0"/>
+  <circle cx="84" cy="86" r="11" fill="#7FE0B0"/>
+</svg>
