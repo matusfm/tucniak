@@ -3,8 +3,8 @@
 obaly na existujuce nastroje a panely so zivym stavom. PySide6 ako apK.y.
 Spustenie do sekcie: tucniak-nastavenia --sekcia siet
 Jazyk: ~/.config/tucniak/lang, --lang=sk|en, predvolene slovencina."""
-import os, shutil, socket, subprocess, sys
-from PySide6.QtCore import Qt
+import os, shutil, socket, subprocess, sys, threading
+from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
     QHBoxLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QPushButton,
@@ -50,6 +50,251 @@ SECTIONS=[
  ("o-systeme","O systéme","About","help-about"),
 ]
 
+class BtWorker(QThread):
+    """BlueZ cez D-Bus vo vlastnom vlakne s GLib sluckou. Agent
+    KeyboardDisplay: parovaci kod sa signalom posle do okna okamzite,
+    takze ho pouzivatel vidi na obrazovke a stihne zadat na klavesnici."""
+    devices_changed=Signal(object)   # list dictov
+    adapter_changed=Signal(object)   # dict powered/scanning/ok
+    passkey=Signal(str,str,int)      # mac, kod, zadanych cislic
+    status=Signal(str)
+    confirm=Signal(str,str)          # mac, kod na potvrdenie
+
+    def __init__(self):
+        super().__init__()
+        self.loop=None; self.bus=None; self.adapter=None; self.agent=None
+        self._confirm_event=threading.Event(); self._confirm_result=False
+        self._scan_timer=None; self._pending=[]
+
+    # volane z UI vlakna, vykona sa v GLib slucke
+    def _call(self,fn,*args):
+        try:
+            from gi.repository import GLib
+            if self.loop: GLib.idle_add(fn,*args); return
+        except Exception: pass
+        self._pending.append((fn,args))
+    def scan(self,on=True): self._call(self._scan,on)
+    def power(self,on): self._call(self._power,on)
+    def pair(self,mac): self._call(self._pair,mac)
+    def bt_connect(self,mac): self._call(self._connect,mac,True)
+    def bt_disconnect(self,mac): self._call(self._connect,mac,False)
+    def set_trusted(self,mac,on): self._call(self._set_trusted,mac,on)
+    def forget(self,mac): self._call(self._forget,mac)
+    def refresh(self): self._call(self._refresh)
+    def answer_confirm(self,ok):
+        self._confirm_result=ok; self._confirm_event.set()
+    def stop(self):
+        def _stop():
+            try:
+                if self.adapter: self.adapter.StopDiscovery()
+            except Exception: pass
+            try:
+                mgr=self.bus.get_object("org.bluez","/org/bluez")
+                import dbus
+                dbus.Interface(mgr,"org.bluez.AgentManager1").UnregisterAgent("/tucniak/agent")
+            except Exception: pass
+            if self.loop: self.loop.quit()
+            return False
+        self._call(_stop)
+
+    def run(self):
+        try:
+            import dbus, dbus.service
+            from dbus.mainloop.glib import DBusGMainLoop
+            from gi.repository import GLib
+        except Exception as e:
+            self.status.emit(T(f"Chýba python3-dbus: {e}",f"python3-dbus missing: {e}")); return
+        DBusGMainLoop(set_as_default=True)
+        self.bus=dbus.SystemBus()
+        worker=self
+        class Agent(dbus.service.Object):
+            @dbus.service.method("org.bluez.Agent1",in_signature="",out_signature="")
+            def Release(self): pass
+            @dbus.service.method("org.bluez.Agent1",in_signature="ouq",out_signature="")
+            def DisplayPasskey(self,device,passkey,entered):
+                worker.passkey.emit(worker._mac_of(device),f"{int(passkey):06d}",int(entered))
+            @dbus.service.method("org.bluez.Agent1",in_signature="os",out_signature="")
+            def DisplayPinCode(self,device,pincode):
+                worker.passkey.emit(worker._mac_of(device),str(pincode),0)
+            @dbus.service.method("org.bluez.Agent1",in_signature="ou",out_signature="")
+            def RequestConfirmation(self,device,passkey):
+                worker._confirm_event.clear(); worker._confirm_result=False
+                worker.confirm.emit(worker._mac_of(device),f"{int(passkey):06d}")
+                if not worker._confirm_event.wait(25) or not worker._confirm_result:
+                    raise dbus.exceptions.DBusException("org.bluez.Error.Rejected")
+            @dbus.service.method("org.bluez.Agent1",in_signature="o",out_signature="")
+            def RequestAuthorization(self,device):
+                worker._confirm_event.clear(); worker._confirm_result=False
+                worker.confirm.emit(worker._mac_of(device),"")
+                if not worker._confirm_event.wait(25) or not worker._confirm_result:
+                    raise dbus.exceptions.DBusException("org.bluez.Error.Rejected")
+            @dbus.service.method("org.bluez.Agent1",in_signature="os",out_signature="")
+            def AuthorizeService(self,device,uuid): pass
+            @dbus.service.method("org.bluez.Agent1",in_signature="o",out_signature="s")
+            def RequestPinCode(self,device):
+                raise dbus.exceptions.DBusException("org.bluez.Error.Rejected")
+            @dbus.service.method("org.bluez.Agent1",in_signature="o",out_signature="u")
+            def RequestPasskey(self,device):
+                raise dbus.exceptions.DBusException("org.bluez.Error.Rejected")
+            @dbus.service.method("org.bluez.Agent1",in_signature="",out_signature="")
+            def Cancel(self):
+                worker._confirm_result=False; worker._confirm_event.set()
+                worker.status.emit(T("Párovanie zrušené.","Pairing cancelled."))
+        try:
+            self.agent=Agent(self.bus,"/tucniak/agent")
+            mgr=dbus.Interface(self.bus.get_object("org.bluez","/org/bluez"),
+                               "org.bluez.AgentManager1")
+            try: mgr.RegisterAgent("/tucniak/agent","KeyboardDisplay")
+            except Exception: pass
+            try: mgr.RequestDefaultAgent("/tucniak/agent")
+            except Exception: pass
+        except Exception as e:
+            self.status.emit(T(f"Agent sa nezaregistroval: {e}",f"Agent registration failed: {e}"))
+        # zmeny zariadeni
+        def on_props(iface,changed,invalidated,path=None):
+            if iface in ("org.bluez.Device1","org.bluez.Adapter1"): self._refresh()
+        self.bus.add_signal_receiver(on_props,dbus_interface="org.freedesktop.DBus.Properties",
+            signal_name="PropertiesChanged",path_keyword="path")
+        self.bus.add_signal_receiver(lambda *a,**k:self._refresh(),
+            dbus_interface="org.freedesktop.DBus.ObjectManager",signal_name="InterfacesAdded")
+        self.bus.add_signal_receiver(lambda *a,**k:self._refresh(),
+            dbus_interface="org.freedesktop.DBus.ObjectManager",signal_name="InterfacesRemoved")
+        self.loop=GLib.MainLoop()
+        for fn,args in self._pending: GLib.idle_add(fn,*args)
+        self._pending=[]
+        GLib.idle_add(self._refresh)
+        self.loop.run()
+
+    def _objects(self):
+        import dbus
+        mgr=dbus.Interface(self.bus.get_object("org.bluez","/"),
+                           "org.freedesktop.DBus.ObjectManager")
+        return mgr.GetManagedObjects()
+    def _mac_of(self,path):
+        try:
+            import dbus
+            props=dbus.Interface(self.bus.get_object("org.bluez",path),
+                                 "org.freedesktop.DBus.Properties")
+            return str(props.Get("org.bluez.Device1","Address"))
+        except Exception: return str(path)
+    def _device_path(self,mac):
+        for path,ifaces in self._objects().items():
+            dev=ifaces.get("org.bluez.Device1")
+            if dev and str(dev.get("Address","")).upper()==mac.upper(): return path
+        return None
+    def _refresh(self):
+        try: objects=self._objects()
+        except Exception as e:
+            self.adapter_changed.emit({"ok":False,"powered":False,"scanning":False})
+            self.status.emit(T(f"Bluetooth služba neodpovedá: {e}",
+                               f"Bluetooth service not responding: {e}")); return False
+        adapter={"ok":False,"powered":False,"scanning":False}; devices=[]
+        import dbus
+        for path,ifaces in objects.items():
+            ad=ifaces.get("org.bluez.Adapter1")
+            if ad:
+                adapter={"ok":True,"powered":bool(ad.get("Powered",False)),
+                         "scanning":bool(ad.get("Discovering",False))}
+                self.adapter=dbus.Interface(self.bus.get_object("org.bluez",path),
+                                            "org.bluez.Adapter1")
+                self._adapter_path=path
+            dev=ifaces.get("org.bluez.Device1")
+            if dev:
+                devices.append({
+                    "mac":str(dev.get("Address","")),
+                    "name":str(dev.get("Alias") or dev.get("Name") or ""),
+                    "bonded":bool(dev.get("Bonded",dev.get("Paired",False))),
+                    "connected":bool(dev.get("Connected",False)),
+                    "trusted":bool(dev.get("Trusted",False)),
+                    "rssi":int(dev["RSSI"]) if "RSSI" in dev else None,
+                    "icon":str(dev.get("Icon","")),
+                })
+        devices.sort(key=lambda d:(not d["bonded"],not d["connected"],
+                                   not d["name"],d["name"].lower()))
+        self.adapter_changed.emit(adapter); self.devices_changed.emit(devices)
+        return False
+    def _scan(self,on):
+        try:
+            if not self.adapter: self._refresh()
+            if on:
+                self.adapter.StartDiscovery()
+                self.status.emit(T("Hľadám zariadenia, daj zariadenie do párovacieho režimu.",
+                                   "Scanning, put the device in pairing mode."))
+                from gi.repository import GLib
+                if self._scan_timer: GLib.source_remove(self._scan_timer)
+                self._scan_timer=GLib.timeout_add_seconds(60,lambda:self._scan(False))
+            else:
+                self.adapter.StopDiscovery()
+                self.status.emit(T("Hľadanie zastavené.","Scan stopped."))
+        except Exception as e:
+            self.status.emit(T(f"Hľadanie zlyhalo: {e}",f"Scan failed: {e}"))
+        self._refresh(); return False
+    def _power(self,on):
+        try:
+            import dbus
+            if not getattr(self,"_adapter_path",None): self._refresh()
+            props=dbus.Interface(self.bus.get_object("org.bluez",self._adapter_path),
+                                 "org.freedesktop.DBus.Properties")
+            props.Set("org.bluez.Adapter1","Powered",dbus.Boolean(on))
+        except Exception as e:
+            self.status.emit(T(f"Prepnutie Bluetooth zlyhalo: {e}",f"Bluetooth power failed: {e}"))
+        self._refresh(); return False
+    def _pair(self,mac):
+        path=self._device_path(mac)
+        if not path:
+            self.status.emit(T("Zariadenie sa nenašlo, spusti hľadanie.",
+                               "Device not found, start a scan.")); return False
+        import dbus
+        dev=dbus.Interface(self.bus.get_object("org.bluez",path),"org.bluez.Device1")
+        self.status.emit(T("Párujem, kód sa zobrazí v tomto okne.",
+                           "Pairing, the code will appear in this window."))
+        def ok():
+            self.status.emit(T("Spárované. Pripojeno a nastavená dôvera.",
+                               "Paired. Connecting and trusting."))
+            self._set_trusted(mac,True); self._connect(mac,True); self._refresh()
+        def err(e):
+            self.status.emit(T(f"Párovanie zlyhalo: {e.get_dbus_message() if hasattr(e,'get_dbus_message') else e}",
+                               f"Pairing failed: {e}"))
+            self._refresh()
+        try: dev.Pair(reply_handler=ok,error_handler=err,timeout=90)
+        except Exception as e: err(e)
+        return False
+    def _connect(self,mac,on):
+        path=self._device_path(mac)
+        if not path: return False
+        import dbus
+        dev=dbus.Interface(self.bus.get_object("org.bluez",path),"org.bluez.Device1")
+        def ok(): self._refresh()
+        def err(e):
+            self.status.emit(T(f"{'Pripojenie' if on else 'Odpojenie'} zlyhalo: {e}",
+                               f"{'Connect' if on else 'Disconnect'} failed: {e}"))
+            self._refresh()
+        try:
+            (dev.Connect if on else dev.Disconnect)(reply_handler=ok,error_handler=err,timeout=30)
+        except Exception as e: err(e)
+        return False
+    def _set_trusted(self,mac,on):
+        path=self._device_path(mac)
+        if not path: return False
+        try:
+            import dbus
+            props=dbus.Interface(self.bus.get_object("org.bluez",path),
+                                 "org.freedesktop.DBus.Properties")
+            props.Set("org.bluez.Device1","Trusted",dbus.Boolean(on))
+        except Exception as e:
+            self.status.emit(T(f"Dôvera sa nenastavila: {e}",f"Trust failed: {e}"))
+        self._refresh(); return False
+    def _forget(self,mac):
+        path=self._device_path(mac)
+        if not path or not self.adapter: return False
+        def ok():
+            self.status.emit(T("Zariadenie zabudnuté.","Device forgotten.")); self._refresh()
+        def err(e):
+            self.status.emit(T(f"Zabudnutie zlyhalo: {e}",f"Forget failed: {e}")); self._refresh()
+        try: self.adapter.RemoveDevice(path,reply_handler=ok,error_handler=err,timeout=30)
+        except Exception as e: err(e)
+        return False
+
 class Win(QMainWindow):
     def __init__(self,section=None):
         super().__init__()
@@ -89,7 +334,14 @@ class Win(QMainWindow):
         if section:
             for i,(sid,*_) in enumerate(SECTIONS):
                 if sid==section: idx=i
+        self.bt_worker=None; self.bt_list=None; self.bt_status=None
+        self.bt_passkey=None; self.bt_scan_btn=None; self.bt_power_btn=None
         self.list.setCurrentRow(idx)
+
+    def closeEvent(self,event):
+        if self.bt_worker:
+            self.bt_worker.stop(); self.bt_worker.wait(3000)
+        super().closeEvent(event)
 
     def filter(self,text):
         text=text.lower()
@@ -157,18 +409,128 @@ class Win(QMainWindow):
         self.row(v,"Tailscale",T("Stav v termináli","Status in terminal"),
                  lambda:self.launch("tailscale",["status"],term=True))
         return w
+    def _bt_ensure(self):
+        if self.bt_worker is None:
+            self.bt_worker=BtWorker()
+            self.bt_worker.devices_changed.connect(self._bt_devices)
+            self.bt_worker.adapter_changed.connect(self._bt_adapter)
+            self.bt_worker.passkey.connect(self._bt_passkey)
+            self.bt_worker.status.connect(self._bt_status)
+            self.bt_worker.confirm.connect(self._bt_confirm)
+            self.bt_worker.start()
+        return self.bt_worker
+    def _bt_status(self,text):
+        if self.bt_status is not None:
+            try: self.bt_status.setText(text)
+            except RuntimeError: pass
+    def _bt_adapter(self,adapter):
+        if self.bt_scan_btn is not None:
+            try:
+                self.bt_scan_btn.setText(T("Zastaviť","Stop scan") if adapter.get("scanning")
+                                         else T("Hľadať","Scan"))
+                self.bt_scan_btn.setProperty("scanning",bool(adapter.get("scanning")))
+            except RuntimeError: pass
+        if self.bt_power_btn is not None:
+            try:
+                self.bt_power_btn.setText(T("Vypnúť","Turn off")
+                    if adapter.get("powered") else T("Zapnúť","Turn on"))
+                self.bt_power_btn.setProperty("powered",bool(adapter.get("powered")))
+            except RuntimeError: pass
+    def _bt_passkey(self,mac,code,entered):
+        if self.bt_passkey is None: return
+        try:
+            dots="●"*entered+"○"*max(0,len(code)-entered)
+            self.bt_passkey.setText(
+                T(f"Kód na zadanie na zariadení {mac}:\n{code}\n{dots}\n"
+                  "Napíš kód na klávesnici a stlač Enter.",
+                  f"Code to type on device {mac}:\n{code}\n{dots}\n"
+                  "Type the code on the keyboard and press Enter."))
+            self.bt_passkey.show()
+        except RuntimeError: pass
+    def _bt_confirm(self,mac,code):
+        text=(T(f"Zariadenie {mac} žiada potvrdenie kódu {code}. Súhlasí?",
+                f"Device {mac} asks to confirm code {code}. Does it match?")
+              if code else T(f"Zariadenie {mac} sa chce pripojiť. Povoliť?",
+                             f"Device {mac} wants to connect. Allow?"))
+        ok=QMessageBox.question(self,"Bluetooth",text)==QMessageBox.Yes
+        if self.bt_worker: self.bt_worker.answer_confirm(ok)
+    def _bt_devices(self,devices):
+        self._bt_status(T(f"Zariadení: {len(devices)}",f"Devices: {len(devices)}"))
+        if self.bt_list is None: return
+        try:
+            def clear(layout):
+                while layout.count():
+                    item=layout.takeAt(0)
+                    if item.widget(): item.widget().deleteLater()
+                    elif item.layout(): clear(item.layout())
+            clear(self.bt_list)
+            if not devices:
+                self.bt_list.addWidget(QLabel(T(
+                    "Žiadne zariadenia. Klikni na Hľadať zariadenia a daj zariadenie do párovacieho režimu.",
+                    "No devices. Click Scan and put the device in pairing mode.")))
+                return
+            worker=self.bt_worker
+            for d in devices:
+                mac=d["mac"]; name=d["name"] or mac
+                state=[]
+                if d["bonded"]: state.append(T("spárované","paired"))
+                if d["connected"]: state.append(T("pripojené","connected"))
+                if d["trusted"]: state.append(T("dôveryhodné","trusted"))
+                if d["rssi"] is not None: state.append(f"{d['rssi']} dBm")
+                h=QVBoxLayout()
+                label=QLabel(f"{name}\n{mac}"+(f"  ·  {', '.join(state)}" if state else ""))
+                label.setWordWrap(True); h.addWidget(label)
+                brow=QHBoxLayout(); h.addLayout(brow)
+                def btn(text,fn):
+                    b=QPushButton(text); b.clicked.connect(fn); brow.addWidget(b); return b
+                if not d["bonded"]:
+                    btn(T("Spárovať","Pair"),lambda _,m=mac:worker.pair(m))
+                if d["connected"]:
+                    btn(T("Odpojiť","Disconnect"),lambda _,m=mac:worker.bt_disconnect(m))
+                elif d["bonded"]:
+                    btn(T("Pripojiť","Connect"),lambda _,m=mac:worker.bt_connect(m))
+                btn(T("Bez dôvery","Untrust") if d["trusted"] else T("Dôverovať","Trust"),
+                    lambda _,m=mac,t=d["trusted"]:worker.set_trusted(m,not t))
+                btn(T("Zabudnúť","Forget"),lambda _,m=mac,n=name:self._bt_forget(m,n))
+                self.bt_list.addLayout(h)
+        except RuntimeError:
+            pass
+    def _bt_forget(self,mac,name):
+        if QMessageBox.question(self,"Bluetooth",
+                T(f"Zabudnúť zariadenie {name} ({mac})?",
+                  f"Forget device {name} ({mac})?"))==QMessageBox.Yes:
+            self.bt_worker.forget(mac)
     def sec_bluetooth(self):
         w,v=self.page("Bluetooth")
         st=run(["systemctl","is-active","bluetooth"])
         self.card(v,T(f"Služba Bluetooth: {st or 'neznáma'}",f"Bluetooth service: {st or 'unknown'}"))
-        self.row(v,T("Zariadenia a párovanie","Devices and pairing"),T("Otvoriť","Open"),
-                 lambda:self.launch("blueman-manager"),
-                 T("Ak nástroj chýba, etapa 2 doplní vlastný zoznam nad bluetoothctl.",
-                   "If the tool is missing, stage 2 adds a list over bluetoothctl."))
-        self.row(v,T("Zapnúť Bluetooth","Turn Bluetooth on"),T("Zapnúť","On"),
-                 lambda:self.launch("bluetoothctl",["power","on"],term=True))
-        self.row(v,T("Vypnúť Bluetooth","Turn Bluetooth off"),T("Vypnúť","Off"),
-                 lambda:self.launch("bluetoothctl",["power","off"],term=True))
+        worker=self._bt_ensure()
+        self.bt_status=self.card(v,T("Načítavam zariadenia...","Loading devices..."))
+        self.bt_passkey=QLabel(""); self.bt_passkey.setWordWrap(True)
+        self.bt_passkey.setStyleSheet(
+            f"background:{NAVY2};border:2px solid {MINT};border-radius:10px;"
+            f"padding:16px;color:{MINT};font-size:28px;font-weight:bold")
+        self.bt_passkey.hide(); v.addWidget(self.bt_passkey)
+        h=QHBoxLayout()
+        self.bt_scan_btn=QPushButton(T("Hľadať","Scan"))
+        self.bt_scan_btn.clicked.connect(
+            lambda:worker.scan(not self.bt_scan_btn.property("scanning")))
+        h.addWidget(self.bt_scan_btn)
+        refresh=QPushButton(T("Obnoviť","Refresh"))
+        refresh.clicked.connect(worker.refresh); h.addWidget(refresh)
+        self.bt_power_btn=QPushButton(T("Vypnúť","Turn off"))
+        self.bt_power_btn.clicked.connect(
+            lambda:worker.power(not self.bt_power_btn.property("powered")))
+        h.addWidget(self.bt_power_btn); v.addLayout(h)
+        self.card(v,T("Párovanie: daj zariadenie do párovacieho režimu, klikni na "
+                      "Hľadať, potom pri zariadení na Spárovať. "
+                      "Kód sa zobrazí veľkým písmom v tomto okne, napíš ho na "
+                      "klávesnici a stlač Enter.",
+                      "Pairing: put the device in pairing mode, click Scan, "
+                      "then Pair next to the device. The code appears in large "
+                      "type in this window, type it on the keyboard and press Enter."))
+        self.bt_list=QVBoxLayout(); v.addLayout(self.bt_list)
+        worker.refresh()
         return w
     def sec_displej(self):
         w,v=self.page(T("Displej","Display"))
@@ -408,6 +770,7 @@ def main():
         if a=="--sekcia" and i+1<len(args): section=args[i+1]
         elif a.startswith("--sekcia="): section=a.split("=",1)[1]
         elif a.startswith("--"): section=a[2:]
+    os.environ.setdefault("QT_NO_GLIB","1")
     app=QApplication(sys.argv)
     app.setApplicationName("tucniak-nastavenia")
     win=Win(section); win.show()

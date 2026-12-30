@@ -5,6 +5,15 @@ v repozitári, anglická kópia v systéme sa z neho generuje pri builde
 balíčka, webový changelog a poznámky k vydaniu na GitHube sa berú
 z neho. Upravuje sa najprv tam, potom sa zrkadlí sem.
 
+## Nepublikované
+
+Príde v ďalšej balíčkovej aktualizácii.
+
+- Nastavenia dostávajú kompletný Bluetooth panel: hľadanie
+  zariadení, párovanie s kódom priamo v okne, pripojenie,
+  odpojenie, dôvera a zabudnutie zariadení, bez odchodu
+  z nastavení do terminálu.
+
 ## 1.5.5 (30. decembra 2026)
 
 Opravná aktualizácia len balíčkom, bez nového ISO. Aktuálne ISO

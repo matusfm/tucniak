@@ -6,6 +6,15 @@ at package build time, the Slovak `/usr/share/tucniak/CHANGELOG.md`
 mirrors it section by section, and the website changelog and GitHub
 release notes are taken from it. Edit here first, then mirror.
 
+## Unreleased
+
+Coming in the next package update.
+
+- Nastavenia (Settings) gains a complete Bluetooth panel: scan for
+  devices, pair with the pairing code shown right in the window,
+  connect, disconnect, trust and forget devices, without leaving
+  the settings app for a terminal.
+
 ## 1.5.5 (30 December 2026)
 
 Package-only fix update, no new ISO. The current ISO stays 1.5.3; a
