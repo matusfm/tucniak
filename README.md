@@ -87,11 +87,11 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 
 ## Download
 
-The current release is 1.5.4 (29 December 2026), a package-only fix
-update with no new ISO: the new Nastavenia (Settings) app with a dock
-icon, a LUKS recovery key tool, config migration that protects your
-edits, and audit fixes. The current ISO stays 1.5.3; a fresh install
-from it pulls the 1.5.4 package on its first update.
+The current release is 1.5.5 (30 December 2026), a package-only fix
+update with no new ISO: it fixes the 1.5.4 update failing on
+existing installs over a greetd config file collision. The current
+ISO stays 1.5.3; a fresh install from it pulls the 1.5.5 package
+on its first update.
 The release page and checksum are at https://kacmar.online/tucniak
 ISO: https://files.kacmar.online/tucniak/tucniaK-1.5.3-amd64.iso
 (3,519,774,720 bytes, about 3.3 GB)
@@ -164,6 +164,9 @@ checksum.
 
 ## Versions
 
+- 1.5.5 was released on 30 December 2026: package only, fixes the
+  1.5.4 update failing on existing installs (greetd config file
+  collision). ISO stays 1.5.3.
 - 1.5.4 was released on 29 December 2026: package only, Nastavenia
   app with a dock icon, LUKS recovery, safer config migration, the
   package delivers the whole system tree, audit fixes. ISO stays

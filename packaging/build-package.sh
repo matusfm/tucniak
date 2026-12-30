@@ -41,6 +41,26 @@ rm -rf "$PKG/etc/calamares" \
 # the launcher alone would give existing installs a dead icon. Aeri
 # arrives with the next ISO.
 
+# /etc/greetd/config.toml belongs to the greetd package. Shipping it
+# in tucniak makes dpkg refuse the upgrade with an overwrite error
+# (seen on 1.5.4, 2026-12-30). Ship our copy under /usr/share and let
+# postinst install it, keeping a backup of whatever was there.
+mkdir -p "$PKG/usr/share/tucniak/greetd"
+# The ISO copy carries an initial_session autologin for the live user.
+# That must never land on an installed system, so strip the section.
+sed '/^\[initial_session\]/,$d' "$PKG/etc/greetd/config.toml" \
+    > "$PKG/usr/share/tucniak/greetd/config.toml"
+rm "$PKG/etc/greetd/config.toml"
+if grep -qs 'initial_session' "$PKG/usr/share/tucniak/greetd/config.toml"; then
+    echo "greetd config for installed systems still has initial_session" >&2
+    exit 1
+fi
+rmdir "$PKG/etc/greetd" 2>/dev/null || true
+if [ -e "$PKG/etc/greetd/config.toml" ]; then
+    echo "Package must not ship /etc/greetd/config.toml, greetd owns it" >&2
+    exit 1
+fi
+
 # Never ship editor backups or Python bytecode caches.
 find "$PKG" -type d -name '__pycache__' -prune -exec rm -rf {} +
 find "$PKG" -name '*.bak*' -delete
@@ -103,6 +123,18 @@ cat > "$PKG/DEBIAN/postinst" <<EOF
 # 0: a half-configured package blocks every later update, a config
 # that migrates on the next version does not.
 if [ "\$1" = "configure" ]; then
+    # Install the tucniaK. greetd config. The file in /etc belongs to
+    # the greetd package, so it cannot ship in this package; copy it
+    # here instead and keep one backup of the previous config.
+    if [ -f /usr/share/tucniak/greetd/config.toml ]; then
+        mkdir -p /etc/greetd
+        if [ -f /etc/greetd/config.toml ] \
+           && ! cmp -s /etc/greetd/config.toml /usr/share/tucniak/greetd/config.toml \
+           && [ ! -f /etc/greetd/config.toml.tucniak-backup ]; then
+            cp -a /etc/greetd/config.toml /etc/greetd/config.toml.tucniak-backup
+        fi
+        install -m 0644 /usr/share/tucniak/greetd/config.toml /etc/greetd/config.toml
+    fi
     for home in /home/*; do
         [ -d "\$home/.config" ] || continue
         user=\$(basename "\$home")

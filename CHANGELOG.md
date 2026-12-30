@@ -6,6 +6,25 @@ at package build time, the Slovak `/usr/share/tucniak/CHANGELOG.md`
 mirrors it section by section, and the website changelog and GitHub
 release notes are taken from it. Edit here first, then mirror.
 
+## 1.5.5 (30 December 2026)
+
+Package-only fix update, no new ISO. The current ISO stays 1.5.3; a
+fresh 1.5.3 install pulls this package on its first update.
+
+- Fixes the 1.5.4 update failing on existing installs: the package
+  shipped `/etc/greetd/config.toml`, a file owned by the greetd
+  package, and dpkg refused to overwrite it, so the update stopped
+  with an error. The greetd config now ships inside the package
+  under `/usr/share/tucniak/greetd/` and is installed by the package
+  postinst, keeping a backup of the previous config as
+  `/etc/greetd/config.toml.tucniak-backup`. The live-session
+  autologin section from the ISO tree is stripped and never lands
+  on an installed system. If your 1.5.4 update failed this way, run
+  `sudo dpkg --configure -a` once to finish the interrupted
+  packages, then update again; do not force-overwrite.
+- A build guard now fails the package build if it ever ships
+  `/etc/greetd/config.toml` or a live autologin section again.
+
 ## 1.5.4 (29 December 2026)
 
 Package-only fix update, no new ISO. The current ISO stays 1.5.3; a

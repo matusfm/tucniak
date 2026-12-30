@@ -5,6 +5,26 @@ v repozitári, anglická kópia v systéme sa z neho generuje pri builde
 balíčka, webový changelog a poznámky k vydaniu na GitHube sa berú
 z neho. Upravuje sa najprv tam, potom sa zrkadlí sem.
 
+## 1.5.5 (30. decembra 2026)
+
+Opravná aktualizácia len balíčkom, bez nového ISO. Aktuálne ISO
+zostáva 1.5.3; čerstvá inštalácia z neho si tento balíček dotiahne
+pri prvej aktualizácii.
+
+- Opravuje padanie aktualizácie 1.5.4 na existujúcich
+  inštaláciách: balíček obsahoval `/etc/greetd/config.toml`, súbor,
+  ktorý patrí balíčku greetd, a dpkg ho odmietol prepísať, takže
+  aktualizácia skončila chybou. Konfigurácia greetd je teraz
+  v balíčku pod `/usr/share/tucniak/greetd/` a inštaluje ju
+  postinst balíčka, pričom pôvodnú konfiguráciu zálohuje ako
+  `/etc/greetd/config.toml.tucniak-backup`. Sekcia autologinu live
+  session z ISO stromu sa odstraňuje a na nainštalovaný systém sa
+  nikdy nedostane. Ak ti aktualizácia 1.5.4 takto padla, spusti raz
+  `sudo dpkg --configure -a` na dokončenie prerušených balíčkov
+  a potom aktualizuj znova; neforceuj overwrite.
+- Build guard teraz zlyhá, ak by balíček znova obsahoval
+  `/etc/greetd/config.toml` alebo sekciu live autologinu.
+
 ## 1.5.4 (29. decembra 2026)
 
 Opravná aktualizácia len balíčkom, bez nového ISO. Aktuálne ISO
