@@ -42,10 +42,18 @@ while true; do
             Cesta) set_wall "$WALLDIR/wallpaper-35-cesta.jpg" ;;
           esac ;;
         Téma)
-          th=$(printf "Tmavá\nSvetlá\nSpäť" | menu "Téma")
+          th=$(printf "tucniaK.\nTokyo Night\nCatppuccin\nGruvbox\nNord\nEverforest\nRosé Pine\nMatte Black\nHackerman\nFlexoki Light\nSpäť" | menu "Téma")
           case "$th" in
-            Tmavá) "$HOME/.local/bin/tucniak-theme.sh" dark ;;
-            Svetlá) "$HOME/.local/bin/tucniak-theme.sh" light ;;
+            "tucniaK.") "$HOME/.local/bin/tucniak-theme.sh" tucniak ;;
+            "Tokyo Night") "$HOME/.local/bin/tucniak-theme.sh" tokyo-night ;;
+            "Catppuccin") "$HOME/.local/bin/tucniak-theme.sh" catppuccin ;;
+            "Gruvbox") "$HOME/.local/bin/tucniak-theme.sh" gruvbox ;;
+            "Nord") "$HOME/.local/bin/tucniak-theme.sh" nord ;;
+            "Everforest") "$HOME/.local/bin/tucniak-theme.sh" everforest ;;
+            "Rosé Pine") "$HOME/.local/bin/tucniak-theme.sh" rose-pine ;;
+            "Matte Black") "$HOME/.local/bin/tucniak-theme.sh" matte-black ;;
+            "Hackerman") "$HOME/.local/bin/tucniak-theme.sh" hackerman ;;
+            "Flexoki Light") "$HOME/.local/bin/tucniak-theme.sh" flexoki-light ;;
           esac ;;
       esac ;;
     Nastavenia)

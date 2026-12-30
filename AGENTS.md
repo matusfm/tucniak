@@ -20,7 +20,7 @@ built from this repository, or applied as configs on an existing Debian.
 
 ## Option A: Download the ISO and install (recommended)
 
-Current release: 1.5.5 (30 December 2026), a package-only fix update, no new ISO: fixes the 1.5.4 update failing on existing installs over a greetd config file collision. The current ISO is 1.5.3 and a fresh install pulls the 1.5.5 package on its first update. Always check
+Current release: 1.5.6 (30 December 2026), a package-only update, no new ISO: ten colour themes replace the dark and light switch, complete Bluetooth panel in Nastavenia. The current ISO is 1.5.3 and a fresh install pulls the 1.5.6 package on its first update. Always check
 https://kacmar.online/tucniak for the current version, size and SHA256
 before downloading.
 
@@ -187,7 +187,7 @@ packages (Hyprland from trixie-backports, waybar, foot, fuzzel,
 swaync, Thunar, Brave Origin, VSCodium and the rest of
 `iso/config/package-lists/`) must be installed first.
 
-## What is inside (1.5.5 package, 1.5.3 ISO)
+## What is inside (1.5.6 package, 1.5.3 ISO)
 
 - Debian 13 stable, Hyprland from trixie-backports, greetd + tuigreet
 - Brave Origin browser, Thunar file manager, foot terminal, VSCodium,
@@ -199,7 +199,7 @@ swaync, Thunar, Brave Origin, VSCodium and the rest of
 - Omarchy/Armbian-style menu (Super+M): Apps, Learn, Trigger, Style,
   Setup, Install (packages, web apps, AI agents, gaming, Docker),
   Remove, Update, System; searchable, 27 European languages
-- 2 themes (dark and light only), 23 wallpapers, Plymouth splash, hyprlock/hypridle,
+- 10 colour themes replacing the dark/light switch, each with its own default wallpaper, tucniaK. theme keeps 23 wallpapers, Plymouth splash, hyprlock/hypridle,
   screenshots, clipboard history (cleared on lock), night light
 - 27 European languages: language choice in the first-boot wizard and
   in Setup, locale, keyboard, timezone and menu switch together

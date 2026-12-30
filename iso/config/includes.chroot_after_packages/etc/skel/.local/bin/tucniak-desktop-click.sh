@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # tucniaK. dvojklik na prázdnu plochu: ľavý otvorí výber pozadia,
-# pravý výber témy dark a light. Argument je left alebo right.
+# pravý výber farebnej témy. Argument je left alebo right.
 # Hyprland toto volá pri každom kliknutí (bindn, klik sa nepožerie,
 # okná ho dostanú normálne). Tu sa len sleduje, či išlo o dvojklik
 # na prázdne miesto plochy: nie do okna, nie do lišty ani docku.

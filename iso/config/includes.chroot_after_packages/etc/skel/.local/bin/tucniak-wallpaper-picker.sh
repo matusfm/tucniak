@@ -2,7 +2,8 @@
 # tucniaK. výber pozadia, otvorí sa dvojklikom
 # na prázdnu plochu. Obrázky, nie text: šípky alebo klik posúvajú carousel,
 # pozadie sa hneď ukazuje naživo, Enter alebo klik na stred voľbu uloží,
-# Esc vráti pôvodné pozadie. Rovnakých 23 pozadí ako v menu Vzhľad.
+# Esc vráti pôvodné pozadie. 23 tapiet témy tucniaK. a po jednom
+# predvolenom pozadí ostatných farebných tém.
 import math
 import os
 import subprocess
@@ -46,6 +47,15 @@ ENTRIES = [
     ("Lomy", "wallpaper-33-lomy.jpg"),
     ("Jazero", "wallpaper-34-jazero.jpg"),
     ("Cesta", "wallpaper-35-cesta.jpg"),
+    ("Tokyo Night", "theme-tokyo-night.jpg"),
+    ("Catppuccin", "theme-catppuccin.jpg"),
+    ("Gruvbox", "theme-gruvbox.jpg"),
+    ("Nord", "theme-nord.jpg"),
+    ("Everforest", "theme-everforest.jpg"),
+    ("Rosé Pine", "theme-rose-pine.jpg"),
+    ("Matte Black", "theme-matte-black.jpg"),
+    ("Hackerman", "theme-hackerman.jpg"),
+    ("Flexoki Light", "theme-flexoki-light.jpg"),
 ]
 
 NAVY = (7 / 255, 26 / 255, 43 / 255)

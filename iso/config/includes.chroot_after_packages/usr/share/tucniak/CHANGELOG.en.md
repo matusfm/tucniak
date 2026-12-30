@@ -6,6 +6,25 @@ at package build time, the Slovak `/usr/share/tucniak/CHANGELOG.md`
 mirrors it section by section, and the website changelog and GitHub
 release notes are taken from it. Edit here first, then mirror.
 
+## 1.5.6 (30 December 2026)
+
+Package-only update, no new ISO. The current ISO stays 1.5.3; a
+fresh 1.5.3 install pulls this package on its first update.
+
+- Colour themes replace the dark and light switch. Right
+  double-click on the desktop opens a carousel of ten themes:
+  tucniaK. in its own navy, mint and ice white stays the default,
+  joined by Tokyo Night, Catppuccin, Gruvbox, Nord, Everforest,
+  Rosé Pine, Matte Black, Hackerman and the light Flexoki Light.
+  A theme recolours the bar, dock, menu, terminal, notifications,
+  lock screen and GTK apps, and each theme sets its own default wallpaper. The tucniaK.
+  theme keeps its 23 wallpapers, the other themes get one
+  generated wallpaper each in the spirit of the palette.
+- Nastavenia (Settings) gains a complete Bluetooth panel: scan for
+  devices, pair with the pairing code shown right in the window,
+  connect, disconnect, trust and forget devices, without leaving
+  the settings app for a terminal.
+
 ## 1.5.5 (30 December 2026)
 
 Package-only fix update, no new ISO. The current ISO stays 1.5.3; a

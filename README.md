@@ -50,7 +50,7 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
   Office, Organic Maps, Element, Joplin, Mullvad VPN, DeepL, Mistral
   Le Chat, Qobuz, Deezer, Mastodon, PeerTube and more, installed only
   on click, service by service
-- Two themes only, dark and light, ufw firewall on from the first boot, encrypted disk by
+- Ten colour themes (right double-click opens the carousel, tucniaK. navy and mint by default), ufw firewall on from the first boot, encrypted disk by
   default in the installer, no-trace mode in the boot menu, Tor Browser
   as an optional app, clipboard cleared on lock
 - greetd with tuigreet, hyprlock (Super+L, lock after 5 minutes idle),
@@ -87,11 +87,12 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 
 ## Download
 
-The current release is 1.5.5 (30 December 2026), a package-only fix
-update with no new ISO: it fixes the 1.5.4 update failing on
-existing installs over a greetd config file collision. The current
-ISO stays 1.5.3; a fresh install from it pulls the 1.5.5 package
-on its first update.
+The current release is 1.5.6 (30 December 2026), a package-only
+update with no new ISO: ten colour themes replace the dark and
+light switch (right double-click opens the theme carousel), and
+Nastavenia gains a complete Bluetooth panel. The current ISO
+stays 1.5.3; a fresh install from it pulls the 1.5.6 package on
+its first update.
 The release page and checksum are at https://kacmar.online/tucniak
 ISO: https://files.kacmar.online/tucniak/tucniaK-1.5.3-amd64.iso
 (3,519,774,720 bytes, about 3.3 GB)
@@ -164,6 +165,10 @@ checksum.
 
 ## Versions
 
+- 1.5.6 was released on 30 December 2026: package only, ten
+  colour themes with their own default wallpapers replace the
+  dark and light switch, complete Bluetooth panel in Nastavenia.
+  ISO stays 1.5.3.
 - 1.5.5 was released on 30 December 2026: package only, fixes the
   1.5.4 update failing on existing installs (greetd config file
   collision). ISO stays 1.5.3.

@@ -193,8 +193,16 @@ Prepínače: skryť/zobraziť lištu
 Prepínače: priehľadnosť okien
 Prepínače: medzery medzi oknami
 Prepínače: nočné svetlo
-Vzhľad: téma Námornícka modrá a mätová
-Vzhľad: téma Svetlá
+Vzhľad: téma tucniaK.
+Vzhľad: téma Tokyo Night
+Vzhľad: téma Catppuccin
+Vzhľad: téma Gruvbox
+Vzhľad: téma Nord
+Vzhľad: téma Everforest
+Vzhľad: téma Rosé Pine
+Vzhľad: téma Matte Black
+Vzhľad: téma Hackerman
+Vzhľad: téma Flexoki Light
 Vzhľad: pozadie Mätové bodky
 Vzhľad: pozadie Vlny
 Vzhľad: pozadie Horizont
@@ -431,8 +439,16 @@ case "$choice" in
     else hyprctl keyword general:gaps_in 0 >/dev/null; hyprctl keyword general:gaps_out 0 >/dev/null; notify "Medzery vypnuté"; fi ;;
   "Prepínače: nočné svetlo") "$HOME/.local/bin/tucniak-nightlight.sh" ;;
   # Vzhľad
-  "Vzhľad: téma Námornícka modrá a mätová") "$HOME/.local/bin/tucniak-theme.sh" dark ;;
-  "Vzhľad: téma Svetlá") "$HOME/.local/bin/tucniak-theme.sh" light ;;
+  "Vzhľad: téma tucniaK.") "$HOME/.local/bin/tucniak-theme.sh" tucniak ;;
+  "Vzhľad: téma Tokyo Night") "$HOME/.local/bin/tucniak-theme.sh" tokyo-night ;;
+  "Vzhľad: téma Catppuccin") "$HOME/.local/bin/tucniak-theme.sh" catppuccin ;;
+  "Vzhľad: téma Gruvbox") "$HOME/.local/bin/tucniak-theme.sh" gruvbox ;;
+  "Vzhľad: téma Nord") "$HOME/.local/bin/tucniak-theme.sh" nord ;;
+  "Vzhľad: téma Everforest") "$HOME/.local/bin/tucniak-theme.sh" everforest ;;
+  "Vzhľad: téma Rosé Pine") "$HOME/.local/bin/tucniak-theme.sh" rose-pine ;;
+  "Vzhľad: téma Matte Black") "$HOME/.local/bin/tucniak-theme.sh" matte-black ;;
+  "Vzhľad: téma Hackerman") "$HOME/.local/bin/tucniak-theme.sh" hackerman ;;
+  "Vzhľad: téma Flexoki Light") "$HOME/.local/bin/tucniak-theme.sh" flexoki-light ;;
   "Vzhľad: pozadie Mätové bodky") set_wall "$WALLDIR/wallpaper-2-bodky.png" ;;
   "Vzhľad: pozadie Vlny") set_wall "$WALLDIR/wallpaper-5-vlny.png" ;;
   "Vzhľad: pozadie Horizont") set_wall "$WALLDIR/wallpaper-7-horizont.png" ;;

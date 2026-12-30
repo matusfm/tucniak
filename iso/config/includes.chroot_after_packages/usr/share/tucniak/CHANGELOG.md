@@ -5,10 +5,21 @@ v repozitári, anglická kópia v systéme sa z neho generuje pri builde
 balíčka, webový changelog a poznámky k vydaniu na GitHube sa berú
 z neho. Upravuje sa najprv tam, potom sa zrkadlí sem.
 
-## Nepublikované
+## 1.5.6 (30. decembra 2026)
 
-Príde v ďalšej balíčkovej aktualizácii.
+Aktualizácia len balíčkom, bez nového ISO. Aktuálne ISO zostáva
+1.5.3; čerstvá inštalácia z neho si tento balíček dotiahne pri
+prvej aktualizácii.
 
+- Farebné témy nahrádzajú prepínač tmavá a svetlá. Pravý dvojklik
+  na plochu otvorí carousel desiatich tém: tucniaK. vo vlastnej
+  námorníckej modrej, mätovej a ľadovej bielej zostáva predvolená,
+  pridávajú sa Tokyo Night, Catppuccin, Gruvbox, Nord, Everforest,
+  Rosé Pine, Matte Black, Hackerman a svetlá Flexoki Light. Téma
+  prefarbí lištu, dock, menu, terminál, oznámenia, zámok aj GTK
+  aplikácie a každá téma nastaví vlastné predvolené pozadie.
+  Téma tucniaK. si drží svojich 23 tapiet, ostatné témy majú
+  po jednom generovanom pozadí v duchu palety.
 - Nastavenia dostávajú kompletný Bluetooth panel: hľadanie
   zariadení, párovanie s kódom priamo v okne, pripojenie,
   odpojenie, dôvera a zabudnutie zariadení, bez odchodu

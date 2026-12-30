@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # tucniaK. výber témy, otvorí sa pravým dvojklikom na prázdnu plochu.
-# Len dve témy, dark a light, žiadne ďalšie. Carousel ako pri pozadiach:
+# Farebné témy namiesto dark a light, zoznam dáva tucniak-theme.sh.
+# Carousel ako pri pozadiach:
 # šípky alebo klik prepínajú a téma sa hneď ukazuje naživo na lište,
 # docku, menu aj termináli, Enter alebo klik na stred voľbu uloží,
 # Esc vráti pôvodnú tému.
@@ -18,12 +19,24 @@ from gi.repository import Gdk, GLib, Gtk, GtkLayerShell  # noqa: E402
 
 HOME = os.path.expanduser("~")
 THEME_SCRIPT = os.path.join(HOME, ".local", "bin", "tucniak-theme.sh")
-ENTRIES = [("dark", "Tmavá"), ("light", "Svetlá")]
+def load_entries():
+    entries = []
+    try:
+        out = subprocess.run([THEME_SCRIPT, "--list"], capture_output=True,
+                             text=True, timeout=5)
+        for line in out.stdout.splitlines():
+            parts = line.split("\t")
+            if len(parts) == 5:
+                entries.append(tuple(parts))
+    except Exception:
+        pass
+    return entries or [("tucniak", "tucniaK.", "071A2B", "EEF5F7", "7FE0B0")]
 
-NAVY = (7 / 255, 26 / 255, 43 / 255)
-MINT = (127 / 255, 224 / 255, 176 / 255)
-ICE = (238 / 255, 245 / 255, 247 / 255)
-DEEP_MINT = (11 / 255, 110 / 255, 79 / 255)
+
+ENTRIES = load_entries()
+
+def hexrgb(value):
+    return tuple(int(value[i:i + 2], 16) / 255 for i in (0, 2, 4))
 
 
 def current_theme():
@@ -31,9 +44,9 @@ def current_theme():
         out = subprocess.run([THEME_SCRIPT], capture_output=True,
                              text=True, timeout=5)
         value = out.stdout.strip()
-        return value if value in ("dark", "light") else "dark"
+        return value if value in [e[0] for e in ENTRIES] else ENTRIES[0][0]
     except Exception:
-        return "dark"
+        return ENTRIES[0][0]
 
 
 def apply_theme(theme):
@@ -45,7 +58,7 @@ class Carousel(Gtk.Window):
     def __init__(self):
         super().__init__()
         self.original = current_theme()
-        self.index = 0 if self.original == "dark" else 1
+        self.index = [e[0] for e in ENTRIES].index(self.original)
         self.position = float(self.index)
         self.target = float(self.index)
         self.rects = []
@@ -81,6 +94,8 @@ class Carousel(Gtk.Window):
         if new == self.index:
             return
         self.index = new
+        if abs(new - self.position) > 1.5:
+            self.position = float(new)
         self.target = float(new)
         apply_theme(ENTRIES[self.index][0])  # živý náhľad
         self.area.queue_draw()
@@ -137,16 +152,18 @@ class Carousel(Gtk.Window):
         width = widget.get_allocated_width()
         height = widget.get_allocated_height()
         # stmavenie podľa aktuálnej témy, plocha presvitá okolo
-        backdrop = ICE if ENTRIES[self.index][0] == "light" else NAVY
+        backdrop = hexrgb(ENTRIES[self.index][2])
         cr.set_source_rgba(*backdrop, 0.72)
         cr.paint()
         center_x, center_y = width / 2, height / 2
         base_w = min(width * 0.42, 720)
         spacing = base_w * 0.72
         self.rects = []
-        order = sorted(range(2), key=lambda i: -abs(i - self.position))
+        order = sorted(range(len(ENTRIES)), key=lambda i: -abs(i - self.position))
         for index in order:
             delta = index - self.position
+            if abs(delta) > 2.2:
+                continue
             scale = 1.0 / (1.0 + abs(delta) * 0.42)
             w = base_w * scale
             h = w * 9 / 16
@@ -156,9 +173,8 @@ class Carousel(Gtk.Window):
             self._draw_card(cr, ENTRIES[index][0], x, y, w, h, alpha,
                             selected=abs(delta) < 0.5)
             self.rects.append((x, y, w, h, index))
-        light = ENTRIES[self.index][0] == "light"
-        label_color = NAVY if light else ICE
-        hint_color = DEEP_MINT if light else MINT
+        label_color = hexrgb(ENTRIES[self.index][3])
+        hint_color = hexrgb(ENTRIES[self.index][4])
         self._text(cr, ENTRIES[self.index][1], center_x,
                    center_y + base_w * 9 / 32 + 64, 30, label_color, bold=True)
         self._text(cr, "<  >        Enter        Esc", center_x,
@@ -167,16 +183,16 @@ class Carousel(Gtk.Window):
         for i in range(len(ENTRIES)):
             cr.set_source_rgba(*(hint_color if i == self.index else label_color),
                                1.0 if i == self.index else 0.35)
-            cr.arc(center_x + (i - 0.5) * 26, dots_y,
+            cr.arc(center_x + (i - (len(ENTRIES) - 1) / 2) * 26, dots_y,
                    5 if i == self.index else 3.5, 0, 2 * math.pi)
             cr.fill()
         return False
 
     def _draw_card(self, cr, theme, x, y, w, h, alpha, selected):
-        light = theme == "light"
-        bg = ICE if light else NAVY
-        fg = NAVY if light else ICE
-        accent = DEEP_MINT if light else MINT
+        entry = next(e for e in ENTRIES if e[0] == theme)
+        bg = hexrgb(entry[2])
+        fg = hexrgb(entry[3])
+        accent = hexrgb(entry[4])
         cr.save()
         self._rounded(cr, x, y, w, h, 18)
         cr.clip()
@@ -238,9 +254,9 @@ class Carousel(Gtk.Window):
 
 
 def main():
-    # ručný test bez klikania: --apply dark|light
+    # ručný test bez klikania: --apply <téma>
     if len(sys.argv) == 3 and sys.argv[1] == "--apply":
-        if sys.argv[2] in ("dark", "light"):
+        if sys.argv[2] in [e[0] for e in ENTRIES]:
             apply_theme(sys.argv[2])
             return 0
         return 1
