@@ -5,8 +5,18 @@ v repozitári, anglická kópia v systéme sa z neho generuje pri builde
 balíčka, webový changelog a poznámky k vydaniu na GitHube sa berú
 z neho. Upravuje sa najprv tam, potom sa zrkadlí sem.
 
-## Nepublikované
+## 1.6.1 (1. januára 2027)
 
+Opravné vydanie s novým ISO, bez nových funkcií. ISO 1.6 nevedelo
+dokončiť inštaláciu: konfigurácia mountov v inštalátore vynechala
+Debian extra mounty, cieľový systém nemal /proc a krok bootloadera
+zlyhal. Verzia 1.6.1 ich vracia. Existujúcich inštalácií 1.6 sa
+to netýka a aktualizujú sa cez apt ako zvyčajne.
+
+- Oprava inštalátora: konfigurácia mountov v Calamares znova nesie
+  Debian extra mounty pre /proc, /sys, /dev, /run a EFI premenné
+  popri btrfs layoute, takže bootloader sa nainštaluje a systém
+  po inštalácii nabootuje.
 - Licenčné doladenie: SPDX hlavičky vo vlastných skriptoch
   a aplikáciách, aktualizované roky copyrightu a balíček teraz
   nesie `/usr/share/doc/tucniak/copyright` s MIT licenciou.

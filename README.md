@@ -87,20 +87,20 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 
 ## Download
 
-The current release is 1.6 (1 January 2027): tucniaciK. joins
+The current release is 1.6.1 (1 January 2027): tucniaciK. joins
 tucniaK. as the no-GUI option in one project, the terminal prompt
 becomes the living eye, Mullvad Browser joins Brave Origin as
 the second browser, and Geary, Bitwarden, Aeri and Signal join
 the dock. New ISO and update package.
 The release page and checksum are at https://kacmar.online/tucniak
-ISO: https://files.kacmar.online/tucniak/tucniaK-1.6-amd64.iso
+ISO: https://files.kacmar.online/tucniak/tucniaK-1.6.1-amd64.iso
 (4,005,838,848 bytes, about 3.7 GB)
-SHA256: `11ef30f2a3d8c04c3811a4c1f8cdcfef4f2646e33079dadf732189be3b9e06bd`
+SHA256: `a2d62d27d612f7c35a9e22113675bcbd65ab02de37d9f1060e93456e4f9b1d50`
 Checksum file, GPG signature and torrent are next to the ISO:
-`tucniaK-1.6-amd64.iso.sha256`, `tucniaK-1.6-amd64.iso.asc` and
-`tucniaK-1.6-amd64.iso.torrent` in
+`tucniaK-1.6.1-amd64.iso.sha256`, `tucniaK-1.6.1-amd64.iso.asc` and
+`tucniaK-1.6.1-amd64.iso.torrent` in
 https://files.kacmar.online/tucniak/
-Magnet: `magnet:?xt=urn:btih:94a5a0dcb0edbd65af793a557cc041ae4463fb35&dn=tucniaK-1.6-amd64.iso`
+Magnet: `magnet:?xt=urn:btih:3e94b6bf5467717542265e5dcd9328bfd2e48278&dn=tucniaK-1.6.1-amd64.iso`
 Write it to USB with balenaEtcher, Ventoy or `dd`, boot it live without
 installing, and install from the installer icon in the dock (Calamares also starts by itself in the live system; click Exit / Zrušiť to just try it, live lock password is tucniak). Verify the
 ISO signature with the public key `tucniak-public.asc` in this
@@ -155,7 +155,7 @@ Mind the suffix: live-build silently skips local packages without the
 Then:
 
 ```sh
-sudo ./build.sh 1.6
+sudo ./build.sh 1.6.1
 ```
 
 The script checks the .deb packages, runs `lb build` in `iso/` and

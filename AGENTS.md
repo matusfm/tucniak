@@ -20,30 +20,30 @@ built from this repository, or applied as configs on an existing Debian.
 
 ## Option A: Download the ISO and install (recommended)
 
-Current release: 1.6 (1 January 2027): merger with tucniaciK.,
+Current release: 1.6.1 (1 January 2027): merger with tucniaciK.,
 prompt eye, Mullvad Browser, Geary, Bitwarden, Aeri and Signal.
 New ISO and update package. Always check
 https://kacmar.online/tucniak for the current version, size and SHA256
 before downloading.
 
 ```sh
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.6-amd64.iso
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.6-amd64.iso.sha256
-sha256sum -c tucniaK-1.6-amd64.iso.sha256
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.6.1-amd64.iso
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.6.1-amd64.iso.sha256
+sha256sum -c tucniaK-1.6.1-amd64.iso.sha256
 ```
 
-Expected SHA256 for 1.6:
-`11ef30f2a3d8c04c3811a4c1f8cdcfef4f2646e33079dadf732189be3b9e06bd`
+Expected SHA256 for 1.6.1:
+`a2d62d27d612f7c35a9e22113675bcbd65ab02de37d9f1060e93456e4f9b1d50`
 ISO size: 4 005 838 848 bytes (about 3.7 GB).
 
 GPG signature (the `.asc` file is published next to the ISO):
 
 ```sh
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.6-amd64.iso.asc
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.6.1-amd64.iso.asc
 curl -LO https://files.kacmar.online/tucniak/tucniak-public.asc
 gpg --import tucniak-public.asc
 gpg --fingerprint tucniak@kacmar.online
-gpg --verify tucniaK-1.6-amd64.iso.asc tucniaK-1.6-amd64.iso
+gpg --verify tucniaK-1.6.1-amd64.iso.asc tucniaK-1.6.1-amd64.iso
 ```
 
 The fingerprint must be
@@ -54,9 +54,9 @@ certified with a trusted signature is normal on first import; the
 fingerprint match is what matters. The signature must say Good signature.
 
 A torrent with a web seed is published next to the ISO as
-`tucniaK-1.6-amd64.iso.torrent`:
-https://files.kacmar.online/tucniak/tucniaK-1.6-amd64.iso.torrent
-Magnet: `magnet:?xt=urn:btih:94a5a0dcb0edbd65af793a557cc041ae4463fb35&dn=tucniaK-1.6-amd64.iso`
+`tucniaK-1.6.1-amd64.iso.torrent`:
+https://files.kacmar.online/tucniak/tucniaK-1.6.1-amd64.iso.torrent
+Magnet: `magnet:?xt=urn:btih:3e94b6bf5467717542265e5dcd9328bfd2e48278&dn=tucniaK-1.6.1-amd64.iso`
 
 ### Write to USB
 
@@ -65,7 +65,7 @@ Writing destroys everything on that device.
 
 ```sh
 lsblk
-sudo dd if=tucniaK-1.6-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
+sudo dd if=tucniaK-1.6.1-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
 sync
 ```
 
@@ -96,7 +96,7 @@ The ISO boots in VirtualBox and QEMU/KVM. Give it at least 2 vCPU,
 
 ```sh
 qemu-system-x86_64 -enable-kvm -m 4096 -smp 4 \
-  -cdrom tucniaK-1.6-amd64.iso -boot d
+  -cdrom tucniaK-1.6.1-amd64.iso -boot d
 ```
 
 ### Update an existing installation before 1.5
@@ -156,11 +156,11 @@ for the exact package set.
 Then build:
 
 ```sh
-sudo ./build.sh 1.6
+sudo ./build.sh 1.6.1
 ```
 
 This runs `lb build` in `iso/` and produces
-`tucniaK-1.6-amd64.iso` plus a `.sha256` file in the repository root.
+`tucniaK-1.6.1-amd64.iso` plus a `.sha256` file in the repository root.
 Boot-test the ISO in a VM before writing it to USB.
 
 ## Option C: Configs on an existing Debian / legacy update 1.0 to 1.1

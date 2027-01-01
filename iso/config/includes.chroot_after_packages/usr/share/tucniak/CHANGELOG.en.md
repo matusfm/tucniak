@@ -6,6 +6,22 @@ at package build time, the Slovak `/usr/share/tucniak/CHANGELOG.md`
 mirrors it section by section, and the website changelog and GitHub
 release notes are taken from it. Edit here first, then mirror.
 
+## 1.6.1 (1 January 2027)
+
+Fix release with a new ISO, no new features. The 1.6 ISO could not
+finish an installation: the installer mount configuration dropped
+the Debian extra mounts, so the target system had no /proc and the
+bootloader step failed. 1.6.1 restores them. Existing 1.6 installs
+are not affected and update through apt as usual.
+
+- Installer fix: the Calamares mount configuration again carries
+  the Debian extra mounts for /proc, /sys, /dev, /run and EFI
+  variables beside the btrfs subvolume layout, so the bootloader
+  installs and the installed system boots.
+- License housekeeping: SPDX headers in the own scripts and apps,
+  copyright years updated, and the package now ships
+  `/usr/share/doc/tucniak/copyright` with the MIT license.
+
 ## 1.6 (1 January 2027)
 
 - tucniaK. 1.6 joins the two projects into one: tucniaciK. is
