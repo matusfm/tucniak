@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Shift+Print: vyber oblasti, OCR a QR do schranky.
 # NormCap ak je, inak tesseract a zbar priamo, ziadna duplicita v UI.
 TMP=$(mktemp /tmp/tucniak-ocr-XXXXXX.png)

@@ -1,2 +1,4 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 exec python3 /usr/share/tucniak/apky/apky-text.py "$@"

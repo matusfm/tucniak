@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Pristupnost: vacsi text, menej animacii, vacsi kurzor.
 L=$(cat "$HOME/.config/tucniak/lang" 2>/dev/null || echo sk)
 STATE="$HOME/.local/state/tucniak"

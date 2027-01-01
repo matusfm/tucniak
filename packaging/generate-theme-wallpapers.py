@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 """Generuje predvolené pozadia farebných tém tucniaK.
 
 Vlastné obrázky v duchu témy, žiadne cudzie assety. Každá téma má

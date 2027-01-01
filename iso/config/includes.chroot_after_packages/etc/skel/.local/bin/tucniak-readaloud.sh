@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Citanie nahlas Piper: oznaceny text, hlas podla jazyka.
 # Hlas sa stahuje az na poziadanie, nie je v ISO.
 TEXT=$(wl-paste --primary 2>/dev/null || wl-paste 2>/dev/null)

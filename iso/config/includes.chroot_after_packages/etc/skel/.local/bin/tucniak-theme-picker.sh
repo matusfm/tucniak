@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK. výber témy, otvorí sa pravým dvojklikom na prázdnu plochu.
 # Farebné témy namiesto dark a light, zoznam dáva tucniak-theme.sh.
 # Carousel ako pri pozadiach:

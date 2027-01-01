@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Caffeine v hornej lište pred dátumom.
 # Zapnuté znamená zámerné caffeine: obrazovka sa pri nečinnosti
 # nezamkne ani nezhasne, lebo hypridle nebeží. Vypnuté znamená,

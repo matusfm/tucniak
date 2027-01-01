@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 """Systemove nastroje tucniaK. 1.5.3 pre apK.y prototyp.
 
 Detekcia je len na citanie: nic sa neinstaluje, nemaze ani nemeni,

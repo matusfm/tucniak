@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Stavba tucniaK. ISO cez live-build.
 # Použitie: sudo ./build.sh [verzia]   (predvolene 1.2)
 set -eu

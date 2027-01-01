@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Extra moduly hornej listy: aktualizacie, prave hra, klavesnica.
 case "$1" in
   updates)

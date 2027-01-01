@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK. LUKS recovery: vytvorí záchranný kľúč do ďalšieho LUKS slotu
 # a zálohu LUKS hlavičky. Bez záchrannej cesty znamená zabudnuté heslo
 # alebo poškodená hlavička totálnu stratu dát.

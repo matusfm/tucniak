@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Upozornenie na slabu bateriu pri 20 a 10 percentach.
 # Bez argumentu bezi ako daemon (exec-once v hyprland.conf),
 # --once skontroluje raz a skonci (test).

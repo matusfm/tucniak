@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # IRC klient Halloy s prednastavenymi sietami tucniaK.:
 #   irc.kacmar.online #tucniak (slovensky)
 #   irc.libera.chat   #tucniak (anglicky)

@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK. user config migration, run as the user after a package update.
 # Copies the shipped skel configs into the home directory and preserves
 # the user's own choices: wallpaper, language, user menu items, monitor

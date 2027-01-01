@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK. jazyk: sk en cs de pl hu uk fr es it nl pt ro hr sl bg sr el sv da fi nb lt lv et ga mt
 # Použitie: tucniak-lang.sh [get|set KOD|select|list]
 # Nastavenie: ~/.config/tucniak/lang, locale cez environment.d a hyprland env,

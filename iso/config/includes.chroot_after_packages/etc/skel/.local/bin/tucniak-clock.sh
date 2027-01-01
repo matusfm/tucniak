@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Hodiny hornej lišty: dátum mätový, čas biely, dvojbodka bliká
 # pol sekundy viditeľná a pol sekundy neviditeľná, jeden blik za sekundu.
 # Locale dňa berieme z konfigurácie Waybaru, prepínač jazyka ju tam píše.

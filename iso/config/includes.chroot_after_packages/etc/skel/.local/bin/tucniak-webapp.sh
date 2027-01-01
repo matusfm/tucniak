@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK. webové appky: desktop súbor, ktorý otvorí stránku ako appku
 # v Brave Origin (rovnako ako predvolené YouTube/GitHub/Bluesky).
 # Použitie: tucniak-webapp.sh add [Názov URL] | remove

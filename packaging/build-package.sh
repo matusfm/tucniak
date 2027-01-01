@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Build the tucniaK. update package (.deb) from the ISO source tree.
 # Usage: ./packaging/build-package.sh [version] [output-dir]
 # The package carries the whole includes.chroot_after_packages tree
@@ -83,6 +85,8 @@ mkdir -p "$PKG/usr/lib/tucniak"
 cp "$ROOT/CHANGELOG.md" "$PKG/usr/share/tucniak/CHANGELOG.en.md"
 printf '%s\n' "$VERSION" > "$PKG/usr/share/tucniak/version"
 install -m 0755 "$ROOT/packaging/tucniak-migrate-user.sh" "$PKG/usr/lib/tucniak/migrate-user.sh"
+mkdir -p "$PKG/usr/share/doc/tucniak"
+install -m 0644 "$ROOT/packaging/copyright" "$PKG/usr/share/doc/tucniak/copyright"
 
 # Update repository, so future versions arrive through apt and the
 # top bar updates badge. The key is the tucniaK. release signing key.

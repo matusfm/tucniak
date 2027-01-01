@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK. menu: jedno menu, písanie hľadá vo všetkom
 # Použitie: tucniak-menu.sh [kategória]  (napr. Systém, Akcie, Inštaluj; anglické názvy fungujú tiež)
 WALLDIR="$HOME/Pictures/wallpapers"

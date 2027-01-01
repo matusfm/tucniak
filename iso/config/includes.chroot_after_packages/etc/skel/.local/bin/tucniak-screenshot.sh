@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Screenshot: full | area | annotate (vyber + anotacia v swappy)
 mkdir -p "$HOME/Obrázky/Snímky"
 F="$HOME/Obrázky/Snímky/screenshot-$(date +%Y%m%d-%H%M%S).png"

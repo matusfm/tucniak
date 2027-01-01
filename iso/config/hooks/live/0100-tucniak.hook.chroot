@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 set -e
 # locale
 sed -i 's/^# \(sk_SK\|en_US\|cs_CZ\|de_DE\|pl_PL\|hu_HU\|uk_UA\|fr_FR\|es_ES\|it_IT\|nl_NL\|pt_PT\|ro_RO\|hr_HR\|sl_SI\|bg_BG\|el_GR\|sv_SE\|da_DK\|fi_FI\|nb_NO\|lt_LT\|lv_LV\|et_EE\|ga_IE\|mt_MT\).UTF-8/\1.UTF-8/' /etc/locale.gen

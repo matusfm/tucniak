@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Indikátory v hornej lište pred dátumom.
 # Aktívne svietia stále, neaktívne sa ukážu pri prejdení myšou
 # cez skupinu v lište (Waybar drawer). Klik prepína.

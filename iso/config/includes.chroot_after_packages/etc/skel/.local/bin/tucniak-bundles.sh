@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Volitelne aplikacie: kategoria nikdy neinstaluje cely zvazok.
 # Balicky sa vyberaju po jednej appke v apK.y (simulacia a potvrdenie
 # pred instalaciou). Tento skript zostava len ako presmerovanie zo

@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Téma aj do gsettings, aby GNOME aplikácie vyzerali ako zvyšok systému.
 # Hodnoty berieme z gtk-3.0/settings.ini, jeden zdroj pravdy.
 ini="$HOME/.config/gtk-3.0/settings.ini"

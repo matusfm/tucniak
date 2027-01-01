@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Assemble the apt repository tree for files.kacmar.online/tucniak/apt
 # Usage: ./packaging/build-repo.sh [repo-dir]
 # Expects dist/*.deb plus the killer app debs in ../killer-debs.

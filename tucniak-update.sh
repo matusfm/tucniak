@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniak-update: prinesie menu, temy, ikonky a configy tucniaK. 1.1
 # na existujucu instalaciu 1.0, bez preinstalovania systemu.
 #

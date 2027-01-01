@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 """Texty systemovych nastrojov apK.y v 27 jazykoch tucniaK.
 Poradie nastrojov: updates, printer, fwupd, backup, windows, codecs,
 fingerprint. Preklady nevidel rodeny hovoriaci, chybajuci pada na

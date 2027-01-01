@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # macOS-inspired helpers for tucniaK.: Quick Look, hot corners,
 # Mission Control overview and the screenshot corner preview.
 # One small GTK program, no extra tools: images, PDF first page and

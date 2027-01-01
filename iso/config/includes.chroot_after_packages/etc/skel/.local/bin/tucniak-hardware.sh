@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK. hardver: detekcia NVIDIA, kodekov, fingerprintu a ThinkPad ventilatora
 # (thinkfan) s ponukou instalacie.
 # Nic sa neinstaluje automaticky, kazdy krok potvrdzuje pouzivatel.

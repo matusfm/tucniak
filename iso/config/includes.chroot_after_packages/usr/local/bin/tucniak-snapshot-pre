@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK.: bod navratu pred aktualizaciou.
 # Bezi ako apt DPkg::Pre-Invoke. Na ext4 instalaciach nic nerobi.
 set -u

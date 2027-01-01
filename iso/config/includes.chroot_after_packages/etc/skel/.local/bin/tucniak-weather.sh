@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Počasie bez účtu a bez kľúča: wttr.in, poloha podľa IP, cache 30 minút.
 CACHE="$HOME/.cache/tucniak-weather"
 mkdir -p "$HOME/.cache"

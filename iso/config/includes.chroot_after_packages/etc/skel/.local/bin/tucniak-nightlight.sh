@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Nočné svetlo: teplý filter cez Hyprland screen shader.
 # Bez ďalšieho balíka, stav sa číta priamo z Hyprlandu,
 # takže sedí aj po reštarte plochy. Volá ho menu Prepínače

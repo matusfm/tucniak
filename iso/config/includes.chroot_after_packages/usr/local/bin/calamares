@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK. inštalátor: funguje z desktopu aj ako "sudo calamares" na Waylande.
 # Calamares beží ako root, preto mu treba odovzdať Wayland socket live používateľa.
 pkill -x hypridle 2>/dev/null || true

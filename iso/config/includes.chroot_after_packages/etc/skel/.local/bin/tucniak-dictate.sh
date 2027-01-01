@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Diktovanie Voxtype offline. Model sa stahuje az na poziadanie
 # podla jazyka, nie je v ISO. Cloud je vypnuty v konfiguracii.
 if ! command -v voxtype >/dev/null 2>&1; then

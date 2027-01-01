@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK. update repository bootstrap for installs before 1.5.
 # Adds the signed apt repository at files.kacmar.online, then installs the
 # current tucniaK. package. Future versions arrive through apt and the

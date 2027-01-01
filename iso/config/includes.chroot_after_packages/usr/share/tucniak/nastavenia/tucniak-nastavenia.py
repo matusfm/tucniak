@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 """Nastavenia tucniaK. etapa 1: jedno okno, 18 sekcii vlavo, hladanie,
 obaly na existujuce nastroje a panely so zivym stavom. PySide6 ako apK.y.
 Spustenie do sekcie: tucniak-nastavenia --sekcia siet

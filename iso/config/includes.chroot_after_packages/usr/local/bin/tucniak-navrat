@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK.: vratit system pred poslednou aktualizaciou.
 # Pouziva snapper undochange z beziaceho systemu, potom restart.
 set -u

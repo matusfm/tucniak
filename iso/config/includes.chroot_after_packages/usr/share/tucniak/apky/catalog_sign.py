@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 """Podpis a overenie zdielaneho apK.y katalogu.
 
 Jeden katalog pre graficke apK.y, menu tucniaK. a textove apK.y

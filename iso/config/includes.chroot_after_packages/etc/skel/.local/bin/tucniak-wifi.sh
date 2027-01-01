@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Grafický výber wifi cez zenity + nmcli (namiesto nmtui)
 L=$(cat "$HOME/.config/tucniak/lang" 2>/dev/null || echo sk)
 if [ "$L" = en ]; then

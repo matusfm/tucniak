@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK. prvý boot sprievodca: jazyk, wifi, klávesnica, časové pásmo
 # Účet a heslo rieši Calamares pri inštalácii, tu len doladenie po prvom prihlásení.
 grep -q "boot=live" /proc/cmdline 2>/dev/null && [ "$1" != "--force" ] && exit 0

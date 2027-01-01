@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK. 1.6 default apps for existing installs upgraded from 1.5.6.
 # The ISO ships Mullvad Browser, Signal, Bitwarden and Aeri directly.
 # An apt upgrade cannot depend on them before the Mullvad and Signal

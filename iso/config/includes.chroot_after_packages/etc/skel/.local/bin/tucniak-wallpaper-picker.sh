@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK. výber pozadia, otvorí sa dvojklikom
 # na prázdnu plochu. Obrázky, nie text: šípky alebo klik posúvajú carousel,
 # pozadie sa hneď ukazuje naživo, Enter alebo klik na stred voľbu uloží,

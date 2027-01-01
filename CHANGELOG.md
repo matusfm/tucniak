@@ -6,6 +6,12 @@ at package build time, the Slovak `/usr/share/tucniak/CHANGELOG.md`
 mirrors it section by section, and the website changelog and GitHub
 release notes are taken from it. Edit here first, then mirror.
 
+## Unreleased
+
+- License housekeeping: SPDX headers in the own scripts and apps,
+  copyright years updated, and the package now ships
+  `/usr/share/doc/tucniak/copyright` with the MIT license.
+
 ## 1.6 (1 January 2027)
 
 - tucniaK. 1.6 joins the two projects into one: tucniaciK. is

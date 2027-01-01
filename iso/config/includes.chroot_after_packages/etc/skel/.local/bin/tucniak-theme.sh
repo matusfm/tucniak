@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK. témy: namiesto prepínania dark a light sa prepínajú celé
 # farebné témy. Základná téma tucniak je v typických farbách:
 # námornícka modrá, mätová, ľadová biela a ružová na varovania.

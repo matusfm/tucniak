@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # |°> tucniaK. prompt: biele |, zive oko, ruzovy zobak. Ziadny dolar.
 # Oko pochadza z tucniaciK., povodne prompt pinK.vinu.
 # Scenare oka:

@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Offline záloha podpisového GPG kľúča tucniaK. a revokačného certifikátu.
 #
 # Spúšťa sa ručne na stroji, kde žije súkromný kľúč (optiplex), a len

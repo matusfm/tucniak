@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Rectangle verzia loga (2026-12-20): radius tela 90, radius brucha 60
 # (predtym ellipse verzia: telo 260, brucho 170; zaloha *-ellipse.png).
 # POZNAMKA: font /tmp/InterTight.ttf v tomto prostredi chyba, preto skript

@@ -5,6 +5,12 @@ v repozitári, anglická kópia v systéme sa z neho generuje pri builde
 balíčka, webový changelog a poznámky k vydaniu na GitHube sa berú
 z neho. Upravuje sa najprv tam, potom sa zrkadlí sem.
 
+## Nepublikované
+
+- Licenčné doladenie: SPDX hlavičky vo vlastných skriptoch
+  a aplikáciách, aktualizované roky copyrightu a balíček teraz
+  nesie `/usr/share/doc/tucniak/copyright` s MIT licenciou.
+
 ## 1.6 (1. januára 2027)
 
 - tucniaK. 1.6 spája dva projekty do jedného: tucniaciK. je

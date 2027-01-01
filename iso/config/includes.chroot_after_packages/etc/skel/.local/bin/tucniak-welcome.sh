@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Privítanie pri prvom boote, --force zobrazí vždy. Jazyk podľa ~/.config/tucniak/lang.
 FLAG="$HOME/.config/tucniak/welcomed"
 mkdir -p "$HOME/.config/tucniak"

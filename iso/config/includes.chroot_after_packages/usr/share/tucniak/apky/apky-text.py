@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 """Textove apK.y pre pinK.vin, ten isty podpisany katalog.
 
 Pouzitie: apky-text.py [list|search TEXT|show ID|menu]

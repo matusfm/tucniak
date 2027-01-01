@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Network activity: upload triangle above download triangle.
 # Active direction is mint, idle direction is dim, lost connection is red.
 iface=$(ip route show default 2>/dev/null | awk 'NR==1{print $5}')

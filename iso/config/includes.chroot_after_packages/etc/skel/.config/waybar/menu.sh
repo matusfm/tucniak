@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # tucniaK. Štart menu
 WALLDIR="$HOME/Pictures/wallpapers"
 menu() { fuzzel --dmenu --prompt "$1: " --width 50 --lines 10; }

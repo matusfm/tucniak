@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026-2027 Matúš Kačmár
 # Len v live systéme: bez zámku obrazovky, inštalátor sa spustí sám.
 # V nainštalovanom systéme nerobí nič (prvý boot rieši tucniak-firstboot.sh).
 grep -q "boot=live" /proc/cmdline 2>/dev/null || exit 0
