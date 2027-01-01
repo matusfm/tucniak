@@ -10,11 +10,15 @@
   "modules-left": [
     "image#launcher",
     "image#brave",
+    "image#mullvad",
     "image#thunar",
     "image#codium",
     "image#foot",
     "image#localsend",
-    "image#keepassxc",
+    "image#geary",
+    "image#bitwarden",
+    "image#aeri",
+    "image#signal",
     "image#dictate",
     "image#nastavenia",
     "image#installer"
@@ -55,12 +59,6 @@
     "on-click": "localsend_app",
     "tooltip": true
   },
-  "image#keepassxc": {
-    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/keepassxc.svg' 'KeePassXC, heslá'",
-    "size": 36,
-    "on-click": "keepassxc",
-    "tooltip": true
-  },
   "image#dictate": {
     "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/dictate.png' 'Diktovanie'",
     "size": 36,
@@ -77,6 +75,36 @@
     "exec": "printf '%s\\n%s' '/usr/share/tucniak/logo.png' 'Inštalovať tucniaK.'",
     "size": 36,
     "on-click": "/usr/local/bin/tucniak-installer",
+    "tooltip": true
+  },
+  "image#mullvad": {
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/mullvad.png' 'Mullvad Browser, druhý prehliadač'",
+    "size": 36,
+    "on-click": "mullvad-browser",
+    "tooltip": true
+  },
+  "image#geary": {
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/geary.png' 'Geary, pošta'",
+    "size": 36,
+    "on-click": "geary",
+    "tooltip": true
+  },
+  "image#bitwarden": {
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/bitwarden.png' 'Bitwarden, heslá'",
+    "size": 36,
+    "on-click": "bitwarden",
+    "tooltip": true
+  },
+  "image#aeri": {
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/aeri.png' 'Aeri, hudba'",
+    "size": 36,
+    "on-click": "ytm-rs",
+    "tooltip": true
+  },
+  "image#signal": {
+    "exec": "printf '%s\\n%s' '/usr/share/tucniak/icons/signal.png' 'Signal'",
+    "size": 36,
+    "on-click": "signal-desktop",
     "tooltip": true
   }
 }

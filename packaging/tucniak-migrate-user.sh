@@ -254,6 +254,32 @@ fi
 mkdir -p "$HOME/.config/tucniak" 2>/dev/null || true
 : > "$HOME/.config/tucniak/dock-nastavenia-added" 2>/dev/null || true
 
+# Prompt eye |°> from tucniaciK. The prompt file itself arrives
+# through the skel copy above, but a .bash_aliases the user edited is
+# kept by the three-way check, so add the sourcing line explicitly
+# when it is missing, backing the file up first. Once only: a marker
+# file records that this ran, so removing the line later on purpose
+# is respected and the eye does not come back at every update.
+if [ -f "$HOME/.bash_aliases" ] && \
+   [ ! -f "$HOME/.config/tucniak/prompt-eye-added" ] && \
+   ! grep -q 'tucniak/prompt.sh' "$HOME/.bash_aliases"; then
+    mkdir -p "$BACKUP" 2>/dev/null || true
+    cp -a "$HOME/.bash_aliases" "$BACKUP/.bash_aliases" 2>/dev/null || true
+    cat >> "$HOME/.bash_aliases" <<'EOF'
+
+# Prompt oko |°> z tucniaciK. Vypnutie animacie:
+# TUCNIAK_PROMPT=still, bez oka: TUCNIAK_PROMPT=plain.
+case $- in
+*i*)
+  [ -r "$HOME/.config/tucniak/prompt.sh" ] && . "$HOME/.config/tucniak/prompt.sh"
+  ;;
+esac
+EOF
+    log "Prompt eye: added the prompt.sh line to .bash_aliases, backup in $BACKUP/.bash_aliases"
+fi
+mkdir -p "$HOME/.config/tucniak" 2>/dev/null || true
+: > "$HOME/.config/tucniak/prompt-eye-added" 2>/dev/null || true
+
 # Re-apply the user's theme over the shipped dark configs.
 if [ -f "$HOME/.config/tucniak/theme" ] && \
    [ -x "$HOME/.local/bin/tucniak-theme.sh" ]; then

@@ -1,0 +1,12 @@
+[Unit]
+Description=tucniaK. 1.6 default apps for upgraded installs
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/tucniak-default-apps.sh
+TimeoutStartSec=1800
+
+[Install]
+WantedBy=multi-user.target

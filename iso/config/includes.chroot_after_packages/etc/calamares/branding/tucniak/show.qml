@@ -42,7 +42,7 @@ Presentation
         Text {
             anchors.horizontalCenter: background1.horizontalCenter
             anchors.top: background1.bottom
-            text: qsTr("Vitaj v tucniaK. 1.5.3.<br/>Zvyšok inštalácie je automatický a potrvá pár minút.<br/>Ak si zvolil LUKS heslo s číslami alebo symbolmi na slovenskej klávesnici, v GRUBe s US rozložením sa nemusí dať napísať. Odporúčané je heslo z písmen bez diakritiky.<br/>Po inštalácii si v Nastaveniach (Súkromie a bezpečnosť) vytvor LUKS recovery kľúč a zálohu hlavičky a skopíruj ich mimo disk. Bez nich znamená zabudnuté heslo stratu dát.")
+            text: qsTr("Vitaj v tucniaK. 1.6.<br/>Zvyšok inštalácie je automatický a potrvá pár minút.<br/>Ak si zvolil LUKS heslo s číslami alebo symbolmi na slovenskej klávesnici, v GRUBe s US rozložením sa nemusí dať napísať. Odporúčané je heslo z písmen bez diakritiky.<br/>Po inštalácii si v Nastaveniach (Súkromie a bezpečnosť) vytvor LUKS recovery kľúč a zálohu hlavičky a skopíruj ich mimo disk. Bez nich znamená zabudnuté heslo stratu dát.")
             wrapMode: Text.WordWrap
             width: 600
             horizontalAlignment: Text.Center

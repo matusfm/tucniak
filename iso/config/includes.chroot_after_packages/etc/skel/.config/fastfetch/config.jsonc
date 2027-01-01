@@ -8,6 +8,9 @@
     "source": "~/.config/fastfetch/logo.txt",
     "type": "file-raw"
   },
+  "display": {
+    "color": { "keys": "38;2;127;224;176" }
+  },
   "modules": [
     "title",
     "separator",

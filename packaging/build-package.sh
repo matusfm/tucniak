@@ -34,12 +34,10 @@ rm -rf "$PKG/etc/calamares" \
        "$PKG/usr/local/bin/calamares" \
        "$PKG/usr/local/bin/tucniak-installer" \
        "$PKG/usr/share/applications/calamares-install-debian.desktop" \
-       "$PKG/usr/share/applications/install-tucniak.desktop" \
-       "$PKG/usr/share/applications/ytm-rs.desktop"
-# ytm-rs.desktop is excluded on purpose: the Aeri binary is fetched by
-# the ISO build hook, the package cannot deliver it yet, and shipping
-# the launcher alone would give existing installs a dead icon. Aeri
-# arrives with the next ISO.
+       "$PKG/usr/share/applications/install-tucniak.desktop"
+# ytm-rs.desktop ships since 1.6: the Aeri binary arrives through the
+# ISO hook on fresh installs and through tucniak-default-apps.service
+# on upgraded installs, pinned version and hash in both places.
 
 # /etc/greetd/config.toml belongs to the greetd package. Shipping it
 # in tucniak makes dpkg refuse the upgrade with an overwrite error
@@ -103,14 +101,15 @@ Package: tucniak
 Version: $VERSION
 Architecture: amd64
 Maintainer: tucniaK. <tucniak@kacmar.online>
-Depends: waybar, foot, fastfetch, fuzzel, thunar, sway-notification-center, playerctl, keepassxc-full, easyeffects, opensnitch, kdeconnect, zbar-tools, tesseract-ocr, satty, localsend, piper-tts, snapper, btrfs-progs, python3-pyside6.qtwidgets, greetd, plymouth, cryptsetup
+Depends: waybar, foot, fastfetch, fuzzel, thunar, sway-notification-center, playerctl, geary, easyeffects, opensnitch, kdeconnect, zbar-tools, tesseract-ocr, satty, localsend, piper-tts, snapper, btrfs-progs, python3-pyside6.qtwidgets, greetd, plymouth, cryptsetup, curl
+Recommends: mullvad-browser, signal-desktop
 Section: metapackages
 Priority: optional
 Homepage: https://kacmar.online/tucniak
 Description: tucniaK. desktop configs and default apps
  Debian 13 plus Hyprland stavebnica: menu, top bar, dock, themes,
  wallpapers, apK.y shop and the killer default apps (Satty screenshot
- annotation, OCR and QR capture, LocalSend, KDE Connect, KeePassXC,
+ annotation, OCR and QR capture, LocalSend, KDE Connect, Geary,
  EasyEffects, OpenSnitch, Piper read-aloud). Installing a new version
  migrates user configs and preserves wallpaper, language, user menu
  items and display scale.
@@ -145,6 +144,16 @@ if [ "\$1" = "configure" ]; then
         fi
     done
     # Refresh the top bar updates badge right away.
+    # 1.6 default apps that apt cannot depend on before their
+    # repositories exist here: install whatever is missing in the
+    # background, the service disables itself when done.
+    if ! command -v mullvad-browser >/dev/null 2>&1 \
+       || ! command -v signal-desktop >/dev/null 2>&1 \
+       || ! command -v bitwarden >/dev/null 2>&1 \
+       || ! command -v ytm-rs >/dev/null 2>&1; then
+        systemctl daemon-reload >/dev/null 2>&1 || true
+        systemctl enable --now --no-block tucniak-default-apps.service >/dev/null 2>&1 || true
+    fi
     pkill -RTMIN+8 -x waybar 2>/dev/null || true
 fi
 exit 0

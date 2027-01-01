@@ -87,21 +87,20 @@ AI agents and automation: exact installation steps are in `AGENTS.md`.
 
 ## Download
 
-The current release is 1.5.6 (30 December 2026), a package-only
-update with no new ISO: ten colour themes replace the dark and
-light switch (right double-click opens the theme carousel), and
-Nastavenia gains a complete Bluetooth panel. The current ISO
-stays 1.5.3; a fresh install from it pulls the 1.5.6 package on
-its first update.
+The current release is 1.6 (1 January 2027): tucniaciK. joins
+tucniaK. as the no-GUI option in one project, the terminal prompt
+becomes the living eye, Mullvad Browser joins Brave Origin as
+the second browser, and Geary, Bitwarden, Aeri and Signal join
+the dock. New ISO and update package.
 The release page and checksum are at https://kacmar.online/tucniak
-ISO: https://files.kacmar.online/tucniak/tucniaK-1.5.3-amd64.iso
-(3,519,774,720 bytes, about 3.3 GB)
-SHA256: `722c46a6b9751824a8e3d12a8fe9c841a4f76286ed950041807faf28c2e92e8f`
+ISO: https://files.kacmar.online/tucniak/tucniaK-1.6-amd64.iso
+(4,005,838,848 bytes, about 3.7 GB)
+SHA256: `11ef30f2a3d8c04c3811a4c1f8cdcfef4f2646e33079dadf732189be3b9e06bd`
 Checksum file, GPG signature and torrent are next to the ISO:
-`tucniaK-1.5.3-amd64.iso.sha256`, `tucniaK-1.5.3-amd64.iso.asc` and
-`tucniaK-1.5.3-amd64.iso.torrent` in
+`tucniaK-1.6-amd64.iso.sha256`, `tucniaK-1.6-amd64.iso.asc` and
+`tucniaK-1.6-amd64.iso.torrent` in
 https://files.kacmar.online/tucniak/
-Magnet: `magnet:?xt=urn:btih:300f4b52fcf1c7ec414c25f618a4439d2f80cffd&dn=tucniaK-1.5.3-amd64.iso`
+Magnet: `magnet:?xt=urn:btih:94a5a0dcb0edbd65af793a557cc041ae4463fb35&dn=tucniaK-1.6-amd64.iso`
 Write it to USB with balenaEtcher, Ventoy or `dd`, boot it live without
 installing, and install from the installer icon in the dock (Calamares also starts by itself in the live system; click Exit / Zrušiť to just try it, live lock password is tucniak). Verify the
 ISO signature with the public key `tucniak-public.asc` in this
@@ -115,7 +114,7 @@ curl -fsSL https://files.kacmar.online/tucniak/apt/bootstrap.sh | sudo sh
 
 This adds the signed apt repository at files.kacmar.online/tucniak/apt and
 installs the current `tucniak` package. Future versions arrive through apt
-and the top bar updates badge. New 1.5.3 ISO installs have the repository
+and the top bar updates badge. New 1.6 ISO installs have the repository
 from the start. The exact procedure for humans and AI agents
 is in `AGENTS.md`.
 
@@ -156,7 +155,7 @@ Mind the suffix: live-build silently skips local packages without the
 Then:
 
 ```sh
-sudo ./build.sh 1.5.3
+sudo ./build.sh 1.6
 ```
 
 The script checks the .deb packages, runs `lb build` in `iso/` and
@@ -165,6 +164,9 @@ checksum.
 
 ## Versions
 
+- 1.6 was released on 1 January 2027: merger with tucniaciK.,
+  prompt eye, Mullvad Browser, Geary, Bitwarden, Aeri, Signal.
+  New ISO.
 - 1.5.6 was released on 30 December 2026: package only, ten
   colour themes with their own default wallpapers replace the
   dark and light switch, complete Bluetooth panel in Nastavenia.

@@ -20,28 +20,30 @@ built from this repository, or applied as configs on an existing Debian.
 
 ## Option A: Download the ISO and install (recommended)
 
-Current release: 1.5.6 (30 December 2026), a package-only update, no new ISO: ten colour themes replace the dark and light switch, complete Bluetooth panel in Nastavenia. The current ISO is 1.5.3 and a fresh install pulls the 1.5.6 package on its first update. Always check
+Current release: 1.6 (1 January 2027): merger with tucniaciK.,
+prompt eye, Mullvad Browser, Geary, Bitwarden, Aeri and Signal.
+New ISO and update package. Always check
 https://kacmar.online/tucniak for the current version, size and SHA256
 before downloading.
 
 ```sh
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.5.3-amd64.iso
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.5.3-amd64.iso.sha256
-sha256sum -c tucniaK-1.5.3-amd64.iso.sha256
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.6-amd64.iso
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.6-amd64.iso.sha256
+sha256sum -c tucniaK-1.6-amd64.iso.sha256
 ```
 
-Expected SHA256 for 1.5.3:
-`722c46a6b9751824a8e3d12a8fe9c841a4f76286ed950041807faf28c2e92e8f`
-ISO size: 3 519 774 720 bytes (about 3.3 GB).
+Expected SHA256 for 1.6:
+`11ef30f2a3d8c04c3811a4c1f8cdcfef4f2646e33079dadf732189be3b9e06bd`
+ISO size: 4 005 838 848 bytes (about 3.7 GB).
 
 GPG signature (the `.asc` file is published next to the ISO):
 
 ```sh
-curl -LO https://files.kacmar.online/tucniak/tucniaK-1.5.3-amd64.iso.asc
+curl -LO https://files.kacmar.online/tucniak/tucniaK-1.6-amd64.iso.asc
 curl -LO https://files.kacmar.online/tucniak/tucniak-public.asc
 gpg --import tucniak-public.asc
 gpg --fingerprint tucniak@kacmar.online
-gpg --verify tucniaK-1.5.3-amd64.iso.asc tucniaK-1.5.3-amd64.iso
+gpg --verify tucniaK-1.6-amd64.iso.asc tucniaK-1.6-amd64.iso
 ```
 
 The fingerprint must be
@@ -52,9 +54,9 @@ certified with a trusted signature is normal on first import; the
 fingerprint match is what matters. The signature must say Good signature.
 
 A torrent with a web seed is published next to the ISO as
-`tucniaK-1.5.3-amd64.iso.torrent`:
-https://files.kacmar.online/tucniak/tucniaK-1.5.3-amd64.iso.torrent
-Magnet: `magnet:?xt=urn:btih:300f4b52fcf1c7ec414c25f618a4439d2f80cffd&dn=tucniaK-1.5.3-amd64.iso`
+`tucniaK-1.6-amd64.iso.torrent`:
+https://files.kacmar.online/tucniak/tucniaK-1.6-amd64.iso.torrent
+Magnet: `magnet:?xt=urn:btih:94a5a0dcb0edbd65af793a557cc041ae4463fb35&dn=tucniaK-1.6-amd64.iso`
 
 ### Write to USB
 
@@ -63,7 +65,7 @@ Writing destroys everything on that device.
 
 ```sh
 lsblk
-sudo dd if=tucniaK-1.5.3-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
+sudo dd if=tucniaK-1.6-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync
 sync
 ```
 
@@ -94,7 +96,7 @@ The ISO boots in VirtualBox and QEMU/KVM. Give it at least 2 vCPU,
 
 ```sh
 qemu-system-x86_64 -enable-kvm -m 4096 -smp 4 \
-  -cdrom tucniaK-1.5.3-amd64.iso -boot d
+  -cdrom tucniaK-1.6-amd64.iso -boot d
 ```
 
 ### Update an existing installation before 1.5
@@ -107,7 +109,7 @@ curl -fsSL https://files.kacmar.online/tucniak/apt/bootstrap.sh | sudo sh
 ```
 
 Future versions then arrive through apt and the top bar updates badge.
-New 1.5.3 ISO installs have the repository from the start.
+New 1.6 ISO installs have the repository from the start.
 
 ## Option B: Build the ISO from this repository
 
@@ -154,11 +156,11 @@ for the exact package set.
 Then build:
 
 ```sh
-sudo ./build.sh 1.5.3
+sudo ./build.sh 1.6
 ```
 
 This runs `lb build` in `iso/` and produces
-`tucniaK-1.5.3-amd64.iso` plus a `.sha256` file in the repository root.
+`tucniaK-1.6-amd64.iso` plus a `.sha256` file in the repository root.
 Boot-test the ISO in a VM before writing it to USB.
 
 ## Option C: Configs on an existing Debian / legacy update 1.0 to 1.1
@@ -187,7 +189,7 @@ packages (Hyprland from trixie-backports, waybar, foot, fuzzel,
 swaync, Thunar, Brave Origin, VSCodium and the rest of
 `iso/config/package-lists/`) must be installed first.
 
-## What is inside (1.5.6 package, 1.5.3 ISO)
+## What is inside (1.6)
 
 - Debian 13 stable, Hyprland from trixie-backports, greetd + tuigreet
 - Brave Origin browser, Thunar file manager, foot terminal, VSCodium,

@@ -5,6 +5,31 @@ v repozitári, anglická kópia v systéme sa z neho generuje pri builde
 balíčka, webový changelog a poznámky k vydaniu na GitHube sa berú
 z neho. Upravuje sa najprv tam, potom sa zrkadlí sem.
 
+## 1.6 (1. januára 2027)
+
+- tucniaK. 1.6 spája dva projekty do jedného: tucniaciK. je
+  tucniaK. bez GUI a appky pre tucniaciK. idú aj do veľkého
+  tucniaK. Prompt oko nižšie pochádza z tohto zlúčenia.
+- Mullvad Browser sa pridáva k Brave Origin ako druhý browser;
+  Brave Origin zostáva predvolený. Geary je poštová appka,
+  Bitwarden nahrádza KeePassXC na heslá (existujúce dáta
+  KeePassXC sa nemažú), Aeri hrá hudbu bez účtu a reklám
+  a Signal je v docku.
+- Prompt terminálu sa mení na živé oko z tucniaciK.: `|°>`
+  s bielou rúrou, dýchajúcim mätovým okom a ružovým zobákom, bez
+  dolára. Po neúspešnom príkaze oko dýcha načerveno, počas dlhého
+  príkazu pulzuje naružovo v pravom hornom rohu, kým príkaz čaká
+  na vstup, sedí v rohu nehybne, po skončení dlhého príkazu raz
+  žmurkne a pri takmer plnom disku alebo slabej nenabíjanej batérii
+  dýcha naoranžovo. Do celoobrazovkových programov nikdy nekreslí.
+  `TUCNIAK_PROMPT=still` nechá oko bez animácie,
+  `TUCNIAK_PROMPT=plain` dá obyčajné `|>` a `NO_COLOR` vypne
+  farby. Existujúce inštalácie dostanú prompt cez bežnú migráciu
+  konfigurácií; neskoršie odstránenie riadku promptu z
+  `.bash_aliases` sa rešpektuje.
+- Kľúče vo fastfetchi dostávajú mätovú farbu oka; logo a moduly
+  tucniaK. zostávajú, ako sú.
+
 ## 1.5.6 (30. decembra 2026)
 
 Aktualizácia len balíčkom, bez nového ISO. Aktuálne ISO zostáva

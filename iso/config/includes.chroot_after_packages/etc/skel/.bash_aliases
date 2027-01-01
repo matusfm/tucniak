@@ -39,3 +39,12 @@ case $- in
   fi
   ;;
 esac
+
+# Prompt oko |°> z mini tucniaK. Nacitava sa az po fastfetchi, aby
+# animator nekreslil do jeho vystupu. Vypnutie animacie:
+# TUCNIAK_PROMPT=still, bez oka: TUCNIAK_PROMPT=plain.
+case $- in
+*i*)
+  [ -r "$HOME/.config/tucniak/prompt.sh" ] && . "$HOME/.config/tucniak/prompt.sh"
+  ;;
+esac

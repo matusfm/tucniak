@@ -6,6 +6,31 @@ at package build time, the Slovak `/usr/share/tucniak/CHANGELOG.md`
 mirrors it section by section, and the website changelog and GitHub
 release notes are taken from it. Edit here first, then mirror.
 
+## 1.6 (1 January 2027)
+
+- tucniaK. 1.6 joins the two projects into one: tucniaciK. is
+  tucniaK. without a GUI, and apps made for tucniaciK. also land
+  in the full tucniaK. The prompt eye below comes from that merger.
+- Mullvad Browser joins Brave Origin as the second browser; Brave
+  Origin stays the default. Geary is the mail app, Bitwarden
+  replaces KeePassXC for passwords (existing KeePassXC data is
+  not deleted), Aeri plays music without an account or ads, and
+  Signal is in the dock.
+- The terminal prompt becomes the living eye from tucniaciK.:
+  `|°>` with a white pipe, a breathing mint eye and a pink beak,
+  no dollar sign. The eye breathes red after a failed command,
+  pulses pink in the top right corner while a long command runs,
+  sits still in the corner while a command waits for input, blinks
+  once when a long command finishes, and breathes orange when the
+  disk is nearly full or the battery is low and not charging. It
+  never draws over full-screen programs. `TUCNIAK_PROMPT=still`
+  keeps the eye without animation, `TUCNIAK_PROMPT=plain` gives a
+  plain `|>`, and `NO_COLOR` turns colours off. Existing installs
+  get the prompt through the usual config migration; removing the
+  prompt line from `.bash_aliases` afterwards is respected.
+- Fastfetch keys take the mint colour of the eye; the tucniaK.
+  logo and modules stay as they are.
+
 ## 1.5.6 (30 December 2026)
 
 Package-only update, no new ISO. The current ISO stays 1.5.3; a
