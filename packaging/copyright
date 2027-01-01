@@ -1,6 +1,11 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: tucniaK.
 Source: https://github.com/matusfm/tucniak
+Comment:
+ Application icons in usr/share/tucniak/icons, for example Brave,
+ Bitwarden, Signal and Mullvad, are logos and trademarks of their
+ respective owners. They are used only to identify the installed
+ applications and are not covered by the MIT license below.
 
 Files: *
 Copyright: 2026-2027 Matúš Kačmár
